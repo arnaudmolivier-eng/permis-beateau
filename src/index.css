@@ -925,3 +925,155 @@ button {
   font-size: 14px;
   color: var(--texte-secondaire);
 }
+
+/* ---------- Compte (connexion par lien magique) ---------- */
+.marque-ligne {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.marque-ligne .marque {
+  margin-bottom: 0;
+}
+
+.bouton-compte {
+  color: var(--marine);
+}
+
+.bouton-compte.connecte {
+  background: var(--marine);
+  color: #fff;
+}
+
+.centre {
+  text-align: center;
+}
+
+.texte-aide {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--texte-secondaire);
+}
+
+.champ {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.champ-libelle {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--encre);
+}
+
+.champ-saisie {
+  min-height: 52px;
+  padding: 0 14px;
+  border: 1px solid var(--bordure);
+  border-radius: 14px;
+  background: #fff;
+  font-family: inherit;
+  font-size: 16px; /* 16 px : évite le zoom automatique sur iPhone */
+  color: var(--encre);
+}
+
+.champ-saisie:focus {
+  outline: 2px solid var(--marine);
+  outline-offset: 1px;
+  border-color: var(--marine);
+}
+
+.champ-code {
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 0.3em;
+  text-align: center;
+}
+
+.message-erreur {
+  margin: 0;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--rouge-clair);
+  color: #8e0b20;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.envoye-entete {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.pastille-ronde {
+  width: 56px;
+  height: 56px;
+  border-radius: 28px;
+  background: var(--bleu-clair);
+  color: var(--marine);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.liens-compte {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.lien-bouton {
+  min-height: 44px;
+  padding: 0 4px;
+  border: none;
+  background: none;
+  color: var(--marine);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+.lien-bouton:disabled {
+  color: var(--desactive);
+  text-decoration: none;
+  cursor: default;
+}
+
+.compte-ligne {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.compte-identite {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.compte-email {
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+
+.message-info {
+  display: block;
+  margin: 0;
+  padding: 13px 0;
+  line-height: 18px;
+  font-size: 13px;
+  color: var(--texte-secondaire);
+  text-align: center;
+}
+
+.lien-souligne {
+  color: var(--marine);
+  font-weight: 600;
+  text-decoration: underline;
+}

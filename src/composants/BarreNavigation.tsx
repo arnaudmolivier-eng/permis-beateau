@@ -10,7 +10,7 @@ const onglets = [
 ] as const
 
 // Barre de navigation en bas de l'écran, 4 onglets.
-export function BarreNavigation({ actif }: { actif: Onglet }) {
+export function BarreNavigation({ actif }: { actif?: Onglet }) {
   return (
     <nav className="barre-nav" aria-label="Navigation principale">
       {onglets.map(({ id, libelle, lien, Icone }) => (

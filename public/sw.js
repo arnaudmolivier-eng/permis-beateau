@@ -1,7 +1,7 @@
 // Service worker de Balisa : garde une copie de l'app pour qu'elle s'ouvre
 // même avec un mauvais réseau. Version « réseau d'abord » : on prend toujours
 // la version en ligne si possible, la copie ne sert qu'en secours.
-const CACHE = 'balisa-v1'
+const CACHE = 'balisa-v2'
 
 self.addEventListener('install', () => self.skipWaiting())
 
@@ -16,7 +16,10 @@ self.addEventListener('activate', (event) => {
 
 self.addEventListener('fetch', (event) => {
   const requete = event.request
-  if (requete.method !== 'GET' || new URL(requete.url).origin !== self.location.origin) return
+  const adresse = new URL(requete.url)
+  if (requete.method !== 'GET' || adresse.origin !== self.location.origin) return
+  // Retour du lien de connexion (?code=…) : jamais mis en cache
+  if (adresse.search) return
 
   event.respondWith(
     fetch(requete)

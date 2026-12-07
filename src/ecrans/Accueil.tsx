@@ -1,15 +1,27 @@
 import { BarreNavigation } from '../composants/BarreNavigation'
-import { IconeChrono } from '../composants/Icones'
+import { IconeChrono, IconeCompte } from '../composants/Icones'
 import { Logo } from '../composants/Logo'
+import { useSession } from '../compte/session'
 import { permis, permisActif, progressionGlobale, themes } from '../donnees/exemple'
 
 export function Accueil() {
+  const { session } = useSession()
+
   return (
     <div className="ecran">
       <header className="entete-accueil">
-        <div className="marque">
-          <Logo />
-          <span className="marque-nom">BALISA</span>
+        <div className="marque-ligne">
+          <div className="marque">
+            <Logo />
+            <span className="marque-nom">BALISA</span>
+          </div>
+          <a
+            href="#/compte"
+            className={session ? 'bouton-carre bouton-compte connecte' : 'bouton-carre bouton-compte'}
+            aria-label={session ? 'Mon compte' : 'Se connecter'}
+          >
+            <IconeCompte />
+          </a>
         </div>
         <p className="sous-titre">Bonjour Matelot</p>
         <h1 className="titre-ecran">Ta préparation</h1>
