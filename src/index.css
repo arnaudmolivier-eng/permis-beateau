@@ -1,0 +1,45 @@
+/* Couleurs et formes de base issues de la maquette (voir CLAUDE.md, section 5) */
+:root {
+  --fond: #f2f6f8;
+  --encre: #0b2233;
+  --texte-secondaire: #4a5d6b;
+  --principale: #0b5c66;
+  --bordure: #dce4e9;
+
+  font-family: Inter, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  color: var(--encre);
+  background: var(--fond);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+}
+
+.page {
+  max-width: 390px;
+  margin: 0 auto;
+  padding: 48px 20px;
+}
+
+.carte {
+  background: #fff;
+  border: 1px solid var(--bordure);
+  border-radius: 20px;
+  padding: 24px;
+}
+
+h1 {
+  margin: 0;
+  font-size: 28px;
+  color: var(--principale);
+}
+
+.signature {
+  margin: 4px 0 16px;
+  color: var(--texte-secondaire);
+}
