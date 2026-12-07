@@ -71,8 +71,9 @@ Remarques :
   s'applique aux utilisateurs de l'app, pas au propriétaire du projet.
 - Les CRR ont un nombre de questions et de fautes vide : format d'examen à confirmer auprès de l'ANFR.
 
-## 4. Plus tard (étape 4) : te déclarer administrateur
+## 4. Te déclarer administrateur
 
+Réglage de la connexion : voir [`CONNEXION.md`](CONNEXION.md).
 Une fois la connexion par lien magique en place et ton compte créé dans l'app,
 colle ceci dans le SQL Editor en remplaçant l'adresse par la tienne, puis **Run** :
 

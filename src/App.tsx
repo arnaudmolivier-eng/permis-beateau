@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Accueil } from './ecrans/Accueil'
+import { Compte } from './ecrans/Compte'
 import { ChoixOption, ListeThemes } from './ecrans/Cours'
 import { Examen } from './ecrans/Examen'
 import { Fiche, Theme } from './ecrans/Fiche'
@@ -36,6 +37,8 @@ function App() {
     case 'examen':
     case 'entrainement':
       return <Examen key={adresse} />
+    case 'compte':
+      return <Compte />
     case 'progres':
       return <Progression />
     default:

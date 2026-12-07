@@ -59,3 +59,15 @@ export const IconeHautParleur = ({ taille = 40 }: P) => (
     <path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14" />
   </svg>
 )
+export const IconeCompte = ({ taille = 22 }: P) => (
+  <svg width={taille} height={taille} viewBox="0 0 24 24" {...base}>
+    <circle cx="12" cy="8" r="4" />
+    <path d="M4 21a8 8 0 0 1 16 0" />
+  </svg>
+)
+export const IconeEmail = ({ taille = 32 }: P) => (
+  <svg width={taille} height={taille} viewBox="0 0 24 24" {...base}>
+    <rect x="3" y="5" width="18" height="14" rx="2" />
+    <path d="M3 7l9 6 9-6" />
+  </svg>
+)

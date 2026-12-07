@@ -1,18 +1,9 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { BarreNavigation } from '../composants/BarreNavigation'
 import { IconeAmpoule, IconeCours, IconeExamens, IconeRetour } from '../composants/Icones'
+import { chargerRevises, ecrireLocal, enregistrerRevise, lireLocal } from '../compte/revises'
+import { useSession } from '../compte/session'
 import { fiches, permis, themes } from '../donnees/exemple'
-
-// Thèmes marqués « révisés », gardés sur le téléphone en attendant les comptes (étape 4)
-const CLE_REVISES = 'balisa-themes-revises'
-
-function lireRevises(): string[] {
-  try {
-    return JSON.parse(localStorage.getItem(CLE_REVISES) ?? '[]')
-  } catch {
-    return []
-  }
-}
 
 function trouver(permisId: string, themeId: string) {
   const index = Math.max(0, themes.findIndex((t) => t.id === themeId))
@@ -25,16 +16,34 @@ function trouver(permisId: string, themeId: string) {
 // Écran d'un thème : 3 boutons (Cours, S'entraîner, Marquer comme révisé)
 export function Theme({ permisId, themeId }: { permisId: string; themeId: string }) {
   const { index, theme, p, fiche } = trouver(permisId, themeId)
-  const [revises, setRevises] = useState(lireRevises)
+  const { session, chargement } = useSession()
+  const [revises, setRevises] = useState<string[]>(lireLocal)
+  const [erreur, setErreur] = useState<string | null>(null)
   const revise = revises.includes(theme.id)
 
-  function basculerRevise() {
+  // Connecté : les thèmes révisés viennent du compte. Sinon : du téléphone.
+  useEffect(() => {
+    if (chargement || !session) return
+    let actif = true
+    chargerRevises(p.id)
+      .then((slugs) => actif && setRevises(slugs))
+      .catch(() => actif && setErreur('Impossible de charger tes thèmes révisés. Vérifie ta connexion.'))
+    return () => {
+      actif = false
+    }
+  }, [session, chargement, p.id])
+
+  async function basculerRevise() {
+    const avant = revises
     const suivant = revise ? revises.filter((id) => id !== theme.id) : [...revises, theme.id]
-    setRevises(suivant)
+    setRevises(suivant) // affichage immédiat, enregistrement ensuite
+    setErreur(null)
+    if (!session) return ecrireLocal(suivant)
     try {
-      localStorage.setItem(CLE_REVISES, JSON.stringify(suivant))
+      await enregistrerRevise(session, p.id, theme.id, !revise)
     } catch {
-      // stockage indisponible : l'état reste valable jusqu'à la fermeture de l'écran
+      setRevises(avant)
+      setErreur("L'enregistrement a échoué. Vérifie ta connexion et réessaie.")
     }
   }
 
@@ -74,6 +83,12 @@ export function Theme({ permisId, themeId }: { permisId: string; themeId: string
         >
           {revise ? 'Révisé · annuler' : 'Marquer comme révisé'}
         </button>
+        {erreur && <p className="message-erreur">{erreur}</p>}
+        {!session && !chargement && (
+          <a href="#/compte" className="message-info">
+            <span className="lien-souligne">Connecte-toi</span> pour retrouver ta progression sur tous tes appareils.
+          </a>
+        )}
       </section>
 
       <div className="espace" />
