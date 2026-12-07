@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { Accueil } from './ecrans/Accueil'
 import { ChoixOption, ListeThemes } from './ecrans/Cours'
 import { Examen } from './ecrans/Examen'
-import { Fiche } from './ecrans/Fiche'
+import { Fiche, Theme } from './ecrans/Fiche'
 import { Progression } from './ecrans/Progression'
 
 // Navigation simple par l'adresse (#/progres, #/cours/fluvial…),
@@ -27,10 +27,12 @@ function App() {
 
   switch (morceaux[0]) {
     case 'cours':
-      // #/cours → choix de l'option, #/cours/fluvial → thèmes, #/cours/fluvial/feux → fiche
+      // #/cours → choix de l'option, #/cours/fluvial → thèmes,
+      // #/cours/fluvial/feux → écran du thème, #/cours/fluvial/feux/cours → contenu du cours
       if (!morceaux[1]) return <ChoixOption />
       if (!morceaux[2]) return <ListeThemes permisId={morceaux[1]} />
-      return <Fiche key={morceaux[2]} permisId={morceaux[1]} themeId={morceaux[2]} />
+      if (morceaux[3] === 'cours') return <Fiche permisId={morceaux[1]} themeId={morceaux[2]} />
+      return <Theme key={morceaux[2]} permisId={morceaux[1]} themeId={morceaux[2]} />
     case 'examen':
     case 'entrainement':
       return <Examen key={adresse} />
