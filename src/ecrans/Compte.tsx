@@ -24,6 +24,7 @@ export function Compte() {
   const [email, setEmail] = useState('')
   const [etape, setEtape] = useState<'email' | 'envoye'>('email')
   const [code, setCode] = useState('')
+  const [saisieCode, setSaisieCode] = useState(false)
   const [enCours, setEnCours] = useState(false)
   const [erreur, setErreur] = useState<string | null>(null)
   const [attente, setAttente] = useState(0)
@@ -48,6 +49,7 @@ export function Compte() {
     if (error) return setErreur(messageErreur(error))
     setEtape('envoye')
     setCode('')
+    setSaisieCode(false)
     setAttente(DELAI_RENVOI)
   }
 
@@ -139,29 +141,43 @@ export function Compte() {
           </div>
           <strong className="carte-titre">Regarde ta boîte mail</strong>
           <p className="texte-aide centre">
-            Un email vient d'être envoyé à <strong>{email.trim()}</strong>. Clique sur le lien qu'il contient, ou
-            saisis ci-dessous le code à chiffres qui y figure.
+            Un email vient d'être envoyé à <strong>{email.trim()}</strong>. Ouvre-le et clique sur le lien
+            qu'il contient : tu reviens ici, connecté.
+          </p>
+          <p className="texte-aide centre">
+            Ouvre le lien sur cet appareil et dans ce même navigateur, sinon la connexion ne se fait pas.
           </p>
         </div>
-        <label className="champ">
-          <span className="champ-libelle">Code reçu par email</span>
-          <input
-            className="champ-saisie champ-code"
-            type="text"
-            inputMode="numeric"
-            autoComplete="one-time-code"
-            pattern="[0-9]{6,10}"
-            maxLength={10}
-            placeholder="123456"
-            required
-            value={code}
-            onChange={(e) => setCode(e.target.value.replace(/\D/g, ''))}
-          />
-        </label>
-        {erreur && <p className="message-erreur">{erreur}</p>}
-        <button className="bouton bouton-principal" type="submit" disabled={enCours || code.length < 6}>
-          {enCours ? 'Vérification…' : 'Valider le code'}
-        </button>
+        {saisieCode ? (
+          <>
+            <label className="champ">
+              <span className="champ-libelle">Code reçu par email</span>
+              <input
+                className="champ-saisie champ-code"
+                type="text"
+                inputMode="numeric"
+                autoComplete="one-time-code"
+                pattern="[0-9]{6,10}"
+                maxLength={10}
+                placeholder="123456"
+                required
+                value={code}
+                onChange={(e) => setCode(e.target.value.replace(/\D/g, ''))}
+              />
+            </label>
+            {erreur && <p className="message-erreur">{erreur}</p>}
+            <button className="bouton bouton-principal" type="submit" disabled={enCours || code.length < 6}>
+              {enCours ? 'Vérification…' : 'Valider le code'}
+            </button>
+          </>
+        ) : (
+          <>
+            {erreur && <p className="message-erreur">{erreur}</p>}
+            <button type="button" className="lien-bouton" onClick={() => setSaisieCode(true)}>
+              Mon email contient un code à chiffres
+            </button>
+          </>
+        )}
         <p className="texte-aide centre">Pense à regarder dans les spams.</p>
         <div className="liens-compte">
           <button type="button" className="lien-bouton" onClick={() => setEtape('email')}>
