@@ -23,5 +23,6 @@ La référence du projet est le fichier [CLAUDE.md](CLAUDE.md).
 
 - `src/ecrans/` : les 4 écrans (Accueil, Fiche de cours, Examen, Progression).
 - `src/composants/` : éléments réutilisés (logo, icônes, barre de navigation).
-- `src/donnees/exemple.ts` : données d'exemple, remplacées par Supabase à l'étape 3.
+- `src/donnees/exemple.ts` : données d'exemple, remplacées par Supabase quand l'app y sera branchée.
+- `supabase/` : script de création de la base de données et guide pour le lancer (voir `supabase/LISEZMOI.md`).
 - `public/` : icônes de l'app, `manifest.webmanifest` (installation sur téléphone) et `sw.js` (fonctionnement hors ligne).
