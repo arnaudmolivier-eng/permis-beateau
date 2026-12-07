@@ -1,0 +1,88 @@
+import { BarreNavigation } from '../composants/BarreNavigation'
+import { derniersExamens, permisActif, statistiques, themes } from '../donnees/exemple'
+
+const HAUTEUR_GRAPHIQUE = 150 // px pour un score de 40/40 environ
+
+export function Progression() {
+  const total = permisActif.nbQuestionsExamen
+  const seuil = total - permisActif.fautesMax
+  const echelle = 3.5 // px par point, comme la maquette
+  const pointsFaibles = [...themes].sort((a, b) => a.maitrise - b.maitrise).slice(0, 3)
+
+  return (
+    <div className="ecran">
+      <header className="entete-accueil entete-progres">
+        <p className="sous-titre">Permis {permisActif.nom.toLowerCase()}</p>
+        <h1 className="titre-ecran">Ta progression</h1>
+      </header>
+
+      <section className="chiffres">
+        <div className="chiffre">
+          <span className="chiffre-valeur">{statistiques.examensPasses}</span>
+          <span className="chiffre-libelle">examens blancs</span>
+        </div>
+        <div className="chiffre">
+          <span className="chiffre-valeur">{statistiques.examensReussis}</span>
+          <span className="chiffre-libelle">réussis</span>
+        </div>
+        <div className="chiffre">
+          <span className="chiffre-valeur">{statistiques.questionsVues}</span>
+          <span className="chiffre-libelle">questions vues</span>
+        </div>
+      </section>
+
+      <section className="carte-blanche">
+        <div className="section-titre-ligne">
+          <h2 className="carte-titre">Derniers examens blancs</h2>
+          <span className="legende-petite">sur {total}</span>
+        </div>
+        <div className="graphique" style={{ height: HAUTEUR_GRAPHIQUE }}>
+          <div className="seuil" style={{ bottom: Math.round(seuil * echelle) }} />
+          <span className="seuil-libelle" style={{ bottom: Math.round(seuil * echelle) + 4 }}>
+            Réussite {seuil}
+          </span>
+          {derniersExamens.map((score, i) => (
+            <div key={i} className="colonne">
+              <span className="colonne-score">{score}</span>
+              <div
+                className={score >= seuil ? 'colonne-barre reussie' : 'colonne-barre'}
+                style={{ height: Math.round(score * echelle) }}
+              />
+            </div>
+          ))}
+        </div>
+        <div className="legende">
+          <span className="legende-item">
+            <span className="legende-carre reussie" />
+            Réussi
+          </span>
+          <span className="legende-item">
+            <span className="legende-carre" />
+            Échoué
+          </span>
+        </div>
+      </section>
+
+      <section className="carte-blanche">
+        <h2 className="carte-titre">Points faibles à revoir</h2>
+        {pointsFaibles.map((t) => (
+          <a key={t.id} href={`#/cours/${t.id}`} className="point-faible">
+            <div className="point-faible-haut">
+              <span className="point-faible-nom">{t.nom}</span>
+              <span className="point-faible-pct">{t.maitrise}% de bonnes réponses</span>
+            </div>
+            <div className="piste">
+              <div className="barre barre-rouge" style={{ width: `${t.maitrise}%` }} />
+            </div>
+          </a>
+        ))}
+        <a href="#/entrainement/erreurs" className="bouton bouton-principal bouton-48">
+          Réviser mes erreurs
+        </a>
+      </section>
+
+      <div className="espace espace-min" />
+      <BarreNavigation actif="progres" />
+    </div>
+  )
+}
