@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Fiche de cours – Signaux sonores</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700;800&amp;display=swap">
+<style>
+body{margin:0}
+a{color:inherit;text-decoration:none}a:hover{color:#0B1733}
+</style>
+</helmet>
+<div style="width: 390px; min-height: 980px; box-sizing: border-box; background: #F3F5F9; font-family: 'Public Sans', sans-serif; color: #0B1733; display: flex; flex-direction: column">
+<header style="padding: 20px 20px 8px; display: flex; align-items: center; gap: 8px">
+<a href="Main.dc.html" aria-label="Retour" style="width: 44px; height: 44px; border-radius: 12px; background: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg></a>
+<span style="font-size: 13px; color: #4A5570">Fluvial · Thème 3 sur 6</span>
+</header>
+
+<section style="padding: 8px 20px 16px; display: flex; flex-direction: column; gap: 6px">
+<h1 style="margin: 0; font-family: 'Public Sans', sans-serif; font-size: 28px; font-weight: 700; letter-spacing: -0.5px">Signaux sonores</h1>
+<p style="margin: 0; font-size: 14px; line-height: 1.5; color: #4A5570">Les bateaux signalent leurs manœuvres par des sons. Un son bref dure environ 1 seconde, un son prolongé environ 4 secondes.</p>
+</section>
+
+<section style="margin: 0 20px; border-radius: 18px; background: #FFFFFF; overflow: hidden">
+<sc-for list="{{signals}}" as="s" hint-placeholder-count="6">
+<div style="min-height: 64px; padding: 12px 16px; box-sizing: border-box; border-bottom: 1px solid #EDF1F4; display: flex; align-items: center; gap: 14px">
+<div style="width: 96px; flex-shrink: 0; font: 700 17px 'Public Sans', sans-serif; letter-spacing: 3px; color: #14295E">{{s.code}}</div>
+<div style="display: flex; flex-direction: column; gap: 2px">
+<span style="font-size: 15px; font-weight: 600">{{s.meaning}}</span>
+<span style="font-size: 12px; color: #4A5570">{{s.detail}}</span>
+</div>
+</div>
+</sc-for>
+</section>
+
+<section style="margin: 16px 20px 0; padding: 16px; border-radius: 18px; background: #FCEDEF; display: flex; gap: 12px">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#C8102E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"></path></svg>
+<div style="display: flex; flex-direction: column; gap: 4px">
+<strong style="font-size: 14px; color: #8E0B20">Astuce mémo</strong>
+<p style="margin: 0; font-size: 14px; line-height: 1.5; color: #5A1420">Un son bref : on vient à droite (tribord), comme on serre à droite sur la route. Deux sons brefs : à gauche (bâbord).</p>
+</div>
+</section>
+
+<section style="padding: 20px; display: flex; flex-direction: column; gap: 10px">
+<a href="Examen.dc.html" style="min-height: 52px; border-radius: 14px; background: #14295E; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-weight: 600; font-size: 15px">S'entraîner sur ce thème · 10 questions</a>
+<button style="min-height: 52px; border-radius: 14px; border: 1px solid #C9D5DD; background: #FFFFFF; color: #0B1733; font: 600 15px 'Public Sans', sans-serif">Marquer comme révisé</button>
+</section>
+
+<div style="flex: 1"></div>
+<nav aria-label="Navigation principale" style="height: 76px; padding: 0 12px 8px; background: #FFFFFF; border-top: 1px solid #E1E7EB; display: flex; justify-content: space-around; align-items: center">
+<a href="Main.dc.html" style="min-width: 64px; min-height: 48px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font-size: 11px; color: #4A5570"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"></path></svg>Accueil</a>
+<a href="Fiche.dc.html" style="min-width: 64px; min-height: 48px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font-size: 11px; font-weight: 600; color: #14295E"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"></path><path d="M4 21V5"></path></svg>Cours</a>
+<a href="Examen.dc.html" style="min-width: 64px; min-height: 48px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font-size: 11px; color: #4A5570"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l2 2 4-4"></path><rect x="4" y="3" width="16" height="18" rx="2"></rect></svg>Examens</a>
+<a href="Progression.dc.html" style="min-width: 64px; min-height: 48px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font-size: 11px; color: #4A5570"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"></path></svg>Progrès</a>
+</nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":980}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      signals: [
+        { code: '—', meaning: 'Attention', detail: '1 son prolongé' },
+        { code: '•', meaning: 'Je viens sur tribord', detail: '1 son bref' },
+        { code: '••', meaning: 'Je viens sur bâbord', detail: '2 sons brefs' },
+        { code: '•••', meaning: 'Je bats en arrière', detail: '3 sons brefs' },
+        { code: '••••', meaning: 'Je suis incapable de manœuvrer', detail: '4 sons brefs' },
+        { code: '•••••', meaning: 'Danger d’abordage', detail: 'Série de sons très brefs' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

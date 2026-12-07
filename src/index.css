@@ -1,12 +1,13 @@
-/* Couleurs et formes de base issues de la maquette (voir CLAUDE.md, section 5) */
+/* Palette « marine & cocarde » et police Public Sans (voir CLAUDE.md, section 5) */
 :root {
-  --fond: #f2f6f8;
-  --encre: #0b2233;
-  --texte-secondaire: #4a5d6b;
-  --principale: #0b5c66;
+  --fond: #f3f5f9;
+  --encre: #0b1733;
+  --texte-secondaire: #4a5570;
+  --marine: #14295e;
+  --cocarde: #c8102e;
   --bordure: #dce4e9;
 
-  font-family: Inter, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-family: 'Public Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
   color: var(--encre);
   background: var(--fond);
 }
@@ -23,7 +24,21 @@ body {
 .page {
   max-width: 390px;
   margin: 0 auto;
-  padding: 48px 20px;
+  padding: 28px 20px;
+}
+
+.marque {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 24px;
+}
+
+.nom {
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  color: var(--marine);
 }
 
 .carte {
@@ -34,12 +49,14 @@ body {
 }
 
 h1 {
-  margin: 0;
+  margin: 0 0 12px;
   font-size: 28px;
-  color: var(--principale);
+  font-weight: 700;
+  letter-spacing: -0.5px;
 }
 
-.signature {
-  margin: 4px 0 16px;
+p {
+  margin: 0;
+  font-size: 15px;
   color: var(--texte-secondaire);
 }

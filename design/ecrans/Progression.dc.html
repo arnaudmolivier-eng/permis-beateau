@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Progression</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700;800&amp;display=swap">
+<style>
+body{margin:0}
+a{color:inherit;text-decoration:none}a:hover{color:#0B1733}
+</style>
+</helmet>
+<div style="width: 390px; min-height: 1000px; box-sizing: border-box; background: #F3F5F9; font-family: 'Public Sans', sans-serif; color: #0B1733; display: flex; flex-direction: column">
+<header style="padding: 28px 20px 16px; display: flex; flex-direction: column; gap: 4px">
+<p style="margin: 0; font-size: 14px; color: #4A5570">Permis fluvial</p>
+<h1 style="margin: 0; font-family: 'Public Sans', sans-serif; font-size: 28px; font-weight: 700; letter-spacing: -0.5px">Ta progression</h1>
+</header>
+
+<section style="margin: 0 20px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px">
+<div style="padding: 14px 12px; border-radius: 16px; background: #FFFFFF; display: flex; flex-direction: column; gap: 2px"><span style="font: 700 24px 'Public Sans', sans-serif">7</span><span style="font-size: 12px; color: #4A5570">examens blancs</span></div>
+<div style="padding: 14px 12px; border-radius: 16px; background: #FFFFFF; display: flex; flex-direction: column; gap: 2px"><span style="font: 700 24px 'Public Sans', sans-serif">4</span><span style="font-size: 12px; color: #4A5570">réussis</span></div>
+<div style="padding: 14px 12px; border-radius: 16px; background: #FFFFFF; display: flex; flex-direction: column; gap: 2px"><span style="font: 700 24px 'Public Sans', sans-serif">312</span><span style="font-size: 12px; color: #4A5570">questions vues</span></div>
+</section>
+
+<section style="margin: 16px 20px 0; padding: 18px; border-radius: 20px; background: #FFFFFF; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; justify-content: space-between; align-items: baseline">
+<h2 style="margin: 0; font-family: 'Public Sans', sans-serif; font-size: 17px; font-weight: 600">Derniers examens blancs</h2>
+<span style="font-size: 12px; color: #4A5570">sur 40</span>
+</div>
+<div style="position: relative; height: 150px; display: flex; align-items: flex-end; gap: 12px; padding-top: 4px">
+<div style="position: absolute; left: 0; right: 0; bottom: 123px; border-top: 2px dashed #C8102E"></div>
+<span style="position: absolute; right: 0; bottom: 127px; font-size: 11px; font-weight: 600; color: #A50E26">Réussite 35</span>
+<sc-for list="{{exams}}" as="e" hint-placeholder-count="7">
+<div style="flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px">
+<span style="font-size: 11px; font-weight: 600; color: #24394A">{{e.score}}</span>
+<div style="{{e.bar}}"></div>
+</div>
+</sc-for>
+</div>
+<div style="display: flex; gap: 16px; font-size: 12px; color: #4A5570">
+<span style="display: flex; align-items: center; gap: 6px"><span style="width: 10px; height: 10px; border-radius: 3px; background: #14295E"></span>Réussi</span>
+<span style="display: flex; align-items: center; gap: 6px"><span style="width: 10px; height: 10px; border-radius: 3px; background: #AEB8CC"></span>Échoué</span>
+</div>
+</section>
+
+<section style="margin: 16px 20px 0; padding: 18px; border-radius: 20px; background: #FFFFFF; display: flex; flex-direction: column; gap: 14px">
+<h2 style="margin: 0; font-family: 'Public Sans', sans-serif; font-size: 17px; font-weight: 600">Points faibles à revoir</h2>
+<sc-for list="{{weak}}" as="w" hint-placeholder-count="3">
+<a href="Fiche.dc.html" style="min-height: 44px; display: flex; flex-direction: column; gap: 6px">
+<div style="display: flex; justify-content: space-between; font-size: 14px"><span style="font-weight: 600">{{w.name}}</span><span style="color: #A50E26; font-weight: 600">{{w.pct}} de bonnes réponses</span></div>
+<div style="height: 6px; border-radius: 3px; background: #E4EAEE; overflow: hidden"><div style="height: 6px; border-radius: 3px; background: #C8102E; width: {{w.pct}}"></div></div>
+</a>
+</sc-for>
+<a href="Examen.dc.html" style="min-height: 48px; border-radius: 14px; background: #14295E; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-weight: 600; font-size: 15px">Réviser mes erreurs</a>
+</section>
+
+<div style="flex: 1; min-height: 20px"></div>
+<nav aria-label="Navigation principale" style="height: 76px; padding: 0 12px 8px; background: #FFFFFF; border-top: 1px solid #E1E7EB; display: flex; justify-content: space-around; align-items: center">
+<a href="Main.dc.html" style="min-width: 64px; min-height: 48px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font-size: 11px; color: #4A5570"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"></path></svg>Accueil</a>
+<a href="Fiche.dc.html" style="min-width: 64px; min-height: 48px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font-size: 11px; color: #4A5570"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"></path><path d="M4 21V5"></path></svg>Cours</a>
+<a href="Examen.dc.html" style="min-width: 64px; min-height: 48px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font-size: 11px; color: #4A5570"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l2 2 4-4"></path><rect x="4" y="3" width="16" height="18" rx="2"></rect></svg>Examens</a>
+<a href="Progression.dc.html" style="min-width: 64px; min-height: 48px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font-size: 11px; font-weight: 600; color: #14295E"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"></path></svg>Progrès</a>
+</nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1000}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const scores = [28, 31, 33, 36, 32, 36, 37];
+    return {
+      exams: scores.map((s) => ({
+        score: s,
+        bar: `width: 100%; height: ${Math.round(s * 3.5)}px; border-radius: 6px 6px 2px 2px; background: ${s >= 35 ? '#14295E' : '#AEB8CC'}`
+      })),
+      weak: [
+        { name: 'Écluses & ouvrages', pct: '30%' },
+        { name: 'Feux des bateaux', pct: '45%' },
+        { name: 'Sécurité à bord', pct: '55%' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -113,33 +113,47 @@ fluvial,signaux-sonores,"Un bateau émet trois sons brefs. Que signifie ce signa
 
 ## 5. Design (issu de la maquette)
 
+> Les fichiers de référence sont dans le dossier `design/` du projet : logo en SVG (`design/logo/`) et code source des 4 écrans de la maquette (`design/ecrans/`). Lis `design/LISEZMOI.md` et reproduis ces écrans fidèlement.
+
 ### Principes
 - Mobile d'abord : largeur de référence 390 px.
-- Fond clair, cartes blanches arrondies, un accent bleu-vert « marin ».
+- Fond clair, cartes blanches arrondies, un bleu marine profond et un rouge « cocarde » en accent.
 - Zones cliquables d'au moins 44 px. Contraste de texte suffisant (≥ 4.5:1).
 - Icônes au trait (style outline), **pas d'emoji**.
 - Barre de navigation en bas avec 4 onglets : **Accueil · Cours · Examens · Progrès**.
 
-### Couleurs
+### Couleurs (palette « marine & cocarde »)
 | Usage | Couleur |
 | --- | --- |
-| Fond de page | `#F2F6F8` |
-| Texte principal (encre marine) | `#0B2233` |
-| Texte secondaire | `#4A5D6B` |
-| Couleur principale (boutons, carte hero) | `#0B5C66` |
-| Accent / barres de progression | `#0E7C86` |
-| Fond accent clair (pastilles, illustration) | `#E1EFF1` |
+| Fond de page | `#F3F5F9` |
+| Texte principal (encre marine) | `#0B1733` |
+| Texte secondaire | `#4A5570` |
+| Couleur principale : bleu marine (boutons, carte hero, onglet actif) | `#14295E` |
+| Barres de progression | `#2B4C9B` |
+| Fond bleu clair (pastilles, illustration) | `#E7ECF6` |
 | Bordures | `#C9D5DD` / `#DCE4E9` |
 | Fond des pistes de barres | `#E4EAEE` |
+| Rouge cocarde (logo, seuil de réussite, points faibles, astuces) | `#C8102E` |
+| Fond rouge clair (encadré astuce, mauvaise réponse) | `#FCEDEF` |
+| Texte sur fond rouge clair | `#5A1420` / `#8E0B20` |
 | Bonne réponse | `#1F8A4C` sur `#E8F6EE` |
-| Mauvaise réponse | `#C2410C` sur `#FDEEE6` |
-| Encadré « Astuce » | texte `#5C3410`, icône `#B4560F`, fond `#FFF4E8` |
-| Points faibles (barres) | `#D9692A` |
-| Bouton désactivé | `#8FA3B0` |
+| Mauvaise réponse | `#C8102E` sur `#FCEDEF` |
+| Bouton désactivé | `#9AA3B8` |
 
-### Typographie (Google Fonts)
-- Titres : **Space Grotesk** (600–700), titres d'écran 28 px.
-- Texte : **Inter** (400–600), corps 14–15 px.
+Le rouge reste un accent ponctuel : ne pas reproduire le drapeau bleu-blanc-rouge ni l'identité visuelle de l'État (bloc Marianne), l'app n'est pas un service officiel.
+
+### Logo
+- **Logo « Horizon »** : un disque cerclé de marine (`#14295E`), un soleil rouge cocarde (`#C8102E`) qui se lève au-dessus d'une mer marine aux vagues arrondies. Formes rondes uniquement, aucun angle.
+- **Nom** : « BALISA » en capitales, Public Sans 800, lettres espacées (environ 0,18 em), en marine. Signature : « PRÉPA NAVIGATION » en petites capitales espacées, gris `#4A5570`.
+- **Versions** : sur fond clair (marine et rouge) ; sur fond marine (cercle et mer en blanc, soleil rouge).
+- **Icône d'app et favicon : fond blanc**, logo marine et rouge, avec un filet gris clair `#DCE4E9` autour du carré pour qu'il reste visible sur fond clair.
+- Le fichier source du logo est dans la maquette (planche « Logo ») : en extraire un SVG pour l'app, le manifest PWA et le favicon.
+- Dans les textes (site, stores, référencement), garder l'expression « permis bateau » : c'est ce que les candidats recherchent.
+
+### Typographie (Google Fonts, licence libre)
+- Une seule famille : **Public Sans** (400 à 800). Sans empattements, sobre et institutionnelle : elle a été dessinée pour des services publics.
+- Titres d'écran : Public Sans 700, 28 px. Corps : Public Sans 400–600, 14–15 px.
+- Ne pas utiliser la police **Marianne** : elle est réservée à l'État.
 
 ### Formes
 - Cartes : rayon 16–20 px. Boutons : rayon 14 px, hauteur 48–52 px. Pastilles de filtre : rayon 22 px.
@@ -149,9 +163,10 @@ fluvial,signaux-sonores,"Un bateau émet trois sons brefs. Que signifie ce signa
 ## 6. Les 4 écrans de la maquette
 
 ### Accueil
+- En haut : logo Horizon + « BALISA » en capitales espacées.
 - Salutation + titre « Ta préparation ».
 - Pastilles de choix du permis : **Fluvial** (actif, fond encre), **Côtier · bientôt**, **CRR · bientôt**.
-- Carte principale (fond `#0B5C66`, texte blanc) : « Option eaux intérieures », jauge de progression globale en %, rappel « QCM de 40 questions, 5 fautes maximum », bouton blanc **Lancer un examen blanc**.
+- Carte principale (fond bleu marine `#14295E`, texte blanc) : « Option eaux intérieures », jauge de progression globale en %, rappel « QCM de 40 questions, 5 fautes maximum », bouton blanc **Lancer un examen blanc**.
 - Section « Entraînement par thème » : une ligne par thème (pastille avec abréviation, nom, % de maîtrise, barre de progression) → ouvre la fiche du thème.
 - Barre de navigation.
 
@@ -165,7 +180,7 @@ fluvial,signaux-sonores,"Un bateau émet trois sons brefs. Que signifie ce signa
   - 3 sons brefs : Je bats en arrière
   - 4 sons brefs : Je suis incapable de manœuvrer
   - Série de sons très brefs : Danger d'abordage
-- Encadré orange « Astuce mémo ».
+- Encadré rouge clair « Astuce mémo » (fond `#FCEDEF`, icône rouge cocarde).
 - Boutons : **S'entraîner sur ce thème · 10 questions** (principal) et **Marquer comme révisé** (secondaire).
 
 ### Examen blanc (écran question)
@@ -173,14 +188,14 @@ fluvial,signaux-sonores,"Un bateau émet trois sons brefs. Que signifie ce signa
 - Barre d'avancement, thème de la question, compteur « Fautes : 1 / 5 ».
 - Carte question : illustration (ici icône haut-parleur + « • • • ») et énoncé.
 - 4 réponses A–D en gros boutons. Sélection = bordure et pastille couleur principale.
-- Bouton **Valider** (grisé tant qu'aucune réponse) → affiche bonne réponse en vert, erreur en orange-rouge, encadré d'explication → le bouton devient **Question suivante**. Bouton secondaire **Passer**.
+- Bouton **Valider** (grisé tant qu'aucune réponse) → affiche bonne réponse en vert, erreur en rouge cocarde, encadré d'explication → le bouton devient **Question suivante**. Bouton secondaire **Passer**.
 - Note : en examen blanc réel, la correction peut être affichée seulement à la fin ; en entraînement, correction immédiate comme ci-dessus.
 
 ### Progression
 - Titre « Ta progression ».
 - 3 chiffres clés : examens blancs passés, examens réussis, questions vues.
 - Graphique en barres des derniers examens (score sur 40), ligne pointillée du seuil de réussite (35/40), barres réussies en couleur principale, échouées en gris-bleu.
-- « Points faibles à revoir » : les 3 thèmes avec le plus faible taux de bonnes réponses, barres orange → lien vers la fiche.
+- « Points faibles à revoir » : les 3 thèmes avec le plus faible taux de bonnes réponses, barres rouge cocarde → lien vers la fiche.
 - Bouton **Réviser mes erreurs** (entraînement sur les questions ratées).
 
 ---
