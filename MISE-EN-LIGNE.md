@@ -3,66 +3,68 @@
 Objectif : l'app est publiée sur **https://balisa.app** et se republie toute seule
 à chaque modification fusionnée dans GitHub (branche `main`).
 
-Analogie : Cloudflare Pages fonctionne comme une **synchronisation native** entre deux
+Analogie : Cloudflare fonctionne comme une **synchronisation native** entre deux
 outils. GitHub est la source de vérité ; à chaque mise à jour, Cloudflare récupère le code,
 « fabrique » l'app (le build) et la publie. Aucun middleware, aucune clé secrète.
+
+Cloudflare propose désormais de publier ce type d'app comme un **Worker avec ressources
+statiques** (c'est ce que fait le bouton « Depuis le dépôt Git » du tableau de bord).
+Le fichier `wrangler.jsonc` du dépôt contient déjà tous les réglages. C'est gratuit.
 
 Durée : 15 à 20 minutes. Tout se fait dans le navigateur, depuis l'ordinateur.
 
 ---
 
-## 1. Créer le projet Cloudflare Pages relié à GitHub (5 min)
+## 1. Créer l'application reliée à GitHub (5 min)
 
 1. Va sur [dash.cloudflare.com](https://dash.cloudflare.com) et connecte-toi avec le compte
    de la SASU (celui où tu as acheté balisa.app).
-2. Menu de gauche : **Workers & Pages** (parfois rangé sous **Compute**).
-3. Bouton **Create application** (ou **Create**).
-4. En bas de la page, clique sur le lien **Get started** / **Continue to Pages**
-   (on veut bien **Pages**, pas Workers).
-5. Choisis **Import an existing Git repository** > **Get started**.
-6. **Connect GitHub** (ou **+ Add account**) : une fenêtre GitHub s'ouvre.
+2. Menu de gauche : **Calcul** > **Workers et Pages**.
+3. **Créer une application** > **Depuis le dépôt Git** > **Connecter GitHub**.
+4. Une fenêtre GitHub s'ouvre :
    - Choisis ton compte `arnaudmolivier-eng`.
    - Coche **Only select repositories** et sélectionne **permis-beateau**.
    - **Install & Authorize**.
-7. De retour sur Cloudflare, sélectionne le dépôt **permis-beateau** > **Begin setup**.
+5. De retour sur Cloudflare, sélectionne le dépôt **permis-beateau** > **Suivant**.
 
 ## 2. Réglages du build (2 min)
 
-Sur l'écran **Set up builds and deployments**, remplis exactement :
+Remplis exactement :
 
 | Champ | Valeur |
 | --- | --- |
-| Project name | `balisa` (l'adresse de test sera `balisa.pages.dev` ; si le nom est pris, Cloudflare propose une variante, ce n'est pas grave) |
-| Production branch | `main` |
-| Framework preset | `Vite` (ou `None` : on remplit les champs nous-mêmes juste en dessous) |
-| Build command | `npm run build` |
-| Build output directory | `dist` |
-| Root directory | laisser vide |
-| Environment variables | **rien à ajouter** (les 2 valeurs publiques Supabase sont déjà dans le code) |
+| Nom du projet (Project name) | `balisa` (**obligatoire** : identique au nom écrit dans `wrangler.jsonc`) |
+| Commande de build (Build command) | `npm run build` |
+| Commande de déploiement (Deploy command) | `npx wrangler deploy` (valeur par défaut) |
+| Commande pour les autres branches (si le champ apparaît) | laisser la valeur par défaut |
+| Répertoire racine / Chemin (Root directory) | laisser vide ou `/` |
+| Branche de production | `main` |
+| Jeton d'API (API token) | laisser « créer automatiquement » |
+| Variables | **rien à ajouter** (les 2 valeurs publiques Supabase sont déjà dans le code) |
 
 La version de Node.js (22) est indiquée dans le fichier `.node-version` du dépôt :
 Cloudflare la lit tout seul.
 
-Clique sur **Save and Deploy**. Le premier build prend 1 à 2 minutes.
-Quand c'est vert (**Success**), clique sur le lien `https://balisa.pages.dev` (ou la variante) :
-l'app doit s'afficher.
+Clique sur **Déployer**. Le premier build prend 1 à 2 minutes.
+Quand c'est vert, ouvre l'adresse de test affichée,
+`https://balisa.arnaudmolivier.workers.dev` : l'app doit s'afficher.
 
 ## 3. Brancher le domaine balisa.app (3 min)
 
 Comme le domaine est déjà chez Cloudflare sur le même compte, tout est automatique.
 
-1. Dans le projet Pages **balisa** : onglet **Custom domains** > **Set up a custom domain**.
-2. Tape `balisa.app` > **Continue**.
-3. Cloudflare propose d'ajouter l'enregistrement DNS : **Activate domain**.
-4. Le statut passe de **Initializing** / **Verifying** à **Active** en quelques minutes
-   (le certificat HTTPS est fourni automatiquement). Parfois jusqu'à 1 h.
+1. Dans **Workers et Pages**, ouvre **balisa** > onglet **Paramètres** (Settings) >
+   **Domaines et routes** (Domains & Routes) > **Ajouter** > **Domaine personnalisé**.
+2. Tape `balisa.app` > **Ajouter un domaine**.
+3. Le certificat HTTPS et l'enregistrement DNS sont créés automatiquement ;
+   compte quelques minutes (parfois jusqu'à 1 h).
 
 Facultatif mais conseillé, pour que `www.balisa.app` fonctionne aussi :
 
-5. Toujours dans **Custom domains**, ajoute `www.balisa.app` de la même façon.
-6. Puis, pour que `www` renvoie vers l'adresse principale : dans le menu de gauche,
-   ouvre le domaine **balisa.app** > **Rules** > **Redirect Rules** > **Create rule** >
-   modèle **Redirect from WWW to root** > **Deploy**.
+4. Ajoute `www.balisa.app` de la même façon (Domaine personnalisé).
+5. Puis, pour que `www` renvoie vers l'adresse principale : menu de gauche, ouvre le
+   domaine **balisa.app** > **Règles** > **Redirect Rules** > **Créer une règle** >
+   modèle **Redirect from WWW to root** > **Déployer**.
 
 ## 4. Mettre à jour Supabase (3 min)
 
@@ -73,8 +75,8 @@ Supabase > projet **permis-bateau** > **Authentication** > **URL Configuration**
 - **Site URL** : remplace `http://localhost:5173` par `https://balisa.app` > **Save**.
 - **Redirect URLs** > **Add URL**, ajoute ces lignes (une par une) :
   - `https://balisa.app/**`
-  - `https://balisa.pages.dev/**` (adapte si Cloudflare t'a donné une variante du nom)
-  - `https://*.balisa.pages.dev/**` (versions de test des futures modifications)
+  - `https://balisa.arnaudmolivier.workers.dev/**` (adresse de test Cloudflare)
+  - `https://*-balisa.arnaudmolivier.workers.dev/**` (versions de test des futures modifications)
 - Garde les lignes `localhost` existantes : elles servent encore pour tester sur l'ordinateur.
 - **Save**.
 
@@ -116,8 +118,8 @@ Si « Trop de demandes » s'affiche, attends un peu.
 ## Ensuite : comment se font les mises à jour
 
 Chaque fois qu'une PR est fusionnée dans `main`, Cloudflare republie l'app en 1 à 2 minutes
-(onglet **Deployments** du projet Pages pour suivre). Chaque PR ouverte reçoit aussi sa propre
-adresse de test (`xxxx.balisa.pages.dev`), pratique pour vérifier avant de fusionner.
+(onglet **Déploiements** du Worker balisa pour suivre). Les autres branches reçoivent une
+adresse de test (`xxxx-balisa.arnaudmolivier.workers.dev`), pratique pour vérifier avant de fusionner.
 Sur le téléphone, la nouvelle version s'affiche à la prochaine ouverture de l'app
 (parfois il faut la fermer et la rouvrir une fois).
 
@@ -125,7 +127,7 @@ Sur le téléphone, la nouvelle version s'affiche à la prochaine ouverture de l
 
 | Ce que tu vois | Cause probable | Solution |
 | --- | --- | --- |
-| Le build est rouge (**Failed**) | Réglage du build erroné | Vérifie le § 2 (`npm run build` et `dist`), puis **Retry deployment** ; sinon envoie-moi une capture du journal |
+| Le build est rouge (**Failed**) | Réglage du build erroné | Vérifie le § 2 (nom `balisa`, `npm run build`), puis relance le build ; sinon envoie-moi une capture du journal |
 | balisa.app affiche une erreur de certificat ou « site inaccessible » | Le domaine est encore en cours d'activation | Attendre jusqu'à 1 h ; le statut doit être **Active** |
 | Le lien de l'email ouvre `localhost` | Site URL ou Redirect URLs pas mis à jour | § 4 |
 | Pas de proposition « Installer » sur iPhone | Page ouverte dans Chrome ou dans l'app Gmail | Ouvrir balisa.app dans Safari |

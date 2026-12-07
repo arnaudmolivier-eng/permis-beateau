@@ -15,7 +15,7 @@ La référence du projet est le fichier [CLAUDE.md](CLAUDE.md).
 
 ## Mise en ligne
 
-L'app est publiée sur https://balisa.app par Cloudflare Pages, qui la republie à chaque
+L'app est publiée sur https://balisa.app par Cloudflare (Worker avec ressources statiques, réglages dans `wrangler.jsonc`), qui la republie à chaque
 fusion dans `main`. Guide pas à pas : [MISE-EN-LIGNE.md](MISE-EN-LIGNE.md).
 
 ## Commandes utiles
@@ -31,4 +31,4 @@ fusion dans `main`. Guide pas à pas : [MISE-EN-LIGNE.md](MISE-EN-LIGNE.md).
 - `src/donnees/exemple.ts` : données d'exemple, remplacées par Supabase quand l'app y sera branchée.
 - `src/compte/` : connexion par lien magique (Supabase Auth) et réglages publics du projet Supabase (`config.ts`).
 - `supabase/` : script de création de la base de données (`LISEZMOI.md`) et guide de la connexion par lien magique (`CONNEXION.md`).
-- `public/` : icônes de l'app, `manifest.webmanifest` (installation sur téléphone) et `sw.js` (fonctionnement hors ligne) et `_headers` (règles de cache lues par Cloudflare Pages).
+- `public/` : icônes de l'app, `manifest.webmanifest` (installation sur téléphone) et `sw.js` (fonctionnement hors ligne) et `_headers` (règles de cache lues par Cloudflare).
