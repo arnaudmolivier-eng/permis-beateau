@@ -49,7 +49,7 @@ export function demarrerSession() {
         // Cas typique : lien ouvert dans un autre navigateur que celui où il a été demandé
         changer({
           erreurLien:
-            "La connexion n'a pas abouti avec ce lien. Ouvre-le dans le même navigateur que celui où tu l'as demandé, ou saisis le code reçu par email.",
+            "La connexion n'a pas abouti avec ce lien. Le lien doit être ouvert sur le même appareil et dans le même navigateur que là où tu l'as demandé. Redemande un lien ci-dessous.",
         })
       }
       nettoyerAdresse()

@@ -42,7 +42,11 @@ Supabase > **Authentication** > **URL Configuration** :
 
 À l'étape 7, on ajoute `https://balisa.app/**` et l'adresse de test Cloudflare : voir [MISE-EN-LIGNE.md](../MISE-EN-LIGNE.md) § 4.
 
-## 3. Ajouter le code à 6 chiffres dans l'email (recommandé)
+## 3. Ajouter le code à 6 chiffres dans l'email (plus tard)
+
+> Supabase ne laisse modifier les modèles d'email qu'une fois un service d'envoi
+> d'emails (SMTP personnalisé) branché. En attendant, l'email ne contient que le lien :
+> l'app le gère, la saisie du code reste repliée derrière « Mon email contient un code ».
 
 Pourquoi : un lien magique ne marche que dans **le même navigateur** que celui où il a
 été demandé. Or sur téléphone, l'email s'ouvre souvent dans l'app Gmail/Mail, et l'app
@@ -119,6 +123,6 @@ on conflict do nothing;
 | « La connexion arrive bientôt » | Les 2 valeurs publiques ne sont pas encore dans l'app | § 1 |
 | « Trop de demandes en peu de temps » | Limite d'envoi de Supabase atteinte | Attendre (jusqu'à 1 h) |
 | Pas d'email | Spams, ou limite d'envoi atteinte | Regarder les spams ; Authentication > Users pour voir si le compte existe |
-| Le lien ouvre une page d'erreur ou `localhost` introuvable | Lien ouvert sur un autre appareil que l'ordinateur | Utiliser le code |
-| « La connexion n'a pas abouti avec ce lien » | Lien ouvert dans un autre navigateur | Utiliser le code |
+| Le lien ouvre `localhost` introuvable | Site URL / Redirect URLs pas mis à jour | Mettre `https://balisa.app` (§ 2) |
+| « La connexion n'a pas abouti avec ce lien » | Lien ouvert sur un autre appareil ou dans un autre navigateur (ex. demandé dans l'app installée, ouvert dans Safari) | Demander et ouvrir le lien dans le même navigateur, ou utiliser le code quand il sera disponible |
 | « Ce lien n'est plus valable » | Lien déjà utilisé ou expiré (1 h) | Redemander un lien |
