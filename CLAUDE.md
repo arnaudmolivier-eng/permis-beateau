@@ -217,7 +217,7 @@ Le rouge reste un accent ponctuel : ne pas reproduire le drapeau bleu-blanc-roug
 4. Authentification par lien magique.
 5. Moteur d'examen et d'entraînement + enregistrement des réponses.
 6. Page d'administration + import CSV.
-7. Mise en ligne Cloudflare Pages + nom de domaine.
+7. Mise en ligne Cloudflare + nom de domaine.
 8. Paiement Stripe (mode test) + verrouillage des thèmes payants.
 9. Mentions légales, CGV, politique de confidentialité (brouillons à faire relire).
 10. Passage Stripe en réel et lancement.

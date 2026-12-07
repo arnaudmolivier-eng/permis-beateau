@@ -1,4 +1,4 @@
-# Règles lues par Cloudflare Pages à chaque publication (en-têtes HTTP).
+# Règles lues par Cloudflare à chaque publication (en-têtes HTTP).
 
 # Le service worker doit toujours être relu en ligne, sinon les mises à jour de l'app
 # mettraient des jours à arriver sur les téléphones.
