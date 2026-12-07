@@ -1077,3 +1077,22 @@ button {
   font-weight: 600;
   text-decoration: underline;
 }
+
+/* ---------- États vides (aucune donnée encore) ---------- */
+.etat-vide {
+  padding: 8px 0 2px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.etat-vide strong {
+  font-size: 15px;
+}
+
+.etat-vide p {
+  margin: 0 0 6px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--texte-secondaire);
+}

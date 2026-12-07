@@ -71,15 +71,17 @@ export const permis: Permis[] = [
 export const permisActif = permis[0]
 
 export const themes: Theme[] = [
-  { id: 'signalisation', code: 'Si', nom: 'Signalisation & panneaux', maitrise: 72 },
-  { id: 'feux', code: 'Fe', nom: 'Feux des bateaux', maitrise: 45 },
-  { id: 'signaux-sonores', code: 'So', nom: 'Signaux sonores', maitrise: 80 },
-  { id: 'regles-de-route', code: 'Rr', nom: 'Règles de route', maitrise: 60 },
-  { id: 'ecluses', code: 'Éc', nom: 'Écluses & ouvrages', maitrise: 30 },
-  { id: 'securite', code: 'Sé', nom: 'Sécurité à bord', maitrise: 55 },
+  { id: 'signalisation', code: 'Si', nom: 'Signalisation & panneaux', maitrise: 0 },
+  { id: 'feux', code: 'Fe', nom: 'Feux des bateaux', maitrise: 0 },
+  { id: 'signaux-sonores', code: 'So', nom: 'Signaux sonores', maitrise: 0 },
+  { id: 'regles-de-route', code: 'Rr', nom: 'Règles de route', maitrise: 0 },
+  { id: 'ecluses', code: 'Éc', nom: 'Écluses & ouvrages', maitrise: 0 },
+  { id: 'securite', code: 'Sé', nom: 'Sécurité à bord', maitrise: 0 },
 ]
 
-export const progressionGlobale = 58
+// Progression d'un nouvel utilisateur : tout à zéro.
+// Les vrais chiffres viendront des réponses enregistrées (étape 5).
+export const progressionGlobale = 0
 
 export const fiches: Fiche[] = [
   {
@@ -145,6 +147,6 @@ export const questionsExemple: Question[] = [
   },
 ]
 
-export const derniersExamens = [28, 31, 33, 36, 32, 36, 37]
+export const derniersExamens: number[] = []
 
-export const statistiques = { examensPasses: 7, examensReussis: 4, questionsVues: 312 }
+export const statistiques = { examensPasses: 0, examensReussis: 0, questionsVues: 0 }
