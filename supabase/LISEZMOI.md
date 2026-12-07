@@ -1,0 +1,83 @@
+# Base de données Supabase : guide pas à pas
+
+Ce dossier contient le script qui crée la base de données de Balisa dans Supabase.
+Analogie : c'est le « paramétrage du CRM » (objets, champs, droits d'accès), fait
+une fois pour toutes, avant de brancher l'app dessus.
+
+- Script à coller : [`migrations/20261207000000_schema_initial.sql`](migrations/20261207000000_schema_initial.sql)
+- Aucune clé secrète n'est nécessaire pour cette étape.
+- Le script peut être relancé sans risque : il ne supprime aucune donnée et ne crée pas de doublon.
+
+## 1. Lancer le script (5 minutes)
+
+1. Ouvre le fichier [`migrations/20261207000000_schema_initial.sql`](migrations/20261207000000_schema_initial.sql)
+   sur GitHub, clique sur l'icône **Copier** (deux carrés, en haut à droite du fichier).
+2. Va sur [supabase.com/dashboard](https://supabase.com/dashboard) et ouvre le projet **permis-bateau**.
+3. Dans le menu de gauche, clique sur **SQL Editor**, puis sur **+ New query** (ou « New SQL snippet »).
+4. Colle le script dans la zone de texte (Ctrl+V ou Cmd+V).
+5. Clique sur **Run** (en bas à droite), ou Ctrl+Entrée.
+6. Supabase peut afficher une alerte « Potential issue detected… destructive operation ».
+   C'est normal : le script contient des lignes `drop policy if exists` qui remplacent
+   les règles de sécurité si on le relance. Aucune donnée n'est supprimée.
+   Clique sur **Run this query**.
+7. Résultat attendu en bas de l'écran : **Success. No rows returned**.
+
+## 2. Vérifier le résultat
+
+**Les tables existent**
+Menu de gauche > **Table Editor**. Tu dois voir 10 tables :
+`acces`, `admins`, `examens`, `fiches`, `permis`, `questions`, `reponses`,
+`signalements`, `themes`, `themes_revises`.
+Aucune ne doit porter l'étiquette rouge **Unrestricted** (cela voudrait dire que la sécurité par ligne est coupée).
+
+**Les données de départ sont là**
+- Table `permis` : 3 lignes (Fluvial actif, Côtier et CRR inactifs).
+- Table `themes` : 6 lignes, les thèmes du fluvial.
+
+**Contrôle en une requête** : dans le SQL Editor, nouvelle requête, colle puis **Run** :
+
+```sql
+select
+  (select count(*) from public.permis) as permis,                 -- attendu : 3
+  (select count(*) from public.themes) as themes,                 -- attendu : 6
+  (select count(*) from pg_tables
+     where schemaname = 'public' and rowsecurity) as tables_protegees;  -- attendu : 10
+```
+
+**Le conseiller sécurité est au vert**
+Menu de gauche > **Advisors** > **Security Advisor**. Aucune alerte rouge (« Error »)
+ne doit concerner ces tables.
+
+## 3. Ce que contient la base
+
+| Table | Rôle | Qui peut lire | Qui peut écrire |
+| --- | --- | --- | --- |
+| `permis` | Fluvial, Côtier, CRR et leurs règles d'examen (40 questions, 5 fautes max) | Tout le monde | Admin |
+| `themes` | Les 6 thèmes, avec la case `gratuit` | Tout le monde | Admin |
+| `fiches` | Fiches de cours d'un thème (titre, contenu, astuce mémo) | Fiches publiées : tout le monde | Admin |
+| `questions` | QCM, avec source et statut brouillon / relu / publié | Questions publiées : tout le monde | Admin |
+| `examens` | Examens blancs passés (score, fautes, réussi) | L'utilisateur lui-même | L'utilisateur lui-même |
+| `reponses` | Chaque réponse donnée, en examen ou en entraînement | L'utilisateur lui-même | L'utilisateur lui-même |
+| `themes_revises` | Les thèmes « marqués comme révisés » | L'utilisateur lui-même | L'utilisateur lui-même |
+| `acces` | Les Pass achetés (rempli à partir de Stripe, étape 8) | L'utilisateur lui-même | Personne depuis l'app |
+| `signalements` | Les erreurs signalées sur une question | L'auteur et l'admin | L'auteur crée, l'admin traite |
+| `admins` | La liste des comptes administrateurs | Personne depuis l'app | Seulement depuis le SQL Editor |
+
+Remarques :
+- Tant qu'une question ou une fiche est en `brouillon` ou `relu`, elle reste invisible dans l'app.
+- Thèmes gratuits par défaut : **Signalisation & panneaux** et **Signaux sonores**.
+  Pour changer, coche ou décoche la case `gratuit` dans Table Editor > `themes`.
+- Toi, depuis le tableau de bord Supabase, tu vois et modifies tout : la sécurité par ligne
+  s'applique aux utilisateurs de l'app, pas au propriétaire du projet.
+- Les CRR ont un nombre de questions et de fautes vide : format d'examen à confirmer auprès de l'ANFR.
+
+## 4. Plus tard (étape 4) : te déclarer administrateur
+
+Une fois la connexion par lien magique en place et ton compte créé dans l'app,
+colle ceci dans le SQL Editor en remplaçant l'adresse par la tienne, puis **Run** :
+
+```sql
+insert into public.admins (user_id)
+select id from auth.users where email = 'ton-adresse@exemple.fr'
+on conflict do nothing;
+```
