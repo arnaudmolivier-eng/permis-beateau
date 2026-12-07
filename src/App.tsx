@@ -1,18 +1,40 @@
-// Page d'accueil provisoire : elle confirme que le projet démarre.
-// Les vrais écrans (Accueil, Cours, Examens, Progrès) arrivent à l'étape 2.
+import { useEffect, useState } from 'react'
+import { Accueil } from './ecrans/Accueil'
+import { Examen } from './ecrans/Examen'
+import { Fiche } from './ecrans/Fiche'
+import { Progression } from './ecrans/Progression'
+
+// Navigation simple par l'adresse (#/progres, #/cours/signaux-sonores…),
+// sans bibliothèque supplémentaire. Le bouton retour du téléphone fonctionne.
+function lireAdresse() {
+  return window.location.hash.replace(/^#/, '') || '/'
+}
+
 function App() {
-  return (
-    <main className="page">
-      <header className="marque">
-        <img src="/logo-horizon.svg" width="30" height="30" alt="Logo Balisa" />
-        <span className="nom">BALISA</span>
-      </header>
-      <div className="carte">
-        <h1>Prépa permis bateau</h1>
-        <p>Le projet est bien installé. Les écrans arrivent à l'étape suivante.</p>
-      </div>
-    </main>
-  )
+  const [adresse, setAdresse] = useState(lireAdresse)
+
+  useEffect(() => {
+    const surChangement = () => {
+      setAdresse(lireAdresse())
+      window.scrollTo(0, 0)
+    }
+    window.addEventListener('hashchange', surChangement)
+    return () => window.removeEventListener('hashchange', surChangement)
+  }, [])
+
+  const morceaux = adresse.split('/').filter(Boolean)
+
+  switch (morceaux[0]) {
+    case 'cours':
+      return <Fiche key={morceaux[1]} themeId={morceaux[1] ?? 'signaux-sonores'} />
+    case 'examen':
+    case 'entrainement':
+      return <Examen key={adresse} />
+    case 'progres':
+      return <Progression />
+    default:
+      return <Accueil />
+  }
 }
 
 export default App

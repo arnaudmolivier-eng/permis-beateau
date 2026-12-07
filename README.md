@@ -18,3 +18,10 @@ La référence du projet est le fichier [CLAUDE.md](CLAUDE.md).
 - `npm run dev` : lance l'app en local, elle se met à jour à chaque modification.
 - `npm run build` : prépare la version à mettre en ligne (dossier `dist`).
 - `npm run lint` : vérifie la qualité du code.
+
+## Organisation du code
+
+- `src/ecrans/` : les 4 écrans (Accueil, Fiche de cours, Examen, Progression).
+- `src/composants/` : éléments réutilisés (logo, icônes, barre de navigation).
+- `src/donnees/exemple.ts` : données d'exemple, remplacées par Supabase à l'étape 3.
+- `public/` : icônes de l'app, `manifest.webmanifest` (installation sur téléphone) et `sw.js` (fonctionnement hors ligne).

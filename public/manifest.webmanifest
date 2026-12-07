@@ -1,0 +1,17 @@
+{
+  "name": "Balisa — Prépa permis bateau",
+  "short_name": "Balisa",
+  "description": "Prépare l'examen théorique du permis bateau : examens blancs, fiches de cours et entraînement par thème.",
+  "lang": "fr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F3F5F9",
+  "theme_color": "#F3F5F9",
+  "icons": [
+    { "src": "icone-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icone-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icone-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

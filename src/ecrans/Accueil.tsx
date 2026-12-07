@@ -1,0 +1,78 @@
+import { BarreNavigation } from '../composants/BarreNavigation'
+import { IconeChrono } from '../composants/Icones'
+import { Logo } from '../composants/Logo'
+import { permis, permisActif, progressionGlobale, themes } from '../donnees/exemple'
+
+export function Accueil() {
+  return (
+    <div className="ecran">
+      <header className="entete-accueil">
+        <div className="marque">
+          <Logo />
+          <span className="marque-nom">BALISA</span>
+        </div>
+        <p className="sous-titre">Bonjour Matelot</p>
+        <h1 className="titre-ecran">Ta préparation</h1>
+      </header>
+
+      <nav className="pastilles" aria-label="Choix du permis">
+        {permis.map((p) => (
+          <button
+            key={p.id}
+            className={p.id === permisActif.id ? 'pastille active' : 'pastille'}
+            disabled={!p.actif}
+            aria-pressed={p.id === permisActif.id}
+          >
+            {p.actif ? p.nom : `${p.nom} · bientôt`}
+          </button>
+        ))}
+      </nav>
+
+      <section className="carte-hero">
+        <div className="carte-hero-haut">
+          <div>
+            <p className="carte-hero-surtitre">Permis plaisance</p>
+            <h2 className="carte-hero-titre">Option eaux intérieures</h2>
+          </div>
+          <div className="jauge" aria-label={`Progression globale : ${progressionGlobale} %`}>
+            {progressionGlobale}%
+          </div>
+        </div>
+        <p className="carte-hero-texte">
+          Examen théorique : QCM de {permisActif.nbQuestionsExamen} questions, {permisActif.fautesMax} fautes
+          maximum.
+        </p>
+        <a href="#/examen" className="bouton bouton-blanc">
+          <IconeChrono />
+          Lancer un examen blanc
+        </a>
+      </section>
+
+      <section className="section-themes">
+        <div className="section-titre-ligne">
+          <h2 className="section-titre">Entraînement par thème</h2>
+          <a href="#/progres" className="lien-voir-tout">
+            Voir tout
+          </a>
+        </div>
+        {themes.map((t) => (
+          <a key={t.id} href={`#/cours/${t.id}`} className="ligne-theme">
+            <div className="pastille-code">{t.code}</div>
+            <div className="ligne-theme-corps">
+              <div className="ligne-theme-haut">
+                <span className="ligne-theme-nom">{t.nom}</span>
+                <span className="ligne-theme-pct">{t.maitrise}%</span>
+              </div>
+              <div className="piste">
+                <div className="barre" style={{ width: `${t.maitrise}%` }} />
+              </div>
+            </div>
+          </a>
+        ))}
+      </section>
+
+      <div className="espace" />
+      <BarreNavigation actif="accueil" />
+    </div>
+  )
+}
