@@ -7,6 +7,8 @@ export type Permis = {
   nbQuestionsExamen: number
   fautesMax: number
   actif: boolean
+  option: string // libellé affiché dans l'onglet Cours
+  description: string
 }
 
 export type Theme = {
@@ -37,9 +39,33 @@ export type Question = {
 
 // Règles d'examen paramétrables par permis (pas codées en dur dans les écrans)
 export const permis: Permis[] = [
-  { id: 'fluvial', nom: 'Fluvial', nbQuestionsExamen: 40, fautesMax: 5, actif: true },
-  { id: 'cotier', nom: 'Côtier', nbQuestionsExamen: 40, fautesMax: 5, actif: false },
-  { id: 'crr', nom: 'CRR', nbQuestionsExamen: 0, fautesMax: 0, actif: false },
+  {
+    id: 'fluvial',
+    nom: 'Fluvial',
+    nbQuestionsExamen: 40,
+    fautesMax: 5,
+    actif: true,
+    option: 'Option fluviale',
+    description: 'Rivières, canaux et lacs : eaux intérieures',
+  },
+  {
+    id: 'cotier',
+    nom: 'Côtier',
+    nbQuestionsExamen: 40,
+    fautesMax: 5,
+    actif: false,
+    option: 'Option côtière',
+    description: 'En mer, jusqu’à 6 milles d’un abri',
+  },
+  {
+    id: 'crr',
+    nom: 'CRR',
+    nbQuestionsExamen: 0,
+    fautesMax: 0,
+    actif: false,
+    option: 'CRR',
+    description: 'Certificat restreint de radiotéléphoniste',
+  },
 ]
 
 export const permisActif = permis[0]

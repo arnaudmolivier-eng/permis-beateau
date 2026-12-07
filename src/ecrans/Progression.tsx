@@ -66,7 +66,7 @@ export function Progression() {
       <section className="carte-blanche">
         <h2 className="carte-titre">Points faibles à revoir</h2>
         {pointsFaibles.map((t) => (
-          <a key={t.id} href={`#/cours/${t.id}`} className="point-faible">
+          <a key={t.id} href={`#/cours/fluvial/${t.id}`} className="point-faible">
             <div className="point-faible-haut">
               <span className="point-faible-nom">{t.nom}</span>
               <span className="point-faible-pct">{t.maitrise}% de bonnes réponses</span>

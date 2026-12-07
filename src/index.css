@@ -789,3 +789,139 @@ button {
   color: #a50e26;
   font-weight: 600;
 }
+
+/* ---------- Onglet Cours ---------- */
+.liste-options {
+  padding: 0 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.carte-option {
+  min-height: 88px;
+  padding: 16px 18px;
+  border-radius: 18px;
+  background: #fff;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.carte-option.inactive {
+  border: 1px solid var(--bordure-claire);
+  background: transparent;
+}
+
+.option-corps {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.option-nom {
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.carte-option.inactive .option-nom {
+  color: var(--texte-secondaire);
+}
+
+.option-description {
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--texte-secondaire);
+}
+
+.option-detail {
+  margin-top: 4px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--marine);
+}
+
+.option-fleche {
+  display: flex;
+  color: var(--marine);
+  transform: rotate(180deg);
+}
+
+.badge-bientot {
+  padding: 4px 10px;
+  border-radius: 12px;
+  background: var(--piste);
+  color: var(--texte-secondaire);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.section-themes-cours {
+  padding-top: 0;
+}
+
+.ligne-theme-surtitre {
+  font-size: 12px;
+  color: var(--texte-secondaire);
+}
+
+/* ---------- Écran d'un thème ---------- */
+.pastille-code-grande {
+  width: 56px;
+  height: 56px;
+  border-radius: 16px;
+  font-size: 19px;
+  margin-bottom: 8px;
+}
+
+.etiquettes {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 4px;
+}
+
+.etiquette {
+  padding: 4px 10px;
+  border-radius: 12px;
+  background: var(--bleu-clair);
+  color: var(--marine);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.etiquette-revise {
+  background: var(--vert-clair);
+  color: #166b3a;
+}
+
+.bouton-revise {
+  border-color: var(--vert);
+  color: #166b3a;
+}
+
+.carte-vide {
+  margin: 0 20px;
+  padding: 28px 20px;
+  border-radius: 18px;
+  background: #fff;
+  color: var(--marine);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  text-align: center;
+}
+
+.carte-vide strong {
+  color: var(--encre);
+  font-size: 16px;
+}
+
+.carte-vide p {
+  margin: 0;
+  font-size: 14px;
+  color: var(--texte-secondaire);
+}
