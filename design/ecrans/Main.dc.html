@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Accueil</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700;800&amp;display=swap">
+<style>
+body{margin:0}
+a{color:inherit;text-decoration:none}a:hover{color:#0B1733}
+</style>
+</helmet>
+<div style="width: 390px; min-height: 1060px; box-sizing: border-box; background: #F3F5F9; font-family: 'Public Sans', sans-serif; color: #0B1733; display: flex; flex-direction: column">
+<header style="padding: 28px 20px 12px; display: flex; flex-direction: column; gap: 4px">
+<div style="display: flex; align-items: center; gap: 10px; margin-bottom: 12px"><svg width="30" height="30" viewBox="0 0 100 100" role="img" aria-label="Logo Balisa"><defs><clipPath id="disqueHeader"><circle cx="50" cy="50" r="43"></circle></clipPath></defs><circle cx="50" cy="50" r="46" fill="none" stroke="#14295E" stroke-width="6"></circle><g clip-path="url(#disqueHeader)"><circle cx="50" cy="44" r="12" fill="#C8102E"></circle><path d="M0 62 q8.5 -6 17 0 t17 0 t17 0 t17 0 t17 0 t17 0 V100 H0 Z" fill="#14295E"></path></g></svg><span style="font-size: 17px; font-weight: 800; letter-spacing: 0.18em; color: #14295E">BALISA</span></div>
+<p style="margin: 0; font-size: 14px; color: #4A5570">Bonjour Matelot</p>
+<h1 style="margin: 0; font-family: 'Public Sans', sans-serif; font-size: 28px; font-weight: 700; letter-spacing: -0.5px">Ta préparation</h1>
+</header>
+
+<nav aria-label="Choix du permis" style="padding: 8px 20px 16px; display: flex; gap: 8px; flex-wrap: wrap">
+<button style="min-height: 44px; padding: 0 16px; border-radius: 22px; border: none; background: #0B1733; color: #FFFFFF; font: 600 14px 'Public Sans', sans-serif">Fluvial</button>
+<button style="min-height: 44px; padding: 0 16px; border-radius: 22px; border: 1px solid #C9D5DD; background: #FFFFFF; color: #4A5570; font: 500 14px 'Public Sans', sans-serif">Côtier · bientôt</button>
+<button style="min-height: 44px; padding: 0 16px; border-radius: 22px; border: 1px solid #C9D5DD; background: #FFFFFF; color: #4A5570; font: 500 14px 'Public Sans', sans-serif">CRR · bientôt</button>
+</nav>
+
+<section style="margin: 0 20px; padding: 20px; border-radius: 20px; background: {{accent}}; color: #FFFFFF; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 12px">
+<div>
+<p style="margin: 0; font-size: 13px; opacity: 0.85">Permis plaisance</p>
+<h2 style="margin: 2px 0 0; font-family: 'Public Sans', sans-serif; font-size: 22px; font-weight: 700">Option eaux intérieures</h2>
+</div>
+<div style="width: 64px; height: 64px; flex-shrink: 0; border-radius: 50%; border: 5px solid rgba(255,255,255,0.3); box-sizing: border-box; display: flex; align-items: center; justify-content: center; font: 700 17px 'Public Sans', sans-serif">58%</div>
+</div>
+<p style="margin: 0; font-size: 14px; line-height: 1.45; opacity: 0.92">Examen théorique : QCM de 40 questions, 5 fautes maximum.</p>
+<a href="Examen.dc.html" style="min-height: 48px; border-radius: 14px; background: #FFFFFF; color: #0B1733; display: flex; align-items: center; justify-content: center; gap: 8px; font-weight: 600; font-size: 15px">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"></circle><path d="M12 9v4l2 2M9 2h6"></path></svg>
+Lancer un examen blanc
+</a>
+</section>
+
+<section style="padding: 24px 20px 8px; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; justify-content: space-between; align-items: baseline">
+<h2 style="margin: 0; font-family: 'Public Sans', sans-serif; font-size: 19px; font-weight: 600">Entraînement par thème</h2>
+<a href="Progression.dc.html" style="font-size: 13px; font-weight: 600; color: #14295E">Voir tout</a>
+</div>
+<sc-for list="{{themes}}" as="t" hint-placeholder-count="6">
+<a href="Fiche.dc.html" style="min-height: 72px; padding: 12px 14px; border-radius: 16px; background: #FFFFFF; display: flex; align-items: center; gap: 14px">
+<div style="width: 44px; height: 44px; flex-shrink: 0; border-radius: 12px; background: #E7ECF6; color: #14295E; display: flex; align-items: center; justify-content: center; font: 700 15px 'Public Sans', sans-serif">{{t.code}}</div>
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px">
+<div style="display: flex; justify-content: space-between; gap: 8px">
+<span style="font-size: 15px; font-weight: 600">{{t.name}}</span>
+<span style="font-size: 13px; color: #4A5570">{{t.pct}}</span>
+</div>
+<div style="height: 6px; border-radius: 3px; background: #E4EAEE; overflow: hidden"><div style="height: 6px; border-radius: 3px; background: #2B4C9B; width: {{t.pct}}"></div></div>
+</div>
+</a>
+</sc-for>
+</section>
+
+<div style="flex: 1"></div>
+<nav aria-label="Navigation principale" style="height: 76px; padding: 0 12px 8px; background: #FFFFFF; border-top: 1px solid #E1E7EB; display: flex; justify-content: space-around; align-items: center">
+<a href="Main.dc.html" style="min-width: 64px; min-height: 48px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font-size: 11px; font-weight: 600; color: #14295E"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"></path></svg>Accueil</a>
+<a href="Fiche.dc.html" style="min-width: 64px; min-height: 48px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font-size: 11px; color: #4A5570"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"></path><path d="M4 21V5"></path></svg>Cours</a>
+<a href="Examen.dc.html" style="min-width: 64px; min-height: 48px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font-size: 11px; color: #4A5570"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l2 2 4-4"></path><rect x="4" y="3" width="16" height="18" rx="2"></rect></svg>Examens</a>
+<a href="Progression.dc.html" style="min-width: 64px; min-height: 48px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font-size: 11px; color: #4A5570"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"></path></svg>Progrès</a>
+</nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#14295E","options":["#14295E","#0B1733","#C8102E"]},"$preview":{"width":390,"height":1060}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      accent: this.props.accent ?? '#14295E',
+      themes: [
+        { code: 'Si', name: 'Signalisation & panneaux', pct: '72%' },
+        { code: 'Fe', name: 'Feux des bateaux', pct: '45%' },
+        { code: 'So', name: 'Signaux sonores', pct: '80%' },
+        { code: 'Rr', name: 'Règles de route', pct: '60%' },
+        { code: 'Éc', name: 'Écluses & ouvrages', pct: '30%' },
+        { code: 'Sé', name: 'Sécurité à bord', pct: '55%' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

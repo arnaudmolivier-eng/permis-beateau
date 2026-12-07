@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Examen blanc – Question</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700;800&amp;display=swap">
+<style>
+body{margin:0}
+a{color:inherit;text-decoration:none}a:hover{color:#0B1733}
+</style>
+</helmet>
+<div style="width: 390px; min-height: 900px; box-sizing: border-box; background: #F3F5F9; font-family: 'Public Sans', sans-serif; color: #0B1733; display: flex; flex-direction: column">
+<header style="padding: 20px 20px 12px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; align-items: center; justify-content: space-between">
+<a href="Main.dc.html" aria-label="Quitter l'examen" style="width: 44px; height: 44px; border-radius: 12px; background: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></a>
+<span style="font: 600 15px 'Public Sans', sans-serif">Question 12 / 40</span>
+<span style="min-height: 32px; padding: 0 12px; border-radius: 16px; background: #FFFFFF; display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="13" r="8"></circle><path d="M12 9v4l2 2"></path></svg>14:32</span>
+</div>
+<div style="height: 6px; border-radius: 3px; background: #DCE4E9; overflow: hidden"><div style="width: 30%; height: 6px; border-radius: 3px; background: #2B4C9B"></div></div>
+<div style="display: flex; justify-content: space-between; font-size: 13px; color: #4A5570">
+<span>Thème : Signaux sonores</span>
+<span>Fautes : <strong style="color: #0B1733">1 / 5</strong></span>
+</div>
+</header>
+
+<section style="margin: 8px 20px 0; padding: 20px; border-radius: 20px; background: #FFFFFF; display: flex; flex-direction: column; gap: 16px">
+<div style="height: 120px; border-radius: 14px; background: #E7ECF6; display: flex; align-items: center; justify-content: center; gap: 14px; color: #14295E">
+<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5L6 9H3v6h3l5 4z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"></path></svg>
+<span style="font: 700 30px 'Public Sans', sans-serif; letter-spacing: 6px">• • •</span>
+</div>
+<h1 style="margin: 0; font-size: 18px; line-height: 1.4; font-weight: 600">Un bateau devant vous émet trois sons brefs. Que signifie ce signal ?</h1>
+</section>
+
+<section aria-label="Réponses" style="padding: 16px 20px 0; display: flex; flex-direction: column; gap: 10px">
+<sc-for list="{{options}}" as="o" hint-placeholder-count="4">
+<button onClick="{{o.pick}}" style="{{o.style}}">
+<span style="{{o.badge}}">{{o.letter}}</span>
+<span style="flex: 1; text-align: left">{{o.text}}</span>
+</button>
+</sc-for>
+</section>
+
+<sc-if value="{{validated}}" hint-placeholder-val="{{ false }}">
+<section style="margin: 14px 20px 0; padding: 14px 16px; border-radius: 16px; background: {{fbBg}}; display: flex; flex-direction: column; gap: 4px">
+<strong style="font-size: 15px; color: {{fbInk}}">{{fbTitle}}</strong>
+<p style="margin: 0; font-size: 14px; line-height: 1.5; color: #24394A">Trois sons brefs signifient « Je bats en arrière » : le bateau recule. Un son = tribord, deux sons = bâbord.</p>
+</section>
+</sc-if>
+
+<div style="flex: 1; min-height: 20px"></div>
+<footer style="padding: 16px 20px 28px; display: flex; gap: 10px">
+<button style="min-height: 52px; padding: 0 18px; border-radius: 14px; border: 1px solid #C9D5DD; background: #FFFFFF; color: #0B1733; font: 600 15px 'Public Sans', sans-serif">Passer</button>
+<button onClick="{{validate}}" style="flex: 1; min-height: 52px; border-radius: 14px; border: none; background: {{ctaBg}}; color: #FFFFFF; font: 600 15px 'Public Sans', sans-serif">{{ctaLabel}}</button>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":900}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { picked: null, validated: false }; }
+  renderVals() {
+    const { picked, validated } = this.state;
+    const answers = ['Je viens sur tribord', 'Je viens sur bâbord', 'Je bats en arrière', 'Je suis incapable de manœuvrer'];
+    const good = 2;
+    const options = answers.map((text, i) => {
+      let border = '#DCE4E9', bg = '#FFFFFF', badgeBg = '#EDF1F4', badgeInk = '#0B1733';
+      if (validated && i === good) { border = '#1F8A4C'; bg = '#E8F6EE'; badgeBg = '#1F8A4C'; badgeInk = '#FFFFFF'; }
+      else if (validated && i === picked) { border = '#C8102E'; bg = '#FCEDEF'; badgeBg = '#C8102E'; badgeInk = '#FFFFFF'; }
+      else if (!validated && i === picked) { border = '#14295E'; bg = '#E7ECF6'; badgeBg = '#14295E'; badgeInk = '#FFFFFF'; }
+      return {
+        text, letter: 'ABCD'[i],
+        pick: () => { if (!this.state.validated) this.setState({ picked: i }); },
+        style: `min-height: 56px; padding: 10px 14px; border-radius: 14px; border: 2px solid ${border}; background: ${bg}; color: #0B1733; display: flex; align-items: center; gap: 12px; font: 500 15px 'Public Sans', sans-serif; cursor: pointer`,
+        badge: `width: 32px; height: 32px; flex-shrink: 0; border-radius: 9px; background: ${badgeBg}; color: ${badgeInk}; display: flex; align-items: center; justify-content: center; font: 700 14px 'Public Sans', sans-serif`
+      };
+    });
+    const ok = picked === good;
+    return {
+      options, validated,
+      validate: () => {
+        if (this.state.validated) this.setState({ picked: null, validated: false });
+        else if (this.state.picked !== null) this.setState({ validated: true });
+      },
+      ctaBg: picked === null && !validated ? '#9AA3B8' : '#14295E',
+      ctaLabel: validated ? 'Question suivante' : 'Valider',
+      fbBg: ok ? '#E8F6EE' : '#FCEDEF',
+      fbInk: ok ? '#166B3A' : '#A50E26',
+      fbTitle: ok ? 'Bonne réponse' : 'Mauvaise réponse'
+    };
+  }
+}
+</script>
+</body>
+</html>

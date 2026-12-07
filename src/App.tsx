@@ -3,9 +3,12 @@
 function App() {
   return (
     <main className="page">
+      <header className="marque">
+        <img src="/logo-horizon.svg" width="30" height="30" alt="Logo Balisa" />
+        <span className="nom">BALISA</span>
+      </header>
       <div className="carte">
-        <h1>Balisa</h1>
-        <p className="signature">Prépa permis bateau</p>
+        <h1>Prépa permis bateau</h1>
         <p>Le projet est bien installé. Les écrans arrivent à l'étape suivante.</p>
       </div>
     </main>
