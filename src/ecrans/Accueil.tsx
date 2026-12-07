@@ -56,7 +56,7 @@ export function Accueil() {
           </a>
         </div>
         {themes.map((t) => (
-          <a key={t.id} href={`#/cours/${t.id}`} className="ligne-theme">
+          <a key={t.id} href={`#/cours/fluvial/${t.id}`} className="ligne-theme">
             <div className="pastille-code">{t.code}</div>
             <div className="ligne-theme-corps">
               <div className="ligne-theme-haut">

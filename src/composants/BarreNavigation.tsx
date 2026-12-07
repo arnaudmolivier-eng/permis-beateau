@@ -4,7 +4,7 @@ export type Onglet = 'accueil' | 'cours' | 'examens' | 'progres'
 
 const onglets = [
   { id: 'accueil', libelle: 'Accueil', lien: '#/', Icone: IconeAccueil },
-  { id: 'cours', libelle: 'Cours', lien: '#/cours/signaux-sonores', Icone: IconeCours },
+  { id: 'cours', libelle: 'Cours', lien: '#/cours', Icone: IconeCours },
   { id: 'examens', libelle: 'Examens', lien: '#/examen', Icone: IconeExamens },
   { id: 'progres', libelle: 'Progrès', lien: '#/progres', Icone: IconeProgres },
 ] as const

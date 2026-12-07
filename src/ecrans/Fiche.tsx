@@ -1,22 +1,23 @@
 import { useState } from 'react'
 import { BarreNavigation } from '../composants/BarreNavigation'
 import { IconeAmpoule, IconeRetour } from '../composants/Icones'
-import { fiches, permisActif, themes } from '../donnees/exemple'
+import { fiches, permis, themes } from '../donnees/exemple'
 
-export function Fiche({ themeId }: { themeId: string }) {
+export function Fiche({ permisId, themeId }: { permisId: string; themeId: string }) {
   const [revise, setRevise] = useState(false)
   const index = Math.max(0, themes.findIndex((t) => t.id === themeId))
   const theme = themes[index]
+  const p = permis.find((x) => x.id === permisId) ?? permis[0]
   const fiche = fiches.find((f) => f.themeId === theme.id)
 
   return (
     <div className="ecran">
       <header className="entete-retour">
-        <a href="#/" className="bouton-carre" aria-label="Retour">
+        <a href={`#/cours/${p.id}`} className="bouton-carre" aria-label="Retour aux thèmes">
           <IconeRetour />
         </a>
         <span className="sous-titre-petit">
-          {permisActif.nom} · Thème {index + 1} sur {themes.length}
+          {p.nom} · Thème {index + 1} sur {themes.length}
         </span>
       </header>
 
