@@ -6,5 +6,5 @@
 // Où les trouver : Supabase > Project Settings > API Keys (clé « Publishable »)
 // et Project Settings > Data API (« Project URL »).
 // Un fichier .env.local (voir .env.example) peut les remplacer pour des essais.
-export const SUPABASE_URL = ''
-export const SUPABASE_CLE_PUBLIQUE = ''
+export const SUPABASE_URL = 'https://dvjlgqwuohadowqovwfq.supabase.co'
+export const SUPABASE_CLE_PUBLIQUE = 'sb_publishable_61tIIELN9dM7UIsdhvXccA_sIiadfmp'
