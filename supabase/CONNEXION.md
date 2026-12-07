@@ -40,7 +40,7 @@ Supabase > **Authentication** > **URL Configuration** :
   - `http://192.168.*.*:5173/**` (pour tester sur ton téléphone, voir § 5)
 - **Save**.
 
-À l'étape 7, on ajoutera `https://balisa.app/**` et l'adresse de test Cloudflare.
+À l'étape 7, on ajoute `https://balisa.app/**` et l'adresse de test Cloudflare : voir [MISE-EN-LIGNE.md](../MISE-EN-LIGNE.md) § 4.
 
 ## 3. Ajouter le code à 6 chiffres dans l'email (recommandé)
 
