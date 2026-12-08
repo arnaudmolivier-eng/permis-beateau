@@ -1,4 +1,5 @@
 import { supabase } from '../compte/supabase'
+import { urlImage } from './images'
 
 // Une question telle que l'app l'utilise (venant de la table « questions »)
 export type Lettre = 'A' | 'B' | 'C' | 'D'
@@ -40,7 +41,7 @@ function versQuestion(l: LigneQuestion): Question {
     id: l.id,
     themeSlug: theme?.slug ?? '',
     enonce: l.enonce,
-    imageUrl: l.image_url,
+    imageUrl: urlImage(l.image_url),
     reponses: textes
       .filter((r): r is [Lettre, string] => Boolean(r[1]?.trim()))
       .map(([lettre, texte]) => ({ lettre, texte })),

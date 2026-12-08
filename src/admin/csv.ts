@@ -1,3 +1,4 @@
+import { cheminImageValide } from '../moteur/chemin-image'
 import type { Lettre, NouvelleQuestion, QuestionAdmin, Statut, ThemeAdmin } from './donnees'
 
 // Import des questions depuis un fichier CSV (format décrit dans CLAUDE.md) :
@@ -72,20 +73,31 @@ export type LigneAnalysee = {
 export type Analyse = {
   colonnesManquantes: string[]
   lignes: LigneAnalysee[]
+  imagesManquantes: string[] // chemins d'images citées dans le fichier mais absentes du stockage
 }
 
 const normaliser = (s: string) => s.trim().replace(/\s+/g, ' ').toLowerCase()
 
-// Vérifie chaque ligne avant import, sans rien envoyer à la base
-export function analyserCsv(texte: string, themes: ThemeAdmin[], existantes: QuestionAdmin[]): Analyse {
+// Vérifie chaque ligne avant import, sans rien envoyer à la base.
+// imagesDeposees : chemins des images présentes dans le stockage (null = non vérifié)
+export function analyserCsv(
+  texte: string,
+  themes: ThemeAdmin[],
+  existantes: QuestionAdmin[],
+  imagesDeposees: Set<string> | null = null,
+): Analyse {
   const { lignes } = lireCsv(texte)
   const [entete = [], ...donnees] = lignes
   const index = new Map(entete.map((c, i) => [c.trim().toLowerCase(), i]))
   const colonnesManquantes = COLONNES_CSV.filter((c) => c !== 'image' && !index.has(c))
-  if (colonnesManquantes.length) return { colonnesManquantes, lignes: [] }
+  if (colonnesManquantes.length) return { colonnesManquantes, lignes: [], imagesManquantes: [] }
 
-  const cle = (themeId: string, enonce: string) => `${themeId}|${normaliser(enonce)}`
-  const dejaLa = new Set(existantes.map((q) => cle(q.theme_id, q.enonce)))
+  // Une question est un doublon si même thème + même énoncé + même image
+  // (« Que signifie ce panneau ? » revient avec des panneaux différents)
+  const cle = (themeId: string, enonce: string, image: string | null) =>
+    `${themeId}|${normaliser(enonce)}|${(image ?? '').trim().toLowerCase()}`
+  const dejaLa = new Set(existantes.map((q) => cle(q.theme_id, q.enonce, q.image_url)))
+  const imagesManquantes = new Set<string>()
   const val = (l: string[], c: string) => (index.has(c) ? (l[index.get(c)!] ?? '').trim() : '')
 
   const analysees = donnees.map((l, n): LigneAnalysee => {
@@ -112,8 +124,14 @@ export function analyserCsv(texte: string, themes: ThemeAdmin[], existantes: Que
     const source = val(l, 'source')
     if (statut === 'publie' && !source) erreurs.push('Une question publiée doit avoir une source')
 
-    const doublon = Boolean(theme && enonce && dejaLa.has(cle(theme.id, enonce)))
-    if (theme && enonce) dejaLa.add(cle(theme.id, enonce))
+    const image = val(l, 'image')
+    if (image && !cheminImageValide(image))
+      erreurs.push("Image : adresse https://… ou chemin d'image (ex. signalisation/A1.png)")
+    else if (image && imagesDeposees && !/^https:\/\//i.test(image) && !imagesDeposees.has(image))
+      imagesManquantes.add(image)
+
+    const doublon = Boolean(theme && enonce && dejaLa.has(cle(theme.id, enonce, image)))
+    if (theme && enonce) dejaLa.add(cle(theme.id, enonce, image))
 
     return {
       numero: n + 2,
@@ -126,7 +144,7 @@ export function analyserCsv(texte: string, themes: ThemeAdmin[], existantes: Que
           : {
               theme_id: theme.id,
               enonce,
-              image_url: val(l, 'image') || null,
+              image_url: image || null,
               reponse_a: reponses[0],
               reponse_b: reponses[1],
               reponse_c: reponses[2] || null,
@@ -138,5 +156,5 @@ export function analyserCsv(texte: string, themes: ThemeAdmin[], existantes: Que
             },
     }
   })
-  return { colonnesManquantes: [], lignes: analysees }
+  return { colonnesManquantes: [], lignes: analysees, imagesManquantes: [...imagesManquantes].sort() }
 }

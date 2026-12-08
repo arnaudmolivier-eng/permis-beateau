@@ -1,6 +1,14 @@
 import { useState, type ChangeEvent } from 'react'
 import { analyserCsv, COLONNES_CSV, MODELE_CSV, type Analyse } from './csv'
-import { chargerQuestionsAdmin, importerQuestions, messageErreur, type NouvelleQuestion, type ThemeAdmin } from './donnees'
+import {
+  chargerQuestionsAdmin,
+  deposerImage,
+  importerQuestions,
+  listerImages,
+  messageErreur,
+  type NouvelleQuestion,
+  type ThemeAdmin,
+} from './donnees'
 
 // Lit un fichier en UTF-8, ou en Windows-1252 s'il vient d'un vieil Excel (accents cassés sinon)
 async function lireFichier(fichier: File): Promise<string> {
@@ -17,6 +25,113 @@ function telechargerModele() {
   lien.download = 'modele-questions-balisa.csv'
   lien.click()
   setTimeout(() => URL.revokeObjectURL(lien.href), 1000)
+}
+
+// Dossiers du stockage cités par la colonne image (ex. « signalisation » pour signalisation/A1.png)
+function dossiersImages(texte: string, themes: ThemeAdmin[]) {
+  const analyse = analyserCsv(texte, themes, [])
+  return [
+    ...new Set(
+      analyse.lignes
+        .map((l) => l.question?.image_url ?? '')
+        .filter((c) => c && !/^https:\/\//i.test(c))
+        .map((c) => c.split('/').slice(0, -1).join('/')),
+    ),
+  ]
+}
+
+// Dépôt des images dans le stockage Supabase (bucket « questions »)
+function DepotImages({ themes }: { themes: ThemeAdmin[] }) {
+  const [dossier, setDossier] = useState('signalisation')
+  const [fichiers, setFichiers] = useState<File[]>([])
+  const [faites, setFaites] = useState(0)
+  const [etat, setEtat] = useState<'saisie' | 'envoi' | 'fini'>('saisie')
+  const [echecs, setEchecs] = useState<string[]>([])
+  const [erreur, setErreur] = useState<string | null>(null)
+
+  const dossierPropre = dossier.trim().replace(/^\/+|\/+$/g, '')
+  const dossierValide = /^[A-Za-z0-9._-]+(\/[A-Za-z0-9._-]+)*$/.test(dossierPropre)
+
+  async function envoyer() {
+    setErreur(null)
+    setEchecs([])
+    setFaites(0)
+    setEtat('envoi')
+    const rates: string[] = []
+    for (let i = 0; i < fichiers.length; i++) {
+      const f = fichiers[i]
+      try {
+        await deposerImage(`${dossierPropre}/${f.name}`, f)
+      } catch (e) {
+        rates.push(`${f.name} : ${messageErreur(e)}`)
+        // Stockage absent ou droits refusés : inutile d'essayer les suivantes
+        if (i === 0 && /stockage|administrateur/.test(rates[0])) {
+          setErreur(messageErreur(e))
+          setEtat('saisie')
+          return
+        }
+      }
+      setFaites(i + 1)
+    }
+    setEchecs(rates)
+    setEtat('fini')
+  }
+
+  return (
+    <section className="carte-blanche">
+      <strong className="carte-titre">2. Dépose les images (si les questions en ont)</strong>
+      <p className="texte-aide">
+        La colonne <strong>image</strong> contient le chemin de l'image, par exemple{' '}
+        <code className="adm-code">signalisation/A1.png</code> : le dossier, puis le nom exact du fichier. Choisis le
+        dossier, puis sélectionne toutes les images d'un coup (Ctrl+A ou Cmd+A dans la fenêtre de choix). Une image
+        déjà déposée avec le même nom est remplacée.
+      </p>
+      <label className="champ">
+        <span className="champ-libelle">Dossier de destination</span>
+        <input
+          className="champ-saisie"
+          value={dossier}
+          onChange={(e) => setDossier(e.target.value)}
+          list="dossiers-themes"
+        />
+        <datalist id="dossiers-themes">
+          {themes.map((t) => (
+            <option key={t.id} value={t.slug} />
+          ))}
+        </datalist>
+      </label>
+      <label className="bouton bouton-secondaire bouton-48 adm-fichier">
+        {fichiers.length ? `${fichiers.length} image${fichiers.length > 1 ? 's' : ''} choisie${fichiers.length > 1 ? 's' : ''}` : 'Choisir les images'}
+        <input
+          type="file"
+          multiple
+          accept="image/png,image/jpeg,image/webp,image/svg+xml"
+          onChange={(e) => {
+            setFichiers(Array.from(e.target.files ?? []))
+            setEtat('saisie')
+          }}
+        />
+      </label>
+      {!dossierValide && <p className="message-erreur">Dossier : lettres, chiffres, tirets, sans espace ni accent.</p>}
+      <button
+        type="button"
+        className="bouton bouton-principal"
+        onClick={envoyer}
+        disabled={!fichiers.length || !dossierValide || etat === 'envoi'}
+      >
+        {etat === 'envoi'
+          ? `Envoi en cours… ${faites} / ${fichiers.length}`
+          : `Déposer ${fichiers.length || ''} image${fichiers.length > 1 ? 's' : ''} dans « ${dossierPropre} »`}
+      </button>
+      {erreur && <p className="message-erreur">{erreur}</p>}
+      {etat === 'fini' && (
+        <p className={echecs.length ? 'message-erreur' : 'texte-aide'}>
+          {faites - echecs.length} image{faites - echecs.length > 1 ? 's' : ''} déposée
+          {faites - echecs.length > 1 ? 's' : ''}.{echecs.length > 0 && ` Échecs : ${echecs.join(' · ')}`}
+        </p>
+      )}
+    </section>
+  )
 }
 
 export function ImportCsv({ themes }: { themes: ThemeAdmin[] }) {
@@ -43,7 +158,17 @@ export function ImportCsv({ themes }: { themes: ThemeAdmin[] }) {
     try {
       // On relit les questions existantes pour repérer les doublons
       const existantes = await chargerQuestionsAdmin()
-      setAnalyse(analyserCsv(texte, themes, existantes))
+      // On vérifie aussi que les images citées sont bien déposées
+      let deposees: Set<string> | null = null
+      const dossiers = dossiersImages(texte, themes)
+      if (dossiers.length) {
+        try {
+          deposees = await listerImages(dossiers)
+        } catch (e) {
+          setErreur(`Impossible de vérifier les images : ${messageErreur(e)}`)
+        }
+      }
+      setAnalyse(analyserCsv(texte, themes, existantes, deposees))
     } catch (e) {
       setErreur(messageErreur(e))
     }
@@ -106,8 +231,10 @@ export function ImportCsv({ themes }: { themes: ThemeAdmin[] }) {
         </button>
       </section>
 
+      <DepotImages themes={themes} />
+
       <section className="carte-blanche">
-        <strong className="carte-titre">2. Choisis le fichier</strong>
+        <strong className="carte-titre">3. Choisis le fichier</strong>
         <label className="bouton bouton-secondaire bouton-48 adm-fichier">
           {nomFichier ?? 'Choisir un fichier .csv'}
           <input type="file" accept=".csv,text/csv" onChange={choisirFichier} />
@@ -139,7 +266,7 @@ export function ImportCsv({ themes }: { themes: ThemeAdmin[] }) {
 
       {analyse && (
         <section className="carte-blanche">
-          <strong className="carte-titre">3. Résultat de la vérification</strong>
+          <strong className="carte-titre">4. Résultat de la vérification</strong>
           {analyse.colonnesManquantes.length > 0 ? (
             <p className="message-erreur">
               Colonnes manquantes dans la première ligne : {analyse.colonnesManquantes.join(', ')}.
@@ -154,7 +281,7 @@ export function ImportCsv({ themes }: { themes: ThemeAdmin[] }) {
                 {doublons.length > 0 && (
                   <li>
                     <strong>{doublons.length}</strong> déjà présente{doublons.length > 1 ? 's' : ''} (même thème, même
-                    énoncé) : ignorée{doublons.length > 1 ? 's' : ''}
+                    énoncé, même image) : ignorée{doublons.length > 1 ? 's' : ''}
                   </li>
                 )}
                 {enErreur.length > 0 && (
@@ -164,6 +291,14 @@ export function ImportCsv({ themes }: { themes: ThemeAdmin[] }) {
                   </li>
                 )}
               </ul>
+
+              {analyse.imagesManquantes.length > 0 && (
+                <p className="message-erreur">
+                  {analyse.imagesManquantes.length} image{analyse.imagesManquantes.length > 1 ? 's' : ''} pas encore
+                  déposée{analyse.imagesManquantes.length > 1 ? 's' : ''} (étape 2) : {analyse.imagesManquantes.slice(0, 20).join(', ')}
+                  {analyse.imagesManquantes.length > 20 && '…'}. Les questions concernées s'afficheraient sans image.
+                </p>
+              )}
 
               {enErreur.length > 0 && (
                 <div className="adm-erreurs-csv">

@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState, type FormEvent } from 'react'
+import { cheminImageValide, urlImage } from '../moteur/images'
 import { aller, annoncer, BadgeStatut, BadgeTest, ChoixStatut, ChoixTheme, formaterDate, useAnnonce } from './communs'
 import {
   changerStatutQuestions,
@@ -275,8 +276,8 @@ function verifier(q: NouvelleQuestion): string[] {
     erreurs.push(`La bonne réponse est ${q.bonne_reponse}, mais cette réponse est vide.`)
   if (q.statut === 'publie' && !q.source?.trim())
     erreurs.push('Indique la source réglementaire avant de publier la question.')
-  if (q.image_url?.trim() && !/^https:\/\//.test(q.image_url.trim()))
-    erreurs.push("L'adresse de l'image doit commencer par https://")
+  if (q.image_url?.trim() && !cheminImageValide(q.image_url.trim()))
+    erreurs.push("Image : mets une adresse https://… ou un chemin d'image déposée (ex. signalisation/A1.png)")
   return erreurs
 }
 
@@ -437,16 +438,20 @@ export function FormulaireQuestion({ themes, id }: { themes: ThemeAdmin[]; id?: 
           />
         </label>
         <label className="champ">
-          <span className="champ-libelle">Image (facultatif) : adresse https de l'illustration</span>
+          <span className="champ-libelle">
+            Image (facultatif) : chemin d'une image déposée (ex. signalisation/A1.png) ou adresse https
+          </span>
           <input
             className="champ-saisie"
-            type="url"
+            type="text"
             value={q.image_url ?? ''}
             onChange={(e) => maj({ image_url: e.target.value })}
-            placeholder="https://…"
+            placeholder="signalisation/A1.png"
           />
         </label>
-        {q.image_url?.startsWith('https://') && <img className="question-image" src={q.image_url} alt="" />}
+        {q.image_url?.trim() && cheminImageValide(q.image_url.trim()) && (
+          <img className="question-image" src={urlImage(q.image_url) ?? undefined} alt="" />
+        )}
       </section>
 
       <section className="carte-blanche">
