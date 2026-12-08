@@ -116,3 +116,29 @@ delete from public.questions where source = 'TEST-BALISA';
 - **Réviser mes erreurs** = les questions dont ta dernière réponse est fausse ou passée.
 - Examen blanc : une question passée compte comme une faute. Il faut au moins
   40 questions publiées pour pouvoir lancer un examen.
+
+## 6. Étape 6 : page d'administration (aucun script à lancer)
+
+La base contient déjà tout ce qu'il faut (droits admin, statuts, signalements) :
+**aucun script SQL n'est nécessaire** pour cette étape.
+
+**Ouvrir l'administration**
+1. Dans l'app, connecte-toi avec ton adresse administrateur (icône compte en haut de l'Accueil).
+2. L'écran « Mon compte » affiche un bouton **Administration du contenu**.
+   Adresse directe : `https://balisa.app/#/admin`.
+3. Si le message « Ce compte n'est pas administrateur » s'affiche, lance la requête
+   de la partie 4 ci-dessus avec ton adresse.
+
+**Les 4 rubriques**
+- **Questions** : créer, modifier, supprimer, publier ou dépublier. Les questions factices
+  portent une étiquette rouge **TEST** ; le filtre « Mes vraies questions seulement » les masque.
+  Une question ne peut être publiée que si sa source réglementaire est remplie.
+- **Fiches de cours** : une ou plusieurs fiches par thème, avec un onglet **Aperçu**.
+  Dès qu'une fiche est publiée, elle remplace le texte d'exemple dans l'onglet Cours de l'app.
+- **Signalements** : les erreurs signalées par les utilisateurs, avec un lien vers la question
+  à corriger et un bouton « Marquer comme traité ».
+- **Import CSV** : télécharge le modèle, remplis-le (Excel, Google Sheets…), puis
+  « Vérifier le fichier » : l'app liste les lignes en erreur et ignore les doublons avant l'import.
+
+La sécurité ne dépend pas de la page : même en tapant l'adresse `#/admin`, un compte
+non administrateur ne peut rien lire ni modifier (règles RLS de la base).

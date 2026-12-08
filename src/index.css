@@ -1206,3 +1206,609 @@ button {
 .avertissement-compte {
   display: block;
 }
+
+/* ---------- Fiches de cours rédigées dans l'administration (étape 6) ---------- */
+.fiche-cours {
+  margin: 0 20px 16px;
+  padding: 18px;
+  border-radius: 20px;
+  background: #fff;
+}
+
+.fiche-cours-titre {
+  margin: 0 0 8px;
+  font-size: 19px;
+  font-weight: 700;
+}
+
+.texte-cours {
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--encre);
+}
+
+.texte-cours > :first-child {
+  margin-top: 0;
+}
+
+.texte-cours > :last-child {
+  margin-bottom: 0;
+}
+
+.texte-cours p {
+  margin: 0 0 12px;
+}
+
+.texte-cours h2 {
+  margin: 18px 0 8px;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.texte-cours h3 {
+  margin: 14px 0 6px;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--marine);
+}
+
+.texte-cours ul,
+.texte-cours ol {
+  margin: 0 0 12px;
+  padding-left: 22px;
+}
+
+.texte-cours li {
+  margin-bottom: 4px;
+}
+
+.tableau-cours-cadre {
+  margin: 0 0 12px;
+  overflow-x: auto;
+}
+
+.tableau-cours {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.tableau-cours th,
+.tableau-cours td {
+  padding: 10px 8px;
+  border-bottom: 1px solid var(--bordure-claire);
+  text-align: left;
+  vertical-align: top;
+}
+
+.tableau-cours th {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--texte-secondaire);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.tableau-cours tr:last-child td {
+  border-bottom: none;
+}
+
+/* ---------- Page d'administration (étape 6) ---------- */
+.ecran-admin {
+  max-width: 860px;
+  padding-bottom: 32px;
+}
+
+.adm-entete {
+  padding: 16px 20px 4px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.adm-entete .marque {
+  margin-bottom: 0;
+}
+
+.adm-entete-titre {
+  margin-left: auto;
+  padding: 4px 10px;
+  border-radius: 12px;
+  background: var(--marine);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.adm-onglets {
+  margin: 12px 20px 0;
+  padding: 4px;
+  border-radius: 16px;
+  background: #fff;
+  display: flex;
+  gap: 4px;
+  overflow-x: auto;
+}
+
+.adm-onglet {
+  flex: 1 0 auto;
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--texte-secondaire);
+  white-space: nowrap;
+}
+
+.adm-onglet.actif {
+  background: var(--marine);
+  color: #fff;
+}
+
+.adm-compteur {
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 10px;
+  background: var(--cocarde);
+  color: #fff;
+  font-size: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.adm-barre-titre {
+  margin: 18px 20px 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.adm-barre-titre .lien-bouton {
+  padding: 0;
+  text-decoration: none;
+}
+
+.adm-formulaire .adm-barre-titre + .adm-barre-titre {
+  margin-top: 4px;
+}
+
+.adm-bouton-auto {
+  padding: 0 18px;
+}
+
+.adm-marge {
+  margin: 8px 20px 0;
+}
+
+.adm-annonce {
+  margin: 14px 20px 0;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--vert-clair);
+  color: #166b3a;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.adm-chiffres {
+  margin: 16px 20px 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+  gap: 8px;
+}
+
+.adm-chiffre {
+  padding: 12px 14px;
+  border-radius: 16px;
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.adm-chiffre-valeur {
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.adm-chiffre-libelle {
+  font-size: 12px;
+  color: var(--texte-secondaire);
+}
+
+.adm-chiffre.rouge .adm-chiffre-valeur {
+  color: var(--cocarde);
+}
+
+.adm-filtres {
+  margin: 12px 20px 0;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+}
+
+@media (min-width: 700px) {
+  .adm-filtres {
+    grid-template-columns: 2fr 1fr 1fr 1.4fr;
+  }
+}
+
+.adm-select,
+.adm-recherche {
+  min-height: 48px;
+  width: 100%;
+  font-size: 15px;
+}
+
+.adm-liste {
+  margin: 16px 20px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.adm-liste-entete {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.adm-groupe-titre {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 16px;
+}
+
+.adm-pastille {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  font-size: 13px;
+}
+
+.adm-aucune {
+  padding: 0 4px 8px;
+}
+
+.adm-vide {
+  margin: 0;
+}
+
+.adm-ligne {
+  padding: 14px 16px;
+  border-radius: 16px;
+  background: #fff;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.adm-ligne-corps {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.adm-ligne-badges {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.adm-ligne-theme {
+  font-size: 12px;
+  color: var(--texte-secondaire);
+}
+
+.adm-ligne-texte {
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.4;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.adm-ligne-meta {
+  font-size: 12px;
+  color: var(--texte-secondaire);
+}
+
+.adm-ligne-actions {
+  flex-shrink: 0;
+}
+
+.adm-bouton-petit {
+  min-height: 44px;
+  padding: 0 14px;
+  font-size: 14px;
+}
+
+.adm-bouton-petit:disabled {
+  color: var(--desactive);
+  cursor: default;
+}
+
+.adm-badge {
+  padding: 3px 8px;
+  border-radius: 10px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.adm-badge-brouillon {
+  background: var(--piste);
+  color: var(--texte-secondaire);
+}
+
+.adm-badge-relu {
+  background: var(--bleu-clair);
+  color: var(--marine);
+}
+
+.adm-badge-publie {
+  background: var(--vert-clair);
+  color: #166b3a;
+}
+
+.adm-badge-test {
+  background: var(--rouge-clair);
+  color: #8e0b20;
+}
+
+.adm-badge-signal {
+  background: var(--cocarde);
+  color: #fff;
+}
+
+.adm-segments {
+  padding: 4px;
+  border-radius: 14px;
+  background: var(--piste);
+  display: flex;
+  gap: 4px;
+}
+
+.adm-segment {
+  flex: 1;
+  min-height: 44px;
+  border: none;
+  border-radius: 11px;
+  background: transparent;
+  color: var(--texte-secondaire);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.adm-segment.actif {
+  background: #fff;
+  color: var(--encre);
+  box-shadow: 0 1px 2px rgba(11, 23, 51, 0.12);
+}
+
+.adm-segment-publie.actif {
+  background: var(--vert);
+  color: #fff;
+}
+
+.adm-reponse {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.adm-lettre {
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  border: 1px solid var(--bordure);
+  border-radius: 12px;
+  background: #fff;
+  color: var(--encre);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.adm-lettre.bonne {
+  border-color: var(--vert);
+  background: var(--vert);
+  color: #fff;
+}
+
+.adm-reponse-saisie {
+  flex: 1;
+  min-width: 0;
+  min-height: 48px;
+}
+
+.adm-deux-champs {
+  display: flex;
+  gap: 10px;
+}
+
+.adm-champ-large {
+  flex: 1;
+  min-width: 0;
+}
+
+.adm-champ-ordre {
+  width: 90px;
+}
+
+.adm-contenu {
+  min-height: 260px;
+  font-size: 15px;
+}
+
+.adm-aide summary {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  color: var(--marine);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.adm-aide pre {
+  margin: 4px 0 0;
+  padding: 12px;
+  border-radius: 12px;
+  background: var(--fond);
+  font-size: 13px;
+  line-height: 1.5;
+  white-space: pre-wrap;
+}
+
+.adm-apercu {
+  min-height: 120px;
+  padding: 4px 2px;
+}
+
+.adm-astuce-apercu {
+  margin: 12px 0 0;
+}
+
+.adm-lien-danger {
+  align-self: center;
+  color: var(--cocarde);
+}
+
+.adm-signalements-question {
+  border: 1px solid var(--cocarde);
+}
+
+.adm-signalement {
+  padding-top: 10px;
+  border-top: 1px solid var(--bordure-claire);
+}
+
+.adm-signalement.traite {
+  opacity: 0.6;
+}
+
+.adm-signalement-message {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.45;
+}
+
+.adm-signalement-pied {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.adm-pastilles {
+  padding: 12px 20px 0;
+}
+
+.adm-signal {
+  margin: 0;
+  gap: 10px;
+}
+
+.adm-signal.traite {
+  opacity: 0.7;
+}
+
+.adm-signal-question {
+  padding: 12px;
+  border-radius: 12px;
+  background: var(--fond);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.adm-signal-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.adm-signal-actions .bouton {
+  font-size: 14px;
+  text-align: center;
+}
+
+.adm-code {
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+.adm-fichier {
+  position: relative;
+  cursor: pointer;
+}
+
+.adm-fichier input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.adm-bilan {
+  margin: 0;
+  padding-left: 20px;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.adm-bilan-erreur {
+  color: #8e0b20;
+}
+
+.adm-erreurs-csv {
+  max-height: 320px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.adm-erreur-csv {
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--rouge-clair);
+  color: #5a1420;
+  font-size: 13px;
+  line-height: 1.4;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.adm-aide textarea {
+  width: 100%;
+}
+
+@media (max-width: 599px) {
+  .adm-onglets {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+}
