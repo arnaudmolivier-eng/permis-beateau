@@ -712,8 +712,8 @@ button {
 
 .seuil-libelle {
   position: absolute;
-  left: 0;
-  padding-right: 4px;
+  right: 0; /* à droite : les barres partent de la gauche */
+  padding-left: 4px;
   background: #fff;
   font-size: 11px;
   font-weight: 600;
@@ -721,7 +721,8 @@ button {
 }
 
 .colonne {
-  flex: 1;
+  flex: 0 1 44px; /* barres de largeur fixe, même avec un seul examen */
+  min-width: 0;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -729,6 +730,10 @@ button {
 }
 
 .colonne-score {
+  position: relative; /* passe devant la ligne de seuil */
+  padding: 0 3px;
+  border-radius: 4px;
+  background: #fff;
   font-size: 11px;
   font-weight: 600;
   color: #24394a;
@@ -1196,4 +1201,8 @@ button {
   padding: 12px 14px;
   resize: vertical;
   line-height: 1.4;
+}
+
+.avertissement-compte {
+  display: block;
 }

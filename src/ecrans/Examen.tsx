@@ -273,6 +273,13 @@ function Serie({
         </div>
       </header>
 
+      {!session && numero === 0 && (
+        <a href="#/compte" className="message-erreur message-marge avertissement-compte">
+          Tu n'es pas connecté : {examen ? 'ce résultat ne sera pas enregistré' : 'tes réponses ne seront pas enregistrées'}.{' '}
+          <span className="lien-souligne">Me connecter</span>
+        </a>
+      )}
+
       <section className="carte-question">
         {q.imageUrl && <img className="question-image" src={q.imageUrl} alt="" />}
         <h1 className="enonce">{q.enonce}</h1>
@@ -428,8 +435,9 @@ function Resultat({
           </p>
         )}
         {enregistrement === 'hors-compte' && (
-          <a href="#/compte" className="message-info">
-            <span className="lien-souligne">Connecte-toi</span> pour enregistrer tes résultats et suivre ta progression.
+          <a href="#/compte" className="message-erreur avertissement-compte">
+            Tu n'étais pas connecté : ce résultat n'a pas été enregistré.{' '}
+            <span className="lien-souligne">Me connecter</span> pour suivre ta progression.
           </a>
         )}
       </div>
