@@ -1,4 +1,5 @@
 import { useEffect, useState, type FormEvent } from 'react'
+import { useEstAdmin } from '../admin/donnees'
 import { BarreNavigation } from '../composants/BarreNavigation'
 import { IconeCompte, IconeEmail, IconeRetour } from '../composants/Icones'
 import { oublierErreurLien, useSession } from '../compte/session'
@@ -21,6 +22,7 @@ const DELAI_RENVOI = 60 // secondes avant de pouvoir redemander un lien
 
 export function Compte() {
   const { chargement, session, erreurLien } = useSession()
+  const admin = useEstAdmin()
   const [email, setEmail] = useState('')
   const [etape, setEtape] = useState<'email' | 'envoye'>('email')
   const [code, setCode] = useState('')
@@ -98,6 +100,11 @@ export function Compte() {
           Ta progression (thèmes révisés, et bientôt tes examens) est enregistrée sur ton compte : tu la
           retrouves sur n'importe quel appareil.
         </p>
+        {admin === true && (
+          <a href="#/admin" className="bouton bouton-principal">
+            Administration du contenu
+          </a>
+        )}
         <button className="bouton bouton-secondaire" onClick={seDeconnecter} disabled={enCours}>
           Se déconnecter
         </button>

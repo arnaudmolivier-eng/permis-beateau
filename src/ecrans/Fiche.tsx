@@ -3,7 +3,9 @@ import { BarreNavigation } from '../composants/BarreNavigation'
 import { IconeAmpoule, IconeCours, IconeExamens, IconeRetour } from '../composants/Icones'
 import { chargerRevises, ecrireLocal, enregistrerRevise, lireLocal } from '../compte/revises'
 import { useSession } from '../compte/session'
+import { TexteCours } from '../composants/TexteCours'
 import { fiches, permis, themes } from '../donnees/exemple'
+import { useFiches, type FicheCours } from '../moteur/fiches'
 
 function trouver(permisId: string, themeId: string) {
   const index = Math.max(0, themes.findIndex((t) => t.id === themeId))
@@ -16,6 +18,8 @@ function trouver(permisId: string, themeId: string) {
 // Écran d'un thème : 3 boutons (Cours, S'entraîner, Marquer comme révisé)
 export function Theme({ permisId, themeId }: { permisId: string; themeId: string }) {
   const { index, theme, p, fiche } = trouver(permisId, themeId)
+  const ficheBase = useFiches(p.id, theme.id)
+  const coursDisponible = ficheBase.fiches.length > 0 || Boolean(fiche)
   const { session, chargement } = useSession()
   const [revises, setRevises] = useState<string[]>(lireLocal)
   const [erreur, setErreur] = useState<string | null>(null)
@@ -62,7 +66,7 @@ export function Theme({ permisId, themeId }: { permisId: string; themeId: string
         <div className="pastille-code pastille-code-grande">{theme.code}</div>
         <h1 className="titre-ecran">{theme.nom}</h1>
         <div className="etiquettes">
-          <span className="etiquette">{fiche ? 'Cours disponible' : 'Cours à venir'}</span>
+          <span className="etiquette">{coursDisponible ? 'Cours disponible' : 'Cours à venir'}</span>
           {revise && <span className="etiquette etiquette-revise">Révisé</span>}
         </div>
       </section>
@@ -97,9 +101,33 @@ export function Theme({ permisId, themeId }: { permisId: string; themeId: string
   )
 }
 
-// Page « Cours » d'un thème : affiche le contenu rédigé par le porteur du projet
+// Une fiche rédigée dans la page d'administration
+function BlocFiche({ fiche, afficherTitre }: { fiche: FicheCours; afficherTitre: boolean }) {
+  return (
+    <>
+      <section className="fiche-cours">
+        {afficherTitre && <h2 className="fiche-cours-titre">{fiche.titre}</h2>}
+        <TexteCours texte={fiche.contenu} />
+      </section>
+      {fiche.astuce?.trim() && (
+        <section className="astuce">
+          <IconeAmpoule />
+          <div className="astuce-corps">
+            <strong className="astuce-titre">Astuce mémo</strong>
+            <p className="astuce-texte">{fiche.astuce}</p>
+          </div>
+        </section>
+      )}
+    </>
+  )
+}
+
+// Page « Cours » d'un thème : affiche les fiches publiées depuis l'administration.
+// Tant qu'aucune fiche n'est publiée pour ce thème, l'exemple de la maquette reste affiché.
 export function Fiche({ permisId, themeId }: { permisId: string; themeId: string }) {
   const { index, theme, p, fiche } = trouver(permisId, themeId)
+  const { chargement, fiches: fichesBase } = useFiches(p.id, theme.id)
+  const depuisBase = fichesBase.length > 0
 
   return (
     <div className="ecran">
@@ -114,10 +142,16 @@ export function Fiche({ permisId, themeId }: { permisId: string; themeId: string
 
       <section className="fiche-intro">
         <h1 className="titre-ecran">{theme.nom}</h1>
-        {fiche && <p className="texte-intro">{fiche.intro}</p>}
+        {!chargement && !depuisBase && fiche && <p className="texte-intro">{fiche.intro}</p>}
       </section>
 
-      {fiche ? (
+      {chargement ? (
+        <p className="texte-intro centre">Chargement…</p>
+      ) : depuisBase ? (
+        fichesBase.map((f) => (
+          <BlocFiche key={f.id} fiche={f} afficherTitre={fichesBase.length > 1 || f.titre !== theme.nom} />
+        ))
+      ) : fiche ? (
         <>
           <section className="tableau-signaux">
             {fiche.signaux.map((s) => (
