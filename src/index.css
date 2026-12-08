@@ -1096,3 +1096,104 @@ button {
   line-height: 1.5;
   color: var(--texte-secondaire);
 }
+
+/* ---------- Moteur d'examen et d'entraînement (étape 5) ---------- */
+.message-marge {
+  margin: 10px 20px 0;
+}
+
+.question-image {
+  width: 100%;
+  max-height: 220px;
+  object-fit: contain;
+  border-radius: 12px;
+  background: var(--bleu-clair);
+}
+
+.carte-score {
+  margin: 0 20px;
+  padding: 22px 20px;
+  border-radius: 20px;
+  background: #e4eaee;
+  color: var(--encre);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  text-align: center;
+}
+
+.carte-score.reussi,
+.carte-score.neutre {
+  background: var(--marine);
+  color: #fff;
+}
+
+.carte-score-valeur {
+  font-size: 40px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+.carte-score-libelle {
+  font-size: 14px;
+  font-weight: 500;
+  opacity: 0.9;
+}
+
+.liste-corrections {
+  padding: 4px 20px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.correction-examen {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.correction-enonce {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.correction-ligne {
+  margin: 0;
+  padding: 8px 12px;
+  border-radius: 10px;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.correction-ligne.fausse {
+  background: var(--rouge-clair);
+  color: #8e0b20;
+}
+
+.correction-ligne.bonne {
+  background: var(--vert-clair);
+  color: #166b3a;
+}
+
+.signalement {
+  margin: 4px 20px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.correction-examen .signalement {
+  margin: 0;
+}
+
+.champ-zone {
+  min-height: 88px;
+  padding: 12px 14px;
+  resize: vertical;
+  line-height: 1.4;
+}

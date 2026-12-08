@@ -2,10 +2,13 @@ import { BarreNavigation } from '../composants/BarreNavigation'
 import { IconeChrono, IconeCompte } from '../composants/Icones'
 import { Logo } from '../composants/Logo'
 import { useSession } from '../compte/session'
-import { permis, permisActif, progressionGlobale, themes } from '../donnees/exemple'
+import { permis, permisActif, themes } from '../donnees/exemple'
+import { useProgression } from '../moteur/progression'
 
 export function Accueil() {
   const { session } = useSession()
+  const progression = useProgression(permisActif.id)
+  const progressionGlobale = progression.globale
 
   return (
     <div className="ecran">
@@ -67,20 +70,23 @@ export function Accueil() {
             Voir tout
           </a>
         </div>
-        {themes.map((t) => (
+        {themes.map((t) => {
+          const maitrise = progression.themes.get(t.id)?.maitrise ?? 0
+          return (
           <a key={t.id} href={`#/cours/fluvial/${t.id}`} className="ligne-theme">
             <div className="pastille-code">{t.code}</div>
             <div className="ligne-theme-corps">
               <div className="ligne-theme-haut">
                 <span className="ligne-theme-nom">{t.nom}</span>
-                <span className="ligne-theme-pct">{t.maitrise}%</span>
+                <span className="ligne-theme-pct">{maitrise}%</span>
               </div>
               <div className="piste">
-                <div className="barre" style={{ width: `${t.maitrise}%` }} />
+                <div className="barre" style={{ width: `${maitrise}%` }} />
               </div>
             </div>
           </a>
-        ))}
+          )
+        })}
       </section>
 
       <div className="espace" />

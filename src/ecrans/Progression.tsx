@@ -1,5 +1,6 @@
 import { BarreNavigation } from '../composants/BarreNavigation'
-import { derniersExamens, permisActif, statistiques, themes } from '../donnees/exemple'
+import { permisActif, themes } from '../donnees/exemple'
+import { useProgression } from '../moteur/progression'
 
 const HAUTEUR_GRAPHIQUE = 150 // px pour un score de 40/40 environ
 
@@ -7,9 +8,15 @@ export function Progression() {
   const total = permisActif.nbQuestionsExamen
   const seuil = total - permisActif.fautesMax
   const echelle = 3.5 // px par point, comme la maquette
-  // Points faibles : seulement si l'utilisateur a déjà répondu à des questions
-  const pointsFaibles =
-    statistiques.questionsVues > 0 ? [...themes].sort((a, b) => a.maitrise - b.maitrise).slice(0, 3) : []
+  const p = useProgression(permisActif.id)
+  const derniersExamens = p.derniersExamens
+  // Points faibles : les 3 thèmes au plus faible taux de bonnes réponses,
+  // parmi ceux où l'utilisateur a déjà répondu
+  const pointsFaibles = themes
+    .map((t) => ({ ...t, taux: p.themes.get(t.id)?.taux ?? 0, reponses: p.themes.get(t.id)?.reponses ?? 0 }))
+    .filter((t) => t.reponses > 0 && t.taux < 100)
+    .sort((a, b) => a.taux - b.taux)
+    .slice(0, 3)
 
   return (
     <div className="ecran">
@@ -18,17 +25,24 @@ export function Progression() {
         <h1 className="titre-ecran">Ta progression</h1>
       </header>
 
+      {!p.chargement && !p.connecte && (
+        <a href="#/compte" className="message-info message-marge">
+          <span className="lien-souligne">Connecte-toi</span> pour enregistrer tes examens et suivre ta progression.
+        </a>
+      )}
+      {p.erreur && <p className="message-erreur message-marge">{p.erreur}</p>}
+
       <section className="chiffres">
         <div className="chiffre">
-          <span className="chiffre-valeur">{statistiques.examensPasses}</span>
+          <span className="chiffre-valeur">{p.examensPasses}</span>
           <span className="chiffre-libelle">examens blancs</span>
         </div>
         <div className="chiffre">
-          <span className="chiffre-valeur">{statistiques.examensReussis}</span>
+          <span className="chiffre-valeur">{p.examensReussis}</span>
           <span className="chiffre-libelle">réussis</span>
         </div>
         <div className="chiffre">
-          <span className="chiffre-valeur">{statistiques.questionsVues}</span>
+          <span className="chiffre-valeur">{p.questionsVues}</span>
           <span className="chiffre-libelle">questions vues</span>
         </div>
       </section>
@@ -53,11 +67,11 @@ export function Progression() {
           <span className="seuil-libelle" style={{ bottom: Math.round(seuil * echelle) + 4 }}>
             Réussite {seuil}
           </span>
-          {derniersExamens.map((score, i) => (
-            <div key={i} className="colonne">
+          {derniersExamens.map(({ id, score, reussi }) => (
+            <div key={id} className="colonne">
               <span className="colonne-score">{score}</span>
               <div
-                className={score >= seuil ? 'colonne-barre reussie' : 'colonne-barre'}
+                className={reussi ? 'colonne-barre reussie' : 'colonne-barre'}
                 style={{ height: Math.round(score * echelle) }}
               />
             </div>
@@ -82,17 +96,21 @@ export function Progression() {
         {pointsFaibles.length === 0 && (
           <div className="etat-vide">
             <strong>Rien à revoir pour l'instant</strong>
-            <p>Entraîne-toi sur quelques thèmes : ceux où tu fais le plus d'erreurs apparaîtront ici.</p>
+            <p>
+              {p.questionsVues > 0
+                ? "Aucune erreur dans tes réponses : continue comme ça !"
+                : "Entraîne-toi sur quelques thèmes : ceux où tu fais le plus d'erreurs apparaîtront ici."}
+            </p>
           </div>
         )}
         {pointsFaibles.map((t) => (
           <a key={t.id} href={`#/cours/fluvial/${t.id}`} className="point-faible">
             <div className="point-faible-haut">
               <span className="point-faible-nom">{t.nom}</span>
-              <span className="point-faible-pct">{t.maitrise}% de bonnes réponses</span>
+              <span className="point-faible-pct">{t.taux}% de bonnes réponses</span>
             </div>
             <div className="piste">
-              <div className="barre barre-rouge" style={{ width: `${t.maitrise}%` }} />
+              <div className="barre barre-rouge" style={{ width: `${t.taux}%` }} />
             </div>
           </a>
         ))}
