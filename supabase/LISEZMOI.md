@@ -82,3 +82,37 @@ insert into public.admins (user_id)
 select id from auth.users where email = 'ton-adresse@exemple.fr'
 on conflict do nothing;
 ```
+
+## 5. Étape 5 : moteur d'examen et progression (10 minutes)
+
+Deux scripts à lancer, comme au point 1 (SQL Editor > New query > coller > **Run**).
+
+**a) Le calcul de la progression (obligatoire)**
+Script : [`migrations/20261208000000_progression.sql`](migrations/20261208000000_progression.sql).
+Il ajoute deux « fonctions » que l'app appelle pour remplir les jauges et l'écran Progrès.
+Analogie : ce sont des rapports enregistrés dans le CRM, que chaque utilisateur
+ne peut lancer que sur ses propres données.
+Résultat attendu : **Success. No rows returned**.
+
+**b) Les questions de test (facultatif, pour essayer)**
+Script : [`questions-de-test.sql`](questions-de-test.sql).
+Il crée 48 questions **factices** (8 par thème), publiées tout de suite, du type
+« [TEST] Feux des bateaux, question factice n°3. Choisis la réponse B. ».
+Elles ne contiennent aucune règle de navigation : elles servent seulement à tester
+l'examen blanc (40 questions), l'entraînement et la progression.
+Résultat attendu : un tableau avec **48**.
+
+**Avant le lancement**, supprime-les avec cette requête (les réponses données
+pendant les tests partent avec elles) :
+
+```sql
+delete from public.questions where source = 'TEST-BALISA';
+```
+
+**Règles de calcul**
+- Une question est **maîtrisée** quand ta dernière réponse à cette question est juste.
+- **% d'un thème** (Accueil) = questions maîtrisées / questions publiées du thème.
+- **Points faibles** (Progrès) = les 3 thèmes avec le plus faible taux de bonnes réponses.
+- **Réviser mes erreurs** = les questions dont ta dernière réponse est fausse ou passée.
+- Examen blanc : une question passée compte comme une faute. Il faut au moins
+  40 questions publiées pour pouvoir lancer un examen.

@@ -74,7 +74,7 @@ export function Theme({ permisId, themeId }: { permisId: string; themeId: string
         </a>
         <a href={`#/entrainement/${theme.id}`} className="bouton bouton-secondaire">
           <IconeExamens taille={20} />
-          S'entraîner sur ce thème
+          S'entraîner sur ce thème · 10 questions
         </a>
         <button
           className={revise ? 'bouton bouton-secondaire bouton-revise' : 'bouton bouton-secondaire'}

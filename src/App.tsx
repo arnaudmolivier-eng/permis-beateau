@@ -35,8 +35,15 @@ function App() {
       if (morceaux[3] === 'cours') return <Fiche permisId={morceaux[1]} themeId={morceaux[2]} />
       return <Theme key={morceaux[2]} permisId={morceaux[1]} themeId={morceaux[2]} />
     case 'examen':
+      return <Examen key={adresse} mode={{ type: 'examen' }} />
     case 'entrainement':
-      return <Examen key={adresse} />
+      // #/entrainement/erreurs → questions ratées, #/entrainement/feux → un thème
+      return (
+        <Examen
+          key={adresse}
+          mode={morceaux[1] === 'erreurs' || !morceaux[1] ? { type: 'erreurs' } : { type: 'theme', slug: morceaux[1] }}
+        />
+      )
     case 'compte':
       return <Compte />
     case 'progres':
