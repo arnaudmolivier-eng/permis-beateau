@@ -36,7 +36,7 @@ Remplis exactement :
 | Nom du projet (Project name) | `balisa` (**obligatoire** : identique au nom écrit dans `wrangler.jsonc`) |
 | Commande de build (Build command) | `npm run build` |
 | Commande de déploiement (Deploy command) | `npx wrangler deploy` (valeur par défaut) |
-| Commande pour les autres branches (si le champ apparaît) | laisser la valeur par défaut |
+| Commande pour les autres branches / Preview (si le champ apparaît) | laisser la valeur par défaut (`npx wrangler preview`) |
 | Répertoire racine / Chemin (Root directory) | laisser vide ou `/` |
 | Branche de production | `main` |
 | Jeton d'API (API token) | laisser « créer automatiquement » |
