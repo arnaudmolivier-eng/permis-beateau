@@ -1112,7 +1112,11 @@ button {
   max-height: 220px;
   object-fit: contain;
   border-radius: 12px;
-  background: var(--bleu-clair);
+  /* fond blanc : les panneaux sont des images à fond blanc */
+  background: #fff;
+  border: 1px solid var(--bordure-claire);
+  padding: 8px;
+  box-sizing: border-box;
 }
 
 .carte-score {

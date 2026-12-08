@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { useSession } from '../compte/session'
 import { supabase } from '../compte/supabase'
+import { BUCKET_IMAGES } from '../moteur/images'
 
 // Accès aux données de la page d'administration.
 // Les droits sont vérifiés par la base elle-même (RLS + fonction est_admin()) :
@@ -175,6 +176,32 @@ export async function importerQuestions(lignes: NouvelleQuestion[], progression?
   }
 }
 
+// ---------- Images des questions (bucket public « questions ») ----------
+
+// Chemins (ex. signalisation/A1.png) de toutes les images déposées dans les dossiers demandés
+export async function listerImages(dossiers: string[]): Promise<Set<string>> {
+  const chemins = new Set<string>()
+  for (const dossier of new Set(dossiers)) {
+    for (let page = 0; ; page++) {
+      const { data, error } = await sb()
+        .storage.from(BUCKET_IMAGES)
+        .list(dossier, { limit: 1000, offset: page * 1000 })
+      if (error) throw error
+      for (const f of data ?? []) if (f.id) chemins.add(dossier ? `${dossier}/${f.name}` : f.name)
+      if (!data || data.length < 1000) break
+    }
+  }
+  return chemins
+}
+
+// Dépose (ou remplace) une image dans le bucket
+export async function deposerImage(chemin: string, fichier: File) {
+  const { error } = await sb()
+    .storage.from(BUCKET_IMAGES)
+    .upload(chemin, fichier, { upsert: true, contentType: fichier.type || undefined, cacheControl: '3600' })
+  if (error) throw error
+}
+
 // ---------- Fiches ----------
 
 export async function chargerFichesAdmin(): Promise<FicheAdmin[]> {
@@ -236,6 +263,8 @@ export async function marquerSignalement(id: string, traite: boolean) {
 // Traduit une erreur Supabase en phrase lisible
 export function messageErreur(e: unknown): string {
   const m = (e as { message?: string })?.message ?? ''
+  if (/bucket not found/i.test(m))
+    return "Le stockage d'images n'existe pas encore : lance d'abord le script SQL des images dans Supabase."
   if (/fetch|network/i.test(m)) return 'Pas de connexion internet. Réessaie quand le réseau revient.'
   if (/row-level security|permission denied/i.test(m))
     return "La base a refusé l'opération : ton compte n'est pas reconnu comme administrateur."

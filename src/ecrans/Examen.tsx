@@ -281,7 +281,7 @@ function Serie({
       )}
 
       <section className="carte-question">
-        {q.imageUrl && <img className="question-image" src={q.imageUrl} alt="" />}
+        {q.imageUrl && <img className="question-image" src={q.imageUrl} alt="Illustration de la question" />}
         <h1 className="enonce">{q.enonce}</h1>
       </section>
 
