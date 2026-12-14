@@ -1297,6 +1297,154 @@ button {
   border-bottom: none;
 }
 
+/* ---------- Fiches de cours : encadrés, séparateur, tableaux (CRR) ---------- */
+.tableau-cours th,
+.tableau-cours td {
+  min-width: 110px; /* au-delà de la largeur de l'écran, le tableau défile horizontalement */
+}
+
+.tableau-cours th:first-child,
+.tableau-cours td:first-child {
+  min-width: 90px;
+}
+
+.tableau-cours-cadre {
+  -webkit-overflow-scrolling: touch;
+}
+
+.texte-cours ul ul,
+.texte-cours ol ul,
+.texte-cours ul ol,
+.texte-cours ol ol {
+  margin: 4px 0 0;
+}
+
+.separateur-cours {
+  margin: 16px 0 12px;
+  border: none;
+  border-top: 1px solid var(--bordure-claire);
+}
+
+.encadre {
+  margin: 16px 0;
+  padding: 14px 14px 14px 12px;
+  border-radius: 14px;
+  border-left: 4px solid var(--marine);
+  background: var(--bleu-clair);
+  display: flex;
+  gap: 10px;
+}
+
+.encadre-corps {
+  min-width: 0;
+  flex: 1;
+}
+
+.encadre-titre {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--marine);
+}
+
+.encadre-corps > :last-child {
+  margin-bottom: 0;
+}
+
+.encadre-corps ul,
+.encadre-corps ol {
+  padding-left: 18px;
+}
+
+.encadre-piege {
+  border-left-color: var(--cocarde);
+  background: var(--rouge-clair);
+}
+
+.encadre-piege .encadre-titre {
+  color: #8e0b20;
+}
+
+.encadre-piege .encadre-corps {
+  color: #5a1420;
+}
+
+.encadre-astuce {
+  border-left-color: #b98a2c;
+  background: #fbf5e6;
+}
+
+.encadre-astuce .encadre-titre {
+  color: #8e0b20;
+}
+
+.etiquette-brouillon {
+  display: inline-block;
+  margin-bottom: 10px;
+  background: var(--rouge-clair);
+  color: #8e0b20;
+}
+
+/* ---------- Thèmes regroupés par module (CRR) ---------- */
+.groupe-module + .groupe-module {
+  margin-top: 8px;
+}
+
+.titre-module {
+  margin: 14px 0 8px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--texte-secondaire);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.apercu-admin {
+  display: block;
+}
+
+/* ---------- Examen chronométré par question (CRR) ---------- */
+.piste-temps {
+  margin-top: 6px;
+  height: 6px;
+  background: var(--bordure-claire);
+}
+
+.barre-temps {
+  background: var(--marine);
+  transition: width 0.1s linear;
+}
+
+.piste-temps.urgent .barre-temps {
+  background: var(--cocarde);
+}
+
+/* ---------- Réglages des permis (admin) ---------- */
+.adm-reglage {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.adm-champ-court {
+  max-width: 120px;
+}
+
+.adm-case {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 15px;
+}
+
+.adm-case input {
+  width: 22px;
+  height: 22px;
+  accent-color: var(--marine);
+}
+
 /* ---------- Page d'administration (étape 6) ---------- */
 .ecran-admin {
   max-width: 860px;

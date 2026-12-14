@@ -58,7 +58,8 @@ function exigerSupabase() {
 // Toutes les questions publiées d'un permis (ou d'un thème).
 // La sécurité par ligne ne renvoie que les questions au statut « publie »
 // (sauf pour l'admin : on filtre donc aussi ici).
-export async function chargerQuestions(permisId: string, themeSlug?: string): Promise<Question[]> {
+// apercu = vrai : l'admin teste un permis pas encore ouvert, brouillons compris.
+export async function chargerQuestions(permisId: string, themeSlug?: string, apercu = false): Promise<Question[]> {
   const sb = exigerSupabase()
   const resultat: Question[] = []
   const PAGE = 1000 // Supabase renvoie au plus 1000 lignes par appel
@@ -66,8 +67,8 @@ export async function chargerQuestions(permisId: string, themeSlug?: string): Pr
     let requete = sb
       .from('questions')
       .select(`${COLONNES}, themes!inner(slug, permis_id)`)
-      .eq('statut', 'publie')
       .eq('themes.permis_id', permisId)
+    if (!apercu) requete = requete.eq('statut', 'publie')
     if (themeSlug) requete = requete.eq('themes.slug', themeSlug)
     const { data, error } = await requete.order('id').range(debut, debut + PAGE - 1)
     if (error) throw error
@@ -113,5 +114,33 @@ export function tirerExamen(questions: Question[], nombre: number): Question[] {
       if (q && tirage.length < nombre) tirage.push(q)
     }
   }
+  return melanger(tirage)
+}
+
+// Tirage d'un examen blanc par module (CRR : 6 + 8 + 10 questions).
+// Dans chaque module, on pioche à tour de rôle dans ses thèmes, puis on mélange.
+// Les modules « hors examen » (Bonus) ne sont jamais utilisés.
+export type ModuleExamen = { nom: string; questionsExamen: number; horsExamen: boolean; themes: { id: string }[] }
+
+export function manquesParModule(questions: Question[], modules: ModuleExamen[]) {
+  return modules
+    .filter((m) => !m.horsExamen && m.questionsExamen > 0)
+    .map((m) => {
+      const slugs = new Set(m.themes.map((t) => t.id))
+      const disponibles = questions.filter((q) => slugs.has(q.themeSlug)).length
+      return { module: m, disponibles, manque: Math.max(0, m.questionsExamen - disponibles) }
+    })
+}
+
+export function tirerExamenParModule(questions: Question[], modules: ModuleExamen[]): Question[] {
+  const tirage = modules
+    .filter((m) => !m.horsExamen && m.questionsExamen > 0)
+    .flatMap((m) => {
+      const slugs = new Set(m.themes.map((t) => t.id))
+      return tirerExamen(
+        questions.filter((q) => slugs.has(q.themeSlug)),
+        m.questionsExamen,
+      )
+    })
   return melanger(tirage)
 }

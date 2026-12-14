@@ -69,7 +69,7 @@ Remarques :
   Pour changer, coche ou décoche la case `gratuit` dans Table Editor > `themes`.
 - Toi, depuis le tableau de bord Supabase, tu vois et modifies tout : la sécurité par ligne
   s'applique aux utilisateurs de l'app, pas au propriétaire du projet.
-- Les CRR ont un nombre de questions et de fautes vide : format d'examen à confirmer auprès de l'ANFR.
+- CRR : voir le guide [`CRR.md`](CRR.md) (24 questions, 22 secondes par question, seuil réglé dans l'admin).
 
 ## 4. Te déclarer administrateur
 

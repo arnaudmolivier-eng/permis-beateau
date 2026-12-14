@@ -1,5 +1,6 @@
 import { lazy, Suspense, useEffect, useState } from 'react'
 import { Accueil } from './ecrans/Accueil'
+import { estPermis } from './donnees/catalogue'
 import { Compte } from './ecrans/Compte'
 import { ChoixOption, ListeThemes } from './ecrans/Cours'
 import { Examen } from './ecrans/Examen'
@@ -38,15 +39,23 @@ function App() {
       if (morceaux[3] === 'cours') return <Fiche permisId={morceaux[1]} themeId={morceaux[2]} />
       return <Theme key={morceaux[2]} permisId={morceaux[1]} themeId={morceaux[2]} />
     case 'examen':
-      return <Examen key={adresse} mode={{ type: 'examen' }} />
-    case 'entrainement':
-      // #/entrainement/erreurs → questions ratées, #/entrainement/feux → un thème
+      // #/examen → examen blanc fluvial, #/examen/crr → examen blanc CRR
+      return (
+        <Examen key={adresse} mode={{ type: 'examen', permisId: estPermis(morceaux[1]) ? morceaux[1] : 'fluvial' }} />
+      )
+    case 'entrainement': {
+      // #/entrainement/erreurs → questions ratées, #/entrainement/feux → un thème (fluvial)
+      // #/entrainement/crr/erreurs, #/entrainement/crr/crr-mayday → idem pour un autre permis
+      const avecPermis = estPermis(morceaux[1])
+      const permisId = avecPermis ? morceaux[1] : 'fluvial'
+      const suite = avecPermis ? morceaux[2] : morceaux[1]
       return (
         <Examen
           key={adresse}
-          mode={morceaux[1] === 'erreurs' || !morceaux[1] ? { type: 'erreurs' } : { type: 'theme', slug: morceaux[1] }}
+          mode={suite === 'erreurs' || !suite ? { type: 'erreurs', permisId } : { type: 'theme', slug: suite, permisId }}
         />
       )
+    }
     case 'admin':
       // Page d'administration (réservée aux comptes administrateurs)
       return (

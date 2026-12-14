@@ -7,6 +7,7 @@ import { chargerSignalements, chargerThemes, messageErreur, useEstAdmin, type Th
 import { FormulaireFiche, ListeFiches } from './Fiches'
 import { ImportCsv } from './Import'
 import { FormulaireQuestion, ListeQuestions } from './Questions'
+import { Reglages } from './Reglages'
 import { Signalements } from './Signalements'
 
 // Page d'administration (#/admin), réservée aux comptes de la table « admins ».
@@ -74,6 +75,7 @@ const ONGLETS = [
   { id: 'fiches', libelle: 'Fiches de cours' },
   { id: 'signalements', libelle: 'Signalements' },
   { id: 'import', libelle: 'Import CSV' },
+  { id: 'reglages', libelle: 'Réglages' },
 ] as const
 
 function Espace({ chemin }: { chemin: string[] }) {
@@ -111,6 +113,7 @@ function Espace({ chemin }: { chemin: string[] }) {
   else if (onglet === 'fiches') ecran = <ListeFiches themes={themes} />
   else if (onglet === 'signalements') ecran = <Signalements themes={themes} />
   else if (onglet === 'import') ecran = <ImportCsv themes={themes} />
+  else if (onglet === 'reglages') ecran = <Reglages />
   else ecran = <ListeQuestions themes={themes} />
 
   return (

@@ -71,3 +71,16 @@ export const IconeEmail = ({ taille = 32 }: P) => (
     <path d="M3 7l9 6 9-6" />
   </svg>
 )
+// Encadré « À retenir » : un signet, en marine
+export const IconeRetenir = ({ taille = 22 }: P) => (
+  <svg width={taille} height={taille} viewBox="0 0 24 24" {...base} stroke="#14295E" style={{ flexShrink: 0 }}>
+    <path d="M6 3h12v18l-6-4-6 4z" />
+  </svg>
+)
+// Encadré « Le piège » : un triangle d'attention, en rouge cocarde
+export const IconeAttention = ({ taille = 22 }: P) => (
+  <svg width={taille} height={taille} viewBox="0 0 24 24" {...base} stroke="#C8102E" style={{ flexShrink: 0 }}>
+    <path d="M10.3 3.9L2.4 17.5A2 2 0 0 0 4.1 20.5h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z" />
+    <path d="M12 9v4M12 17h.01" />
+  </svg>
+)

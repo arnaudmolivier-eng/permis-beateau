@@ -24,9 +24,12 @@ export function ecrireLocal(slugs: string[]) {
 }
 
 // Correspondance « slug » (ex. 'feux') → identifiant du thème dans la base
-async function idsDesThemes(permisId: string): Promise<Map<string, string>> {
+// (permisId vide : tous les permis, les slugs étant uniques d'un permis à l'autre)
+async function idsDesThemes(permisId?: string): Promise<Map<string, string>> {
   if (!supabase) return new Map()
-  const { data, error } = await supabase.from('themes').select('id, slug').eq('permis_id', permisId)
+  let requete = supabase.from('themes').select('id, slug')
+  if (permisId) requete = requete.eq('permis_id', permisId)
+  const { data, error } = await requete
   if (error) throw error
   return new Map((data ?? []).map((t: { id: string; slug: string }) => [t.slug, t.id]))
 }
@@ -59,7 +62,7 @@ export async function enregistrerRevise(session: Session, permisId: string, slug
 
 // À la connexion : les thèmes révisés avant d'avoir un compte sont copiés sur le compte,
 // puis effacés du téléphone (le compte devient la référence).
-export async function transfererVersCompte(session: Session, permisId = 'fluvial') {
+export async function transfererVersCompte(session: Session, permisId?: string) {
   if (!supabase) return
   const locaux = lireLocal()
   if (!locaux.length) return

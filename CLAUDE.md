@@ -59,7 +59,12 @@ Une **web app installable (PWA)**, en français, pensée d'abord pour le télép
 | --- | --- | --- |
 | Fluvial (eaux intérieures) | 40 | 5 |
 | Côtier | 40 | 5 |
-| CRR | à confirmer | à confirmer |
+| CRR | 24 (6 Généralités, 8 Radiotéléphonie VHF, 10 VHF ASN), 22 s par question, sans retour en arrière | à confirmer auprès de l'ANFR : réglable dans l'admin (Réglages) |
+
+### CRR (en cours de relecture)
+- Contenu source : `contenu/crr/` (questions, arborescence, fiches). Imports SQL générés par `node scripts/generer-imports-crr.mjs` dans `supabase/crr/`. Guide : `supabase/CRR.md`.
+- 4 modules (table `modules`) dont « Bonus (hors examen) », jamais utilisé pour l'examen. 20 thèmes.
+- Tant que le CRR n'est pas « ouvert au public » (admin > Réglages), seul l'admin le voit, en aperçu (brouillons compris).
 
 ### Thèmes du fluvial (V1)
 - Signalisation & panneaux

@@ -1,13 +1,16 @@
 import { BarreNavigation } from '../composants/BarreNavigation'
 import { IconeRetour } from '../composants/Icones'
-import { permis, themes } from '../donnees/exemple'
+import { modulesDe, themesDe, trouverPermis } from '../donnees/catalogue'
+import type { Theme } from '../donnees/exemple'
+import { useApercu, usePermis } from '../moteur/permis'
 
 // Ordre d'affichage dans l'onglet Cours
 const ordreOptions = ['cotier', 'fluvial', 'crr']
 
 // Onglet Cours, 1er niveau : choix de l'option (côtière, fluviale, CRR)
 export function ChoixOption() {
-  const options = ordreOptions.map((id) => permis.find((p) => p.id === id)!).filter(Boolean)
+  const { liste, accessible } = usePermis()
+  const options = ordreOptions.map((id) => liste.find((p) => p.id === id)!).filter(Boolean)
 
   return (
     <div className="ecran">
@@ -18,12 +21,12 @@ export function ChoixOption() {
 
       <section className="liste-options">
         {options.map((p) =>
-          p.actif ? (
+          accessible(p.id) ? (
             <a key={p.id} href={`#/cours/${p.id}`} className="carte-option">
               <div className="option-corps">
                 <span className="option-nom">{p.option}</span>
                 <span className="option-description">{p.description}</span>
-                <span className="option-detail">{themes.length} thèmes</span>
+                <span className="option-detail">{themesDe(p.id).length} thèmes</span>
               </div>
               <span className="option-fleche" aria-hidden="true">
                 <IconeRetour />
@@ -47,9 +50,27 @@ export function ChoixOption() {
   )
 }
 
-// Onglet Cours, 2e niveau : les thèmes d'une option
+function LigneTheme({ t, numero, permisId }: { t: Theme; numero: number; permisId: string }) {
+  return (
+    <a href={`#/cours/${permisId}/${t.id}`} className="ligne-theme">
+      <div className="pastille-code">{t.code}</div>
+      <div className="ligne-theme-corps">
+        <span className="ligne-theme-surtitre">Thème {numero}</span>
+        <span className="ligne-theme-nom">{t.nom}</span>
+      </div>
+      <span className="option-fleche" aria-hidden="true">
+        <IconeRetour taille={18} />
+      </span>
+    </a>
+  )
+}
+
+// Onglet Cours, 2e niveau : les thèmes d'une option (regroupés par module pour le CRR)
 export function ListeThemes({ permisId }: { permisId: string }) {
-  const p = permis.find((x) => x.id === permisId) ?? permis[0]
+  const p = trouverPermis(permisId)
+  const { pret, accessible } = useApercu(p.id)
+  const modules = modulesDe(p.id)
+  const themes = themesDe(p.id)
 
   return (
     <div className="ecran">
@@ -65,20 +86,27 @@ export function ListeThemes({ permisId }: { permisId: string }) {
         <p className="texte-intro">{p.description}</p>
       </section>
 
-      <section className="section-themes section-themes-cours">
-        {themes.map((t, i) => (
-          <a key={t.id} href={`#/cours/${p.id}/${t.id}`} className="ligne-theme">
-            <div className="pastille-code">{t.code}</div>
-            <div className="ligne-theme-corps">
-              <span className="ligne-theme-surtitre">Thème {i + 1}</span>
-              <span className="ligne-theme-nom">{t.nom}</span>
-            </div>
-            <span className="option-fleche" aria-hidden="true">
-              <IconeRetour taille={18} />
-            </span>
-          </a>
-        ))}
-      </section>
+      {!pret ? (
+        <p className="texte-intro centre">Chargement…</p>
+      ) : !accessible ? (
+        <section className="carte-vide">
+          <strong>Bientôt disponible</strong>
+          <p>Les cours de ce permis sont en préparation.</p>
+        </section>
+      ) : (
+        <section className="section-themes section-themes-cours">
+          {modules
+            ? modules.map((m) => (
+                <div key={m.id} className="groupe-module">
+                  <h2 className="titre-module">{m.nom}</h2>
+                  {m.themes.map((t) => (
+                    <LigneTheme key={t.id} t={t} numero={themes.indexOf(t) + 1} permisId={p.id} />
+                  ))}
+                </div>
+              ))
+            : themes.map((t, i) => <LigneTheme key={t.id} t={t} numero={i + 1} permisId={p.id} />)}
+        </section>
+      )}
 
       <div className="espace" />
       <BarreNavigation actif="cours" />

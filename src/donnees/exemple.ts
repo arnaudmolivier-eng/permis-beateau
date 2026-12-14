@@ -5,14 +5,15 @@ export type Permis = {
   id: string
   nom: string
   nbQuestionsExamen: number
-  fautesMax: number
+  fautesMax: number | null // null = seuil pas encore confirmé (réglable dans l'admin)
+  secondesParQuestion: number | null // null = pas de limite par question
   actif: boolean
   option: string // libellé affiché dans l'onglet Cours
   description: string
 }
 
 export type Theme = {
-  id: string
+  id: string // slug, ex. 'feux'
   code: string
   nom: string
 }
@@ -33,6 +34,7 @@ export const permis: Permis[] = [
     nom: 'Fluvial',
     nbQuestionsExamen: 40,
     fautesMax: 5,
+    secondesParQuestion: null,
     actif: true,
     option: 'Option fluviale',
     description: 'Rivières, canaux et lacs : eaux intérieures',
@@ -42,6 +44,7 @@ export const permis: Permis[] = [
     nom: 'Côtier',
     nbQuestionsExamen: 40,
     fautesMax: 5,
+    secondesParQuestion: null,
     actif: false,
     option: 'Option côtière',
     description: 'En mer, jusqu’à 6 milles d’un abri',
@@ -49,9 +52,10 @@ export const permis: Permis[] = [
   {
     id: 'crr',
     nom: 'CRR',
-    nbQuestionsExamen: 0,
-    fautesMax: 0,
-    actif: false,
+    nbQuestionsExamen: 24, // 6 + 8 + 10 questions, tirées par module (voir donnees/crr.ts)
+    fautesMax: null, // seuil non publié dans le manuel : réglé dans l'admin
+    secondesParQuestion: 22,
+    actif: false, // ouvert au public depuis l'admin (Réglages)
     option: 'CRR',
     description: 'Certificat restreint de radiotéléphoniste',
   },

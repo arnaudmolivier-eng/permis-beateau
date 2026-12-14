@@ -2,9 +2,19 @@ import { useEffect, useRef, useState } from 'react'
 import { IconeChrono, IconeFermer } from '../composants/Icones'
 import { useSession } from '../compte/session'
 import { supabase } from '../compte/supabase'
-import { permisActif, themes } from '../donnees/exemple'
-import { chargerErreurs, chargerQuestions, melanger, tirerExamen, type Lettre, type Question } from '../moteur/banque'
+import { modulesDe, nomDuTheme, trouverPermis } from '../donnees/catalogue'
+import {
+  chargerErreurs,
+  chargerQuestions,
+  manquesParModule,
+  melanger,
+  tirerExamen,
+  tirerExamenParModule,
+  type Lettre,
+  type Question,
+} from '../moteur/banque'
 import { enregistrerExamen, enregistrerReponse, estCorrecte, signalerErreur, type Reponse } from '../moteur/enregistrement'
+import { chargerPermis, useApercu } from '../moteur/permis'
 
 // Trois façons d'utiliser cet écran :
 //  - examen blanc (#/examen) : 40 questions tirées dans tous les thèmes,
@@ -12,12 +22,19 @@ import { enregistrerExamen, enregistrerReponse, estCorrecte, signalerErreur, typ
 //  - entraînement sur un thème (#/entrainement/feux) : 10 questions,
 //    correction immédiate, chaque réponse enregistrée ;
 //  - révision des erreurs (#/entrainement/erreurs) : les questions ratées.
-export type Mode = { type: 'examen' } | { type: 'theme'; slug: string } | { type: 'erreurs' }
+// Pour un autre permis que le fluvial, l'adresse contient le permis
+// (#/examen/crr, #/entrainement/crr/crr-mayday, #/entrainement/crr/erreurs).
+// CRR : 24 questions tirées par module, 22 secondes par question (barre de temps).
+export type Mode = { permisId: string } & ({ type: 'examen' } | { type: 'theme'; slug: string } | { type: 'erreurs' })
 
 const QUESTIONS_PAR_SERIE = 10
 const QUESTIONS_ERREURS = 20
 
-type Regles = { nbQuestions: number; fautesMax: number }
+type Regles = {
+  nbQuestions: number
+  fautesMax: number | null // null = seuil pas encore fixé : score sans verdict
+  secondesParQuestion: number | null // null = pas de limite par question
+}
 
 type Chargement =
   | { etat: 'chargement' }
@@ -25,32 +42,44 @@ type Chargement =
   | { etat: 'vide'; titre: string; texte: string }
   | { etat: 'pret'; questions: Question[]; regles: Regles }
 
-function nomTheme(slug: string) {
-  return themes.find((t) => t.id === slug)?.nom ?? ''
-}
+const nomTheme = nomDuTheme
 
 function retour(mode: Mode) {
-  return mode.type === 'theme' ? `#/cours/${permisActif.id}/${mode.slug}` : mode.type === 'erreurs' ? '#/progres' : '#/'
+  return mode.type === 'theme' ? `#/cours/${mode.permisId}/${mode.slug}` : mode.type === 'erreurs' ? '#/progres' : '#/'
 }
 
-// Règles d'examen lues dans la table « permis » (40 questions, 5 fautes pour le fluvial)
+// Règles d'examen lues dans la table « permis » (40 questions, 5 fautes pour le fluvial ;
+// 24 questions, 22 secondes par question et seuil réglé dans l'admin pour le CRR)
 async function chargerRegles(permisId: string): Promise<Regles> {
-  const parDefaut = { nbQuestions: permisActif.nbQuestionsExamen, fautesMax: permisActif.fautesMax }
-  if (!supabase) return parDefaut
-  const { data } = await supabase.from('permis').select('nb_questions_examen, fautes_max').eq('id', permisId).single()
-  return {
-    nbQuestions: data?.nb_questions_examen ?? parDefaut.nbQuestions,
-    fautesMax: data?.fautes_max ?? parDefaut.fautesMax,
-  }
+  const p = await chargerPermis(permisId)
+  return { nbQuestions: p.nbQuestionsExamen, fautesMax: p.fautesMax, secondesParQuestion: p.secondesParQuestion }
 }
 
-async function preparer(mode: Mode, connecte: boolean): Promise<Chargement> {
+// apercu = vrai : l'admin teste un permis pas encore ouvert (brouillons compris)
+async function preparer(mode: Mode, connecte: boolean, apercu: boolean): Promise<Chargement> {
   if (!supabase) return { etat: 'erreur', message: "L'app n'est pas reliée à la base de questions." }
-  const permisId = permisActif.id
+  const permisId = mode.permisId
   const regles = await chargerRegles(permisId)
+  const modules = modulesDe(permisId)
+
+  if (mode.type === 'examen' && modules) {
+    // Examen tiré par module (CRR) : chaque module doit avoir assez de questions
+    const banque = await chargerQuestions(permisId, undefined, apercu)
+    const manques = manquesParModule(banque, modules).filter((m) => m.manque > 0)
+    if (manques.length) {
+      return {
+        etat: 'vide',
+        titre: "L'examen blanc arrive bientôt",
+        texte: `Il manque des questions ${apercu ? '' : 'publiées '}: ${manques
+          .map((m) => `${m.module.nom} (${m.disponibles} sur ${m.module.questionsExamen})`)
+          .join(', ')}.`,
+      }
+    }
+    return { etat: 'pret', questions: tirerExamenParModule(banque, modules), regles }
+  }
 
   if (mode.type === 'examen') {
-    const banque = await chargerQuestions(permisId)
+    const banque = await chargerQuestions(permisId, undefined, apercu)
     if (banque.length < regles.nbQuestions) {
       return {
         etat: 'vide',
@@ -72,7 +101,7 @@ async function preparer(mode: Mode, connecte: boolean): Promise<Chargement> {
     return { etat: 'pret', questions: melanger(erreurs).slice(0, QUESTIONS_ERREURS), regles }
   }
 
-  const banque = await chargerQuestions(permisId, mode.slug)
+  const banque = await chargerQuestions(permisId, mode.slug, apercu)
   if (!banque.length) {
     return {
       etat: 'vide',
@@ -85,14 +114,23 @@ async function preparer(mode: Mode, connecte: boolean): Promise<Chargement> {
 
 export function Examen({ mode }: { mode: Mode }) {
   const { session, chargement: chargementSession } = useSession()
+  const acces = useApercu(mode.permisId)
   const [chargement, setChargement] = useState<Chargement>({ etat: 'chargement' })
   const [essai, setEssai] = useState(0) // « Recommencer » relance un tirage
 
   useEffect(() => {
-    if (chargementSession) return
+    if (chargementSession || !acces.pret) return
     let actif = true
     setChargement({ etat: 'chargement' })
-    preparer(mode, Boolean(session))
+    if (!acces.accessible) {
+      setChargement({
+        etat: 'vide',
+        titre: `${trouverPermis(mode.permisId).nom} : bientôt disponible`,
+        texte: 'Les questions de ce permis sont en cours de rédaction et de relecture.',
+      })
+      return
+    }
+    preparer(mode, Boolean(session), acces.apercu)
       .then((r) => actif && setChargement(r))
       .catch(
         () =>
@@ -104,7 +142,7 @@ export function Examen({ mode }: { mode: Mode }) {
     }
     // session?.user.id : on ne recharge pas à chaque renouvellement de la session
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [chargementSession, session?.user.id, essai])
+  }, [chargementSession, session?.user.id, essai, acces.pret, acces.apercu, acces.accessible])
 
   if (chargement.etat !== 'pret') {
     return (
@@ -145,6 +183,7 @@ export function Examen({ mode }: { mode: Mode }) {
     <Serie
       key={essai}
       mode={mode}
+      apercu={acces.apercu}
       questions={chargement.questions}
       regles={chargement.regles}
       recommencer={() => setEssai(essai + 1)}
@@ -154,11 +193,13 @@ export function Examen({ mode }: { mode: Mode }) {
 
 function Serie({
   mode,
+  apercu,
   questions,
   regles,
   recommencer,
 }: {
   mode: Mode
+  apercu: boolean
   questions: Question[]
   regles: Regles
   recommencer: () => void
@@ -178,6 +219,28 @@ function Serie({
     const minuteur = setInterval(() => setSecondes((s) => s + 1), 1000)
     return () => clearInterval(minuteur)
   }, [termine])
+
+  // Examen chronométré par question (CRR) : quand le temps est écoulé, la réponse
+  // sélectionnée est enregistrée telle quelle (aucune = faute) et on passe à la suivante.
+  const limite = examen ? regles.secondesParQuestion : null
+  const [restant, setRestant] = useState(limite ?? 0) // en secondes, avec décimales
+  const expirer = useRef<() => void>(() => {})
+  useEffect(() => {
+    if (!limite || termine) return
+    const fin = Date.now() + limite * 1000
+    const minuteur = setInterval(() => {
+      const r = Math.max(0, (fin - Date.now()) / 1000)
+      setRestant(r)
+      if (r <= 0) {
+        clearInterval(minuteur)
+        expirer.current()
+      }
+    }, 100)
+    return () => clearInterval(minuteur)
+  }, [numero, limite, termine])
+  useEffect(() => {
+    expirer.current = () => avancer([...reponses, { question: questions[numero], donnee: choix }])
+  })
 
   if (termine) {
     return (
@@ -205,6 +268,7 @@ function Serie({
     setNumero(numero + 1)
     setChoix(null)
     setValide(false)
+    setRestant(limite ?? 0)
   }
 
   // Examen : on enregistre la réponse et on passe à la suivante, sans correction.
@@ -254,16 +318,31 @@ function Serie({
           <span className="numero-question">
             Question {numero + 1} / {questions.length}
           </span>
-          <Chrono secondes={secondes} />
+          <Chrono secondes={limite ? Math.ceil(restant) : secondes} />
         </div>
         <div className="piste piste-examen">
           <div className="barre" style={{ width: `${((numero + 1) / questions.length) * 100}%` }} />
         </div>
+        {limite && (
+          <div
+            className={restant <= 5 ? 'piste piste-temps urgent' : 'piste piste-temps'}
+            role="timer"
+            aria-label={`Temps restant : ${Math.ceil(restant)} secondes`}
+          >
+            <div className="barre barre-temps" style={{ width: `${(restant / limite) * 100}%` }} />
+          </div>
+        )}
         <div className="entete-examen-infos">
           <span>{theme && `Thème : ${theme}`}</span>
           {examen ? (
             <span>
-              Fautes autorisées : <strong>{regles.fautesMax}</strong>
+              {regles.fautesMax !== null ? (
+                <>
+                  Fautes autorisées : <strong>{regles.fautesMax}</strong>
+                </>
+              ) : (
+                'Seuil à confirmer'
+              )}
             </span>
           ) : (
             <span>
@@ -272,6 +351,12 @@ function Serie({
           )}
         </div>
       </header>
+
+      {apercu && numero === 0 && (
+        <p className="message-info message-marge apercu-admin">
+          <strong>Aperçu administrateur</strong> : les questions en brouillon sont incluses.
+        </p>
+      )}
 
       {!session && numero === 0 && (
         <a href="#/compte" className="message-erreur message-marge avertissement-compte">
@@ -342,7 +427,7 @@ function Chrono({ secondes }: { secondes: number }) {
   )
 }
 
-type EtatEnregistrement = 'en-cours' | 'ok' | 'erreur' | 'hors-compte'
+type EtatEnregistrement = 'en-cours' | 'ok' | 'erreur' | 'hors-compte' | 'sans-seuil'
 
 function Resultat({
   mode,
@@ -363,17 +448,20 @@ function Resultat({
   const examen = mode.type === 'examen'
   const bonnes = reponses.filter(estCorrecte).length
   const fautes = reponses.length - bonnes
-  const reussi = fautes <= regles.fautesMax
+  // Sans seuil fixé (CRR en attente de l'ANFR) : score affiché, sans verdict ni enregistrement
+  const seuil = regles.fautesMax
+  const avecVerdict = examen && seuil !== null
+  const reussi = seuil !== null && fautes <= seuil
   const erreurs = reponses.filter((r) => !estCorrecte(r))
   const [enregistrement, setEnregistrement] = useState<EtatEnregistrement>(
-    examen ? (session ? 'en-cours' : 'hors-compte') : session ? 'ok' : 'hors-compte',
+    examen && seuil === null ? 'sans-seuil' : examen ? (session ? 'en-cours' : 'hors-compte') : session ? 'ok' : 'hors-compte',
   )
   const dejaFait = useRef(false)
 
   function enregistrer() {
-    if (!session) return
+    if (!session || seuil === null) return
     setEnregistrement('en-cours')
-    enregistrerExamen(session, permisActif.id, reponses, regles.fautesMax)
+    enregistrerExamen(session, mode.permisId, reponses, seuil)
       .then(() => setEnregistrement('ok'))
       .catch(() => setEnregistrement('erreur'))
   }
@@ -401,23 +489,29 @@ function Resultat({
 
       <section className="fiche-intro">
         <h1 className="titre-ecran">
-          {examen ? (reussi ? 'Examen réussi' : 'Examen non réussi') : 'Série terminée'}
+          {avecVerdict ? (reussi ? 'Examen réussi' : 'Examen non réussi') : examen ? 'Examen terminé' : 'Série terminée'}
         </h1>
       </section>
 
-      <section className={examen ? (reussi ? 'carte-score reussi' : 'carte-score') : 'carte-score neutre'}>
+      <section className={avecVerdict ? (reussi ? 'carte-score reussi' : 'carte-score') : 'carte-score neutre'}>
         <span className="carte-score-valeur">
           {bonnes} / {reponses.length || 0}
         </span>
         <span className="carte-score-libelle">
           {reponses.length === 0
             ? 'Aucune question notée'
-            : `${fautes} faute${fautes > 1 ? 's' : ''}${examen ? ` (${regles.fautesMax} maximum)` : ''} · ${minutes} min ${secondes % 60} s`}
+            : `${fautes} faute${fautes > 1 ? 's' : ''}${avecVerdict ? ` (${seuil} maximum)` : ''} · ${minutes} min ${secondes % 60} s`}
         </span>
       </section>
 
       <div className="message-marge">
         {enregistrement === 'en-cours' && <p className="message-info">Enregistrement du résultat…</p>}
+        {enregistrement === 'sans-seuil' && (
+          <p className="message-info">
+            Le seuil de réussite de cet examen n'est pas encore fixé : ce résultat n'est pas enregistré dans ta
+            progression.
+          </p>
+        )}
         {erreurEntrainement && (
           <p className="message-erreur">Certaines réponses n'ont pas pu être enregistrées. Vérifie ta connexion.</p>
         )}
