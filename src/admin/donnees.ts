@@ -1,5 +1,3 @@
-import { useEffect, useState } from 'react'
-import { useSession } from '../compte/session'
 import { supabase } from '../compte/supabase'
 import { BUCKET_IMAGES } from '../moteur/images'
 
@@ -79,32 +77,8 @@ function sb() {
 
 // ---------- Droits ----------
 
-export async function estAdmin(): Promise<boolean> {
-  const { data, error } = await sb().rpc('est_admin')
-  if (error) throw error
-  return data === true
-}
-
-// 'inconnu' pendant la vérification
-export function useEstAdmin(): boolean | 'inconnu' {
-  const { session, chargement } = useSession()
-  const [resultat, setResultat] = useState<{ pour: string; admin: boolean } | null>(null)
-  const userId = session?.user.id ?? null
-  useEffect(() => {
-    if (!userId) return
-    let actif = true
-    estAdmin()
-      .then((admin) => actif && setResultat({ pour: userId, admin }))
-      .catch(() => actif && setResultat({ pour: userId, admin: false }))
-    return () => {
-      actif = false
-    }
-  }, [userId])
-  if (chargement) return 'inconnu'
-  if (!userId) return false
-  if (resultat?.pour !== userId) return 'inconnu'
-  return resultat.admin
-}
+// Vérification du compte administrateur : partagée avec le reste de l'app
+export { estAdmin, useEstAdmin } from '../compte/admin'
 
 // ---------- Thèmes ----------
 

@@ -1,0 +1,171 @@
+{
+  "permis": "crr",
+  "examen": {
+    "questions": 24,
+    "secondes_par_question": 22,
+    "repartition": {
+      "crr-generalites": 6,
+      "crr-vhf": 8,
+      "crr-asn-smdsm": 10
+    }
+  },
+  "modules": [
+    {
+      "slug": "crr-generalites",
+      "titre": "1. Généralités du service mobile maritime",
+      "questions_examen": 6,
+      "ordre": 1,
+      "fiches": [
+        {
+          "slug": "crr-reglementation",
+          "titre": "Le cadre réglementaire : OMI, SOLAS, UIT et le CRR",
+          "ordre": 1,
+          "pages_manuel": "p. 5-6",
+          "nb_questions": 13
+        },
+        {
+          "slug": "crr-licence-equipements",
+          "titre": "Licence, MMSI, documents et équipements de bord",
+          "ordre": 2,
+          "pages_manuel": "p. 7-9",
+          "nb_questions": 21
+        },
+        {
+          "slug": "crr-service-mobile",
+          "titre": "Le service mobile maritime, les stations et les CROSS",
+          "ordre": 3,
+          "pages_manuel": "p. 10-11",
+          "nb_questions": 20
+        },
+        {
+          "slug": "crr-frequences-energie",
+          "titre": "Ondes, voies VHF, modes d'exploitation et batteries",
+          "ordre": 4,
+          "pages_manuel": "p. 12-13",
+          "nb_questions": 20
+        },
+        {
+          "slug": "crr-smdsm-sar",
+          "titre": "Le SMDSM, les zones A1 à A4 et le sauvetage (SAR, Cospas-Sarsat)",
+          "ordre": 5,
+          "pages_manuel": "p. 14-16",
+          "nb_questions": 20
+        },
+        {
+          "slug": "crr-alphabet",
+          "titre": "Alphabet phonétique et vocabulaire normalisé",
+          "ordre": 6,
+          "pages_manuel": "p. 17",
+          "nb_questions": 10
+        }
+      ]
+    },
+    {
+      "slug": "crr-vhf",
+      "titre": "2. Radiotéléphonie VHF",
+      "questions_examen": 8,
+      "ordre": 2,
+      "fiches": [
+        {
+          "slug": "crr-vhf-commandes",
+          "titre": "Les commandes de la VHF : squelch, puissance, double veille, alternat",
+          "ordre": 1,
+          "pages_manuel": "p. 18-19",
+          "nb_questions": 21
+        },
+        {
+          "slug": "crr-vhf-portative-antenne",
+          "titre": "La VHF portative et l'antenne",
+          "ordre": 2,
+          "pages_manuel": "p. 19",
+          "nb_questions": 13
+        },
+        {
+          "slug": "crr-priorites",
+          "titre": "Détresse, urgence, sécurité, routine : choisir le bon message",
+          "ordre": 3,
+          "pages_manuel": "p. 20",
+          "nb_questions": 19
+        },
+        {
+          "slug": "crr-mayday",
+          "titre": "La détresse en phonie : MAYDAY, accusé, relais, silence",
+          "ordre": 4,
+          "pages_manuel": "p. 20-22",
+          "nb_questions": 31
+        },
+        {
+          "slug": "crr-panpan-securite",
+          "titre": "Urgence (PAN PAN), sécurité (SÉCURITÉ) et consultation radiomédicale",
+          "ordre": 5,
+          "pages_manuel": "p. 22-23",
+          "nb_questions": 16
+        },
+        {
+          "slug": "crr-routine-meteo",
+          "titre": "Appels de routine, météo et correspondance publique",
+          "ordre": 6,
+          "pages_manuel": "p. 24",
+          "nb_questions": 12
+        }
+      ]
+    },
+    {
+      "slug": "crr-asn-smdsm",
+      "titre": "3. Utilisation pratique de la VHF ASN (SMDSM)",
+      "questions_examen": 10,
+      "ordre": 3,
+      "fiches": [
+        {
+          "slug": "crr-asn-mmsi",
+          "titre": "L'ASN, la voie 70 et le MMSI",
+          "ordre": 1,
+          "pages_manuel": "p. 25-26",
+          "nb_questions": 20
+        },
+        {
+          "slug": "crr-asn-equipements",
+          "titre": "Les VHF ASN fixes et portatives",
+          "ordre": 2,
+          "pages_manuel": "p. 26-27",
+          "nb_questions": 14
+        },
+        {
+          "slug": "crr-asn-detresse",
+          "titre": "L'alerte de détresse en ASN, de l'envoi au sauvetage",
+          "ordre": 3,
+          "pages_manuel": "p. 28-33",
+          "nb_questions": 30
+        },
+        {
+          "slug": "crr-asn-urgence-routine",
+          "titre": "Urgence, sécurité et routine en ASN",
+          "ordre": 4,
+          "pages_manuel": "p. 34-35",
+          "nb_questions": 13
+        },
+        {
+          "slug": "crr-protection-fausse-alerte",
+          "titre": "Protection des fréquences, essais et fausses alertes",
+          "ordre": 5,
+          "pages_manuel": "p. 36-37",
+          "nb_questions": 15
+        },
+        {
+          "slug": "crr-navtex",
+          "titre": "Le NAVTEX et les renseignements de sécurité maritime",
+          "ordre": 6,
+          "pages_manuel": "p. 38",
+          "nb_questions": 8
+        },
+        {
+          "slug": "crr-balises-ais-sart",
+          "titre": "Balises EPIRB et PLB, AIS, AIS-SART et SART",
+          "ordre": 7,
+          "pages_manuel": "p. 39-41",
+          "nb_questions": 21
+        }
+      ]
+    }
+  ]
+}

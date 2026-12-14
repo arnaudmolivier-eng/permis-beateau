@@ -41,9 +41,9 @@ export function ListeFiches({ themes }: { themes: ThemeAdmin[] }) {
     setEnCours(null)
   }
 
-  // On n'affiche que les permis actifs… et ceux qui ont déjà des fiches
+  // On n'affiche que les permis qui ont du contenu (fluvial, CRR)… et ceux qui ont déjà des fiches
   const themesAffiches = themes.filter(
-    (t) => t.permis_id === 'fluvial' || fiches?.some((f) => f.theme_id === t.id),
+    (t) => t.permis_id === 'fluvial' || t.permis_id === 'crr' || fiches?.some((f) => f.theme_id === t.id),
   )
 
   return (
@@ -72,6 +72,7 @@ export function ListeFiches({ themes }: { themes: ThemeAdmin[] }) {
               <div className="adm-liste-entete">
                 <strong className="adm-groupe-titre">
                   <span className="pastille-code adm-pastille">{t.abreviation}</span>
+                  {t.permis_id !== 'fluvial' && `${t.permis_id.toUpperCase()} · `}
                   {t.nom}
                 </strong>
                 <a href={`#/admin/fiches/nouvelle/${t.id}`} className="lien-bouton">

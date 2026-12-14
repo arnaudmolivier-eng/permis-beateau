@@ -1,0 +1,1278 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Relecture – fiches de cours CRR</title><style>
+body{font-family:'Public Sans',system-ui,sans-serif;background:#F3F5F9;color:#0B1733;max-width:760px;margin:0 auto;padding:16px;line-height:1.5}
+section{background:#fff;border-radius:12px;padding:16px 20px;margin:18px 0}
+h1{color:#14295E;font-size:1.4em;margin:.2em 0 .6em}h2{color:#14295E;font-size:1.1em;margin-top:1.4em}
+.meta{color:#667;font-size:.8em}table{border-collapse:collapse;width:100%;font-size:.9em;margin:.6em 0}
+th,td{border:1px solid #D9DFEA;padding:6px 8px;text-align:left;vertical-align:top}th{background:#EEF1F7}
+h2:is([id]){}nav ol{padding-left:20px}a{color:#14295E}
+</style></head><body><h1>Relecture – 20 fiches de cours CRR</h1><nav><ol><li><a href="#crr-reglementation">Le cadre réglementaire : OMI, SOLAS, UIT et le CRR</a></li><li><a href="#crr-licence-equipements">Licence, MMSI, documents et équipements de bord</a></li><li><a href="#crr-service-mobile">Le service mobile maritime, les stations et les CROSS</a></li><li><a href="#crr-frequences-energie">Ondes, voies VHF, modes d&#x27;exploitation et batteries</a></li><li><a href="#crr-smdsm-sar">Le SMDSM, les zones A1 à A4 et le sauvetage (SAR, Cospas-Sarsat)</a></li><li><a href="#crr-alphabet">Alphabet phonétique et vocabulaire normalisé</a></li><li><a href="#crr-vhf-commandes">Les commandes de la VHF : squelch, puissance, double veille, alternat</a></li><li><a href="#crr-vhf-portative-antenne">La VHF portative et l&#x27;antenne</a></li><li><a href="#crr-priorites">Détresse, urgence, sécurité, routine : choisir le bon message</a></li><li><a href="#crr-mayday">La détresse en phonie : MAYDAY, accusé, relais, silence</a></li><li><a href="#crr-panpan-securite">Urgence (PAN PAN), sécurité (SÉCURITÉ) et consultation radiomédicale</a></li><li><a href="#crr-routine-meteo">Appels de routine, météo et correspondance publique</a></li><li><a href="#crr-asn-mmsi">L&#x27;ASN, la voie 70 et le MMSI</a></li><li><a href="#crr-asn-equipements">Les VHF ASN fixes et portatives</a></li><li><a href="#crr-asn-detresse">L&#x27;alerte de détresse en ASN, de l&#x27;envoi au sauvetage</a></li><li><a href="#crr-asn-urgence-routine">Urgence, sécurité et routine en ASN</a></li><li><a href="#crr-protection-fausse-alerte">Protection des fréquences, essais et fausses alertes</a></li><li><a href="#crr-navtex">Le NAVTEX et les renseignements de sécurité maritime</a></li><li><a href="#crr-balises-ais-sart">Balises EPIRB et PLB, AIS, AIS-SART et SART</a></li><li><a href="#crr-fluvial-bonus">La VHF en navigation fluviale</a></li></ol></nav><section id="crr-reglementation"><div class="meta">1. Généralités du service mobile maritime · manuel p. 5-6 · 326 mots</div><h1>Le cadre réglementaire : OMI, SOLAS, UIT et le CRR</h1><p>Avant de parler dans une VHF, il faut savoir qui fixe les règles et quel titre vous autorise à émettre. Bonne nouvelle : ce cadre tient en quelques noms.</p>
+<h2>Les organisations internationales</h2>
+<table>
+<thead>
+<tr>
+<th>Organisation</th>
+<th>Ce qu'elle fait</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>OMI</strong> (Organisation maritime internationale)</td>
+<td>Agence de l'ONU dédiée à la sécurité en mer. Elle porte la convention <strong>SOLAS</strong>.</td>
+</tr>
+<tr>
+<td><strong>SOLAS</strong> (Safety Of Life At Sea)</td>
+<td>Convention qui fixe les normes minimales des navires de commerce. Son <strong>chapitre IV</strong> liste les équipements radio obligatoires, sur la base du SMDSM.</td>
+</tr>
+<tr>
+<td><strong>UIT</strong> (Union internationale des télécommunications)</td>
+<td>Agence de l'ONU qui coordonne les télécommunications mondiales. Elle publie le <strong>Règlement des radiocommunications (RR)</strong> : fréquences, procédures d'appel, certificats, licences.</td>
+</tr>
+</tbody>
+</table>
+<p>Pour retenir la différence : l'OMI s'occupe des <strong>navires</strong>, l'UIT des <strong>ondes</strong>.</p>
+<h2>Le CRR et ses équivalents</h2>
+<p>Le CRR (certificat restreint de radiotéléphoniste) est défini par un arrêté du 18 mai 2005. Son équivalent international s'appelle le <strong>Short Range Certificate (SRC)</strong>. Avec le CRR, vous pouvez utiliser <strong>tous les types de VHF marine</strong> : fixe ou portative, avec ou sans ASN, en France comme à l'étranger. Il est aussi valable <strong>en fluvial</strong>.</p>
+<h2>Quel titre pour quelle VHF ?</h2>
+<table>
+<thead>
+<tr>
+<th>Où naviguez-vous ?</th>
+<th>Quelle VHF ?</th>
+<th>Titre exigé</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Eaux étrangères ou internationales</td>
+<td>Toutes</td>
+<td><strong>CRR</strong> (ou équivalent)</td>
+</tr>
+<tr>
+<td>Eaux françaises</td>
+<td>Portative <strong>sans ASN</strong>, 6 W maximum</td>
+<td>Aucun</td>
+</tr>
+<tr>
+<td>Eaux françaises</td>
+<td>VHF <strong>fixe</strong>, ou portative <strong>avec ASN</strong></td>
+<td><strong>Permis plaisance ou CRR</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Quel que soit le cas, le bateau doit aussi avoir une <strong>licence de station</strong> (voir la fiche suivante). Le titre concerne la personne, la licence concerne le bateau.</p>
+<h2>À retenir</h2>
+<ul>
+<li>OMI = sécurité des navires, porte SOLAS. UIT = télécommunications, publie le RR.</li>
+<li>CRR = SRC à l'international ; valable en mer et en fluvial.</li>
+<li>À l'étranger, le CRR est obligatoire.</li>
+<li>En France, seule la petite portative sans ASN (6 W maximum) se passe de titre.</li>
+</ul>
+<h2>Le piège</h2>
+<p>La fonction <strong>ASN</strong> change tout : une portative avec ASN demande au minimum le permis plaisance ou le CRR, même dans les eaux françaises.</p></section><section id="crr-licence-equipements"><div class="meta">1. Généralités du service mobile maritime · manuel p. 7-9 · 451 mots</div><h1>Licence, MMSI, documents et équipements de bord</h1><p>Le CRR, c'est votre « permis » de radio. La <strong>licence</strong>, c'est l'autorisation donnée au <strong>bateau</strong>. Les deux sont nécessaires, et les contrôleurs peuvent demander à les voir.</p>
+<h2>La licence de station de navire</h2>
+<p>Toute VHF, balise de détresse ou autre émetteur à bord exige une licence. Elle est délivrée par l'<strong>ANFR</strong> (Agence nationale des fréquences).</p>
+<ul>
+<li><strong>Gratuite</strong>, <strong>valable un an</strong>, <strong>renouvelée chaque année</strong>.</li>
+<li>Il faut un bateau immatriculé ou enregistré en France.</li>
+<li>Elle indique le titulaire, le bateau, son <strong>MMSI</strong>, son <strong>indicatif d'appel</strong> et la liste du matériel radio.</li>
+<li>Un changement de matériel, de propriétaire ou de coordonnées doit être signalé.</li>
+</ul>
+<h2>Indicatif d'appel et MMSI</h2>
+<table>
+<thead>
+<tr>
+<th>Identifiant</th>
+<th>Ce que c'est</th>
+<th>À savoir</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Indicatif d'appel</strong> (call sign)</td>
+<td>Le « nom radio » du bateau, en lettres et chiffres</td>
+<td>Il reste attaché au <strong>bateau</strong>, même s'il change de propriétaire, tant qu'il garde le pavillon français.</td>
+</tr>
+<tr>
+<td><strong>MMSI</strong></td>
+<td>Un numéro unique de <strong>9 chiffres</strong></td>
+<td>Il permet aux secours d'identifier le bateau et son propriétaire. <strong>Interdit</strong> de le réutiliser sur un autre bateau.</td>
+</tr>
+</tbody>
+</table>
+<h2>Quels équipements emporter ? (plaisance, 24 m maximum)</h2>
+<table>
+<thead>
+<tr>
+<th>Zone de navigation</th>
+<th>Matériel radio obligatoire</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Jusqu'à 6 milles d'un abri</td>
+<td>Aucun</td>
+</tr>
+<tr>
+<td>De 6 à 60 milles (semi-hauturier)</td>
+<td><strong>VHF fixe</strong></td>
+</tr>
+<tr>
+<td>Au-delà de 60 milles (hauturier)</td>
+<td><strong>VHF fixe + VHF portative + balise EPIRB</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Avec une VHF <strong>ASN</strong>, la position GPS doit être fournie <strong>automatiquement et en permanence</strong>, pour figurer dans l'alerte de détresse.</p>
+<p>Un bateau est dit <strong>astreint</strong> quand la réglementation l'oblige à avoir de la radio et à passer des visites de contrôle. C'est le cas de la plupart des navires professionnels et des yachts de <strong>plus de 24 mètres</strong>.</p>
+<h2>Les documents à présenter en contrôle</h2>
+<ul>
+<li>La <strong>licence originale de l'année en cours</strong>.</li>
+<li>Le <strong>CRR</strong> (ou le permis plaisance dans les eaux françaises).</li>
+</ul>
+<h2>Le matériel et les règles</h2>
+<ul>
+<li>Le matériel de plaisance doit respecter la directive européenne <strong>RED</strong>.</li>
+<li>Les bateaux astreints relèvent de la directive <strong>MED</strong>, dont le marquage est une <strong>barre de gouvernail</strong>.</li>
+<li><strong>Secret des correspondances</strong> : il est interdit de répéter ou d'utiliser ce qu'on a entendu sur une voie radio. C'est un délit.</li>
+<li><strong>CIAC</strong> : code de l'organisme qui facture les appels téléphoniques passés par une station côtière. Il est formé de 2 lettres et 2 chiffres (ex. FR01) et figure sur la licence. Ce service n'existe plus en France.</li>
+</ul>
+<h2>À retenir</h2>
+<ul>
+<li>Licence : gratuite, 1 an, renouvelée chaque année, délivrée par l'ANFR.</li>
+<li>MMSI : 9 chiffres, un par bateau, jamais réutilisé ailleurs.</li>
+<li>6 milles → VHF fixe ; 60 milles → VHF fixe + portative + EPIRB.</li>
+</ul>
+<h2>Astuce mémo</h2>
+<p><strong>6 et 60</strong> : au-delà de 6 milles, la VHF fixe ; au-delà de 60 milles, on ajoute la portative et la balise.</p></section><section id="crr-service-mobile"><div class="meta">1. Généralités du service mobile maritime · manuel p. 10-11 · 325 mots</div><h1>Le service mobile maritime, les stations et les CROSS</h1><p>La VHF n'est pas une seule « ligne » : c'est une série de <strong>voies</strong> (canaux), chacune ayant un usage. Savoir laquelle utiliser, et qui écoute à l'autre bout, c'est la base.</p>
+<h2>Les voies à connaître</h2>
+<table>
+<thead>
+<tr>
+<th>Voie</th>
+<th>Usage</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>16</strong></td>
+<td>Appel, <strong>détresse</strong>, urgence et sécurité <strong>en phonie</strong>. Tout le monde l'écoute.</td>
+</tr>
+<tr>
+<td><strong>70</strong></td>
+<td>Messages <strong>numériques ASN</strong> uniquement. On n'y parle jamais.</td>
+</tr>
+<tr>
+<td><strong>9</strong></td>
+<td>Ports de plaisance (la plus utilisée en France).</td>
+</tr>
+<tr>
+<td><strong>6, 8, 72, 77</strong></td>
+<td>Conversations de <strong>routine entre bateaux</strong>.</td>
+</tr>
+</tbody>
+</table>
+<h2>Deux façons de communiquer</h2>
+<p>Une VHF avec ASN offre deux modes :</p>
+<ul>
+<li>la <strong>voix</strong> (radiotéléphonie), sur la voie choisie ;</li>
+<li>le <strong>numérique automatique</strong> (ASN), sur la <strong>voie 70</strong>, via des menus.</li>
+</ul>
+<h2>Qui est qui ?</h2>
+<table>
+<thead>
+<tr>
+<th>Station</th>
+<th>Définition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Station de navire</strong></td>
+<td>VHF installée à bord d'un bateau qui n'est pas amarré en permanence.</td>
+</tr>
+<tr>
+<td><strong>Station côtière</strong></td>
+<td>Station à terre du service maritime.</td>
+</tr>
+<tr>
+<td><strong>Station portuaire</strong></td>
+<td>Station côtière dédiée aux opérations d'un port.</td>
+</tr>
+<tr>
+<td><strong>Centre de coordination des secours</strong></td>
+<td>Station côtière responsable du sauvetage dans une zone. En France : les <strong>CROSS</strong>.</td>
+</tr>
+</tbody>
+</table>
+<h2>Les CROSS</h2>
+<p>Les <strong>CROSS</strong> (centres régionaux opérationnels de surveillance et de sauvetage) coordonnent les secours <strong>24 h sur 24</strong>. Il y en a <strong>cinq en métropole</strong> :</p>
+<table>
+<thead>
+<tr>
+<th>CROSS</th>
+<th>Zone</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Gris-Nez</td>
+<td>Manche Est, Pas-de-Calais</td>
+</tr>
+<tr>
+<td>Jobourg</td>
+<td>Manche centrale</td>
+</tr>
+<tr>
+<td>Corsen</td>
+<td>Manche Ouest, mer d'Iroise</td>
+</tr>
+<tr>
+<td>Étel</td>
+<td>Atlantique</td>
+</tr>
+<tr>
+<td>La Garde</td>
+<td>Méditerranée</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Par téléphone (fixe ou portable) : le <strong>196</strong>.</li>
+<li>La <strong>SNSM</strong> est une association de <strong>bénévoles</strong>, souvent engagée par les CROSS.</li>
+<li>Si un émetteur est en panne, les <strong>sémaphores</strong> de la Marine nationale peuvent relayer les CROSS.</li>
+<li>Les CROSS surveillent aussi la navigation, les pollutions et les pêches, et diffusent les informations de sécurité.</li>
+</ul>
+<h2>À retenir</h2>
+<ul>
+<li>16 = voix et détresse ; 70 = ASN ; 9 = ports ; 6-8-72-77 = entre bateaux.</li>
+<li>5 CROSS en métropole ; numéro d'urgence en mer : 196.</li>
+<li>Les CROSS coordonnent, la SNSM intervient.</li>
+</ul>
+<h2>Astuce mémo</h2>
+<p>Les CROSS du nord au sud : « <strong>G</strong>ros <strong>J</strong>ambon, <strong>C</strong>ornichons, <strong>É</strong>chalotes, <strong>G</strong>arde-manger » → Gris-Nez, Jobourg, Corsen, Étel, La Garde.</p></section><section id="crr-frequences-energie"><div class="meta">1. Généralités du service mobile maritime · manuel p. 12-13 · 349 mots</div><h1>Ondes, voies VHF, modes d&#x27;exploitation et batteries</h1><p>Un peu de physique, mais rien de compliqué : l'examen demande surtout quelques chiffres et le vocabulaire simplex / duplex.</p>
+<h2>Fréquence et longueur d'onde</h2>
+<p>Les ondes radio voyagent à <strong>300 000 km/s</strong>. La fréquence se calcule par <strong>f = c / λ</strong> (vitesse divisée par longueur d'onde) et se mesure en <strong>hertz (Hz)</strong>.</p>
+<ul>
+<li>1 kHz = 1 000 Hz</li>
+<li>1 MHz = 1 000 000 Hz</li>
+<li>1 GHz = 1 000 000 000 Hz</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Abréviation</th>
+<th>Nom</th>
+<th>Fréquences</th>
+<th>Longueur d'onde</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>MF</td>
+<td>Ondes hectométriques</td>
+<td>300 kHz – 3 MHz</td>
+<td>1 000 – 100 m</td>
+</tr>
+<tr>
+<td>HF</td>
+<td>Ondes décamétriques</td>
+<td>3 – 30 MHz</td>
+<td>100 – 10 m</td>
+</tr>
+<tr>
+<td><strong>VHF</strong></td>
+<td><strong>Ondes métriques</strong></td>
+<td><strong>30 – 300 MHz</strong></td>
+<td><strong>10 – 1 m</strong></td>
+</tr>
+<tr>
+<td>UHF</td>
+<td>Ondes décimétriques</td>
+<td>300 MHz – 3 GHz</td>
+<td>1 – 0,1 m</td>
+</tr>
+<tr>
+<td>SHF</td>
+<td>Ondes centimétriques</td>
+<td>3 – 30 GHz</td>
+<td>0,1 – 0,01 m</td>
+</tr>
+</tbody>
+</table>
+<h2>La bande VHF marine</h2>
+<ul>
+<li>La plupart des VHF fonctionnent entre <strong>156 et 162 MHz</strong>.</li>
+<li><strong>57 voies</strong>, numérotées de <strong>01 à 28</strong> et de <strong>60 à 88</strong>.</li>
+<li>En <strong>fluvial</strong>, les voies n'ont pas les mêmes usages, la <strong>puissance réduite</strong> est obligatoire et l'<strong>ASN est interdite</strong>.</li>
+</ul>
+<h2>Simplex, duplex, semi-duplex</h2>
+<table>
+<thead>
+<tr>
+<th>Mode</th>
+<th>Principe</th>
+<th>Exemple</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Simplex</strong></td>
+<td>Une seule fréquence : on parle <strong>chacun son tour</strong></td>
+<td>Voie 6, entre bateaux</td>
+</tr>
+<tr>
+<td><strong>Duplex</strong></td>
+<td>Deux fréquences : on parle et on écoute <strong>en même temps</strong>, comme au téléphone</td>
+<td>Voie 79, météo</td>
+</tr>
+<tr>
+<td><strong>Semi-duplex</strong></td>
+<td>Le bateau est en simplex, la station à terre en duplex</td>
+<td>Liaison avec une station côtière</td>
+</tr>
+</tbody>
+</table>
+<h2>Les batteries</h2>
+<p>La batterie est la <strong>dernière source d'énergie</strong> à bord quand tout le reste est en panne.</p>
+<ul>
+<li>Les batteries au <strong>plomb</strong> se <strong>déchargent toutes seules</strong> quand on ne s'en sert pas : il faut les recharger régulièrement.</li>
+<li>Mesurer la tension <strong>au repos</strong> (ni en charge, ni en utilisation).</li>
+<li>Nettoyer les cosses et les protéger avec de la <strong>graisse neutre (vaseline)</strong>.</li>
+<li>Les placer dans un endroit <strong>ventilé</strong>, propres et sèches, dans un <strong>bac étanche</strong>.</li>
+</ul>
+<h2>À retenir</h2>
+<ul>
+<li>VHF = ondes métriques, 30 à 300 MHz.</li>
+<li>VHF marine = 156 à 162 MHz, 57 voies (01-28 et 60-88).</li>
+<li>Simplex = chacun son tour ; duplex = comme au téléphone.</li>
+</ul>
+<h2>Astuce mémo</h2>
+<p>« <strong>M</strong>étrique » comme <strong>M</strong>er : la VHF marine, ce sont les ondes métriques.</p></section><section id="crr-smdsm-sar"><div class="meta">1. Généralités du service mobile maritime · manuel p. 14-16 · 438 mots</div><h1>Le SMDSM, les zones A1 à A4 et le sauvetage (SAR, Cospas-Sarsat)</h1><p>Le <strong>SMDSM</strong> (en anglais <strong>GMDSS</strong>) est le système mondial qui permet à un bateau en difficulté d'être entendu, où qu'il soit. C'est l'ossature de tout le chapitre 3.</p>
+<h2>Les neuf fonctions</h2>
+<p>Tout navire soumis au SMDSM doit pouvoir :</p>
+<ol>
+<li>Envoyer une alerte vers la terre par <strong>au moins deux moyens différents et indépendants</strong>.</li>
+<li>Recevoir des alertes venant de la terre.</li>
+<li>Envoyer et recevoir des alertes entre navires.</li>
+<li>Communiquer pour coordonner la recherche et le sauvetage.</li>
+<li>Communiquer sur les lieux de l'accident.</li>
+<li>Émettre et recevoir des signaux de repérage.</li>
+<li>Recevoir et émettre les renseignements de sécurité maritime (RSM).</li>
+<li>Passer des communications générales.</li>
+<li>Communiquer <strong>de passerelle à passerelle</strong>.</li>
+</ol>
+<p>Ces règles sont obligatoires depuis <strong>1999</strong> pour les navires relevant de SOLAS.</p>
+<h2>Les quatre zones</h2>
+<table>
+<thead>
+<tr>
+<th>Zone</th>
+<th>Couverture</th>
+<th>Portée</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>A1</strong></td>
+<td>Station côtière <strong>VHF</strong> avec ASN</td>
+<td><strong>20 à 30 milles</strong> en métropole</td>
+</tr>
+<tr>
+<td><strong>A2</strong></td>
+<td>Station côtière <strong>MF</strong> avec ASN, hors A1</td>
+<td>150 à 300 milles</td>
+</tr>
+<tr>
+<td><strong>A3</strong></td>
+<td>Satellites <strong>Inmarsat</strong>, entre 76° N et 76° S</td>
+<td>Hors A1 et A2</td>
+</tr>
+<tr>
+<td><strong>A4</strong></td>
+<td>Tout le reste (régions polaires)</td>
+<td>HF et balises Cospas-Sarsat</td>
+</tr>
+</tbody>
+</table>
+<p>En plaisance côtière, vous êtes en zone <strong>A1</strong> : c'est la VHF qui vous relie aux secours.</p>
+<h2>Les outils du SMDSM au programme</h2>
+<ul>
+<li><strong>Radiotéléphonie</strong> : la voix sur VHF.</li>
+<li><strong>ASN</strong> : l'appel numérique (voie 70 en VHF).</li>
+<li><strong>Cospas-Sarsat</strong> : satellites qui reçoivent les balises de détresse, <strong>dans toutes les zones</strong>.</li>
+<li><strong>NAVTEX</strong> : diffusion automatique des informations de sécurité.</li>
+<li><strong>SART</strong> : répondeur radar pour retrouver un radeau.</li>
+</ul>
+<p>Les équipements MF, HF et Inmarsat ne sont pas au programme de l'examen.</p>
+<h2>L'organisation du sauvetage (SAR)</h2>
+<p>La convention <strong>SAR</strong> (Search And Rescue) organise les secours <strong>sans tenir compte des frontières</strong>. Les mers sont découpées en <strong>13 zones</strong>, elles-mêmes divisées en régions confiées chacune à un État. Chaque État y installe des <strong>MRCC</strong> (centres de coordination du sauvetage maritime).</p>
+<p>En France, <strong>les CROSS sont les MRCC</strong>. Le <strong>CROSS Gris-Nez</strong> sert en plus de point de contact avec les MRCC étrangers.</p>
+<h2>Cospas-Sarsat en 4 étapes</h2>
+<ol>
+<li>La balise est déclenchée.</li>
+<li>Elle émet sur <strong>406 MHz</strong> vers les satellites (et sur 121,5 MHz pour le repérage final).</li>
+<li>Pour la France, les données arrivent au <strong>FMCC de Toulouse</strong>.</li>
+<li>L'alerte est transmise au <strong>CROSS</strong> compétent.</li>
+</ol>
+<h2>À retenir</h2>
+<ul>
+<li>SMDSM = GMDSS ; 9 fonctions ; 4 zones ; obligatoire depuis 1999 (SOLAS).</li>
+<li>Zone A1 = VHF, 20 à 30 milles des côtes.</li>
+<li>MRCC = CROSS en France ; Gris-Nez = contact international.</li>
+<li>Balises : 406 MHz et 121,5 MHz ; centre français à Toulouse.</li>
+</ul>
+<h2>Le piège</h2>
+<p><strong>Deux</strong> moyens indépendants pour alerter, <strong>neuf</strong> fonctions, <strong>quatre</strong> zones, <strong>treize</strong> zones SAR. Ne mélangez pas ces chiffres.</p></section><section id="crr-alphabet"><div class="meta">1. Généralités du service mobile maritime · manuel p. 17 · 198 mots</div><h1>Alphabet phonétique et vocabulaire normalisé</h1><p>À la radio, « B » et « D » se confondent facilement. L'<strong>alphabet phonétique international</strong> remplace chaque lettre par un mot convenu, compris par tous les marins du monde. On s'en sert pour épeler le nom du bateau, son indicatif ou une abréviation.</p>
+<h2>La table</h2>
+<table>
+<thead>
+<tr>
+<th>Lettre</th>
+<th>Mot</th>
+<th>Lettre</th>
+<th>Mot</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>ALFA</td>
+<td>N</td>
+<td>NOVEMBER</td>
+</tr>
+<tr>
+<td>B</td>
+<td>BRAVO</td>
+<td>O</td>
+<td>OSCAR</td>
+</tr>
+<tr>
+<td>C</td>
+<td>CHARLIE</td>
+<td>P</td>
+<td>PAPA</td>
+</tr>
+<tr>
+<td>D</td>
+<td>DELTA</td>
+<td>Q</td>
+<td>QUEBEC</td>
+</tr>
+<tr>
+<td>E</td>
+<td>ECHO</td>
+<td>R</td>
+<td>ROMEO</td>
+</tr>
+<tr>
+<td>F</td>
+<td>FOXTROT</td>
+<td>S</td>
+<td>SIERRA</td>
+</tr>
+<tr>
+<td>G</td>
+<td>GOLF</td>
+<td>T</td>
+<td>TANGO</td>
+</tr>
+<tr>
+<td>H</td>
+<td>HOTEL</td>
+<td>U</td>
+<td>UNIFORM</td>
+</tr>
+<tr>
+<td>I</td>
+<td>INDIA</td>
+<td>V</td>
+<td>VICTOR</td>
+</tr>
+<tr>
+<td>J</td>
+<td>JULIETT</td>
+<td>W</td>
+<td>WHISKEY</td>
+</tr>
+<tr>
+<td>K</td>
+<td>KILO</td>
+<td>X</td>
+<td>X-RAY</td>
+</tr>
+<tr>
+<td>L</td>
+<td>LIMA</td>
+<td>Y</td>
+<td>YANKEE</td>
+</tr>
+<tr>
+<td>M</td>
+<td>MIKE</td>
+<td>Z</td>
+<td>ZULU</td>
+</tr>
+</tbody>
+</table>
+<p>Exemple : l'indicatif <strong>FXFA</strong> se dit « FOXTROT, X-RAY, FOXTROT, ALFA ».</p>
+<h2>L'anglais, langue commune</h2>
+<p>L'anglais est la langue que parlent les opérateurs radio du monde entier. L'OMI publie un petit guide bilingue, le <strong>Vocabulaire normalisé de la navigation maritime</strong>, très utile près des côtes étrangères.</p>
+<h2>À retenir</h2>
+<ul>
+<li>Un mot convenu par lettre, le même dans toutes les langues.</li>
+<li>On épelle l'indicatif d'appel dans chaque message de détresse, d'urgence ou de sécurité.</li>
+</ul>
+<h2>Le piège</h2>
+<p>L'orthographe officielle compte à l'examen : <strong>ALFA</strong> s'écrit avec un <strong>F</strong> et <strong>JULIETT</strong> avec <strong>deux T</strong>.</p></section><section id="crr-vhf-commandes"><div class="meta">2. Radiotéléphonie VHF · manuel p. 18-19 · 335 mots</div><h1>Les commandes de la VHF : squelch, puissance, double veille, alternat</h1><p>Toutes les VHF, simples ou avec ASN, ont les mêmes commandes de base. On les règle presque toujours dans cet ordre.</p>
+<table>
+<thead>
+<tr>
+<th>Commande</th>
+<th>À quoi elle sert</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>POWER</strong></td>
+<td>Allumer et éteindre.</td>
+</tr>
+<tr>
+<td><strong>VOL</strong></td>
+<td>Régler le volume.</td>
+</tr>
+<tr>
+<td><strong>SQL</strong> (squelch)</td>
+<td>Couper le souffle quand personne ne parle.</td>
+</tr>
+<tr>
+<td><strong>Sélection des voies</strong></td>
+<td>Molette ou touches ▲▼. Une touche <strong>16</strong> donne toujours un accès direct à la voie 16.</td>
+</tr>
+<tr>
+<td><strong>H/L</strong> (High/Low)</td>
+<td>Puissance normale <strong>25 W</strong> ou réduite <strong>1 W</strong>.</td>
+</tr>
+<tr>
+<td><strong>DUAL / DW</strong></td>
+<td><strong>Double veille</strong> : écouter la voie 16 tout en restant sur une autre voie.</td>
+</tr>
+<tr>
+<td><strong>PTT</strong> (Push To Talk)</td>
+<td>La touche du combiné : <strong>appuyée</strong> on parle, <strong>relâchée</strong> on écoute.</td>
+</tr>
+</tbody>
+</table>
+<h2>Régler le squelch, pas à pas</h2>
+<ol>
+<li>Se placer sur la <strong>voie 16</strong>.</li>
+<li>Mettre le squelch <strong>au minimum</strong> : on entend un fort souffle.</li>
+<li>Le remonter doucement jusqu'au <strong>silence complet</strong>.</li>
+<li>Revenir <strong>très légèrement</strong> en arrière.</li>
+</ol>
+<p>Le réglage est bon quand on n'entend plus qu'un petit « cloc » de temps en temps. Un squelch trop haut fait <strong>manquer les appels faibles</strong>.</p>
+<h2>Quelle puissance choisir ?</h2>
+<ul>
+<li>En puissance normale (25 W), la portée est de <strong>20 à 30 milles</strong>, parfois plus. Elle dépend surtout de la <strong>hauteur de l'antenne</strong>.</li>
+<li>Au port et pour parler à un bateau proche, on passe en <strong>puissance réduite (1 W)</strong>. On évite ainsi de brouiller les bateaux qui utilisent la même voie quelques milles plus loin, et on économise la batterie.</li>
+</ul>
+<h2>La double veille</h2>
+<p>Vous discutez sur la voie 72 avec la double veille activée. Si un appel arrive sur la 16, la VHF reste sur la 16 le temps de l'appel, puis revient sur la 72. Certains modèles proposent une <strong>triple veille (TW)</strong>.</p>
+<h2>À retenir</h2>
+<ul>
+<li>Squelch : se régler sur la voie 16, au minimum, remonter jusqu'au silence, puis revenir un peu en arrière.</li>
+<li>H/L : 25 W ou 1 W ; puissance réduite au port.</li>
+<li>PTT appuyée = je parle ; relâchée = j'écoute.</li>
+</ul>
+<h2>Le piège</h2>
+<p>Garder la touche PTT enfoncée bloque la voie : vous n'entendez plus personne, et personne d'autre ne peut parler.</p></section><section id="crr-vhf-portative-antenne"><div class="meta">2. Radiotéléphonie VHF · manuel p. 19 · 217 mots</div><h1>La VHF portative et l&#x27;antenne</h1><h2>La VHF portative</h2>
+<table>
+<thead>
+<tr>
+<th>Caractéristique</th>
+<th>Valeur</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Puissance maximale</td>
+<td><strong>6 W</strong></td>
+</tr>
+<tr>
+<td>Portée</td>
+<td>Environ <strong>10 milles</strong></td>
+</tr>
+<tr>
+<td>Autonomie</td>
+<td>Environ <strong>8 heures</strong></td>
+</tr>
+<tr>
+<td>Voies</td>
+<td>Jusqu'aux 57 voies</td>
+</tr>
+<tr>
+<td>Étanchéité conseillée</td>
+<td><strong>IPx7 ou IPx8</strong>, et qu'elle flotte</td>
+</tr>
+</tbody>
+</table>
+<p>Son atout : elle vous suit partout à bord et peut partir <strong>dans le radeau de survie</strong> pour alerter et guider les bateaux proches. Pensez à la garder chargée et à prévoir une batterie de secours.</p>
+<h2>L'antenne</h2>
+<p>L'antenne VHF est un <strong>fouet vertical</strong>. En émission, elle transforme le courant électrique en ondes ; en réception, elle fait l'inverse.</p>
+<p>Les ondes VHF se propagent <strong>en ligne droite</strong>. Plus l'antenne est haute, plus la portée est grande. Sur un voilier, on la place donc <strong>en tête de mât</strong>.</p>
+<p>Une bonne antenne est :</p>
+<ul>
+<li><strong>dédiée</strong> à sa VHF ;</li>
+<li><strong>conçue pour la mer</strong> ;</li>
+<li><strong>accordée</strong> sur la bande de la VHF ;</li>
+<li>placée <strong>à 4 m au moins</strong> de tout gros objet métallique (deux longueurs d'onde, en théorie) ;</li>
+<li>bien <strong>dégagée</strong>.</li>
+</ul>
+<p>Une <strong>antenne de secours</strong> à bord peut sauver la mise en cas de démâtage.</p>
+<h2>À retenir</h2>
+<ul>
+<li>Portative : 6 W, environ 10 milles, environ 8 h, étanche et flottante.</li>
+<li>Antenne : fouet vertical, le plus haut possible, à 4 m du métal.</li>
+</ul>
+<h2>Astuce mémo</h2>
+<p>Les ondes VHF vont tout droit, comme un regard : pour voir loin, on monte en haut du mât.</p></section><section id="crr-priorites"><div class="meta">2. Radiotéléphonie VHF · manuel p. 20 · 252 mots</div><h1>Détresse, urgence, sécurité, routine : choisir le bon message</h1><p>Les messages qui touchent à la <strong>sauvegarde de la vie humaine</strong> passent en priorité, sur la <strong>voie 16</strong>. Chacun commence par un mot compris dans toutes les langues. Ils sont émis sur ordre du <strong>chef de bord</strong>.</p>
+<table>
+<thead>
+<tr>
+<th>Priorité</th>
+<th>Mot</th>
+<th>Situation</th>
+<th>Exemples</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><strong>MAYDAY</strong> (« m'aider »)</td>
+<td><strong>Détresse</strong> : danger grave et imminent, aide immédiate nécessaire</td>
+<td>Incendie, voie d'eau importante, échouement dangereux, homme à la mer</td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>PAN PAN</strong> (« panne, panne »)</td>
+<td><strong>Urgence</strong> : la sécurité du bateau ou d'une personne est en jeu, sans danger immédiat</td>
+<td>Panne moteur avec demande de remorquage, blessé ou malade à bord, besoin d'un avis médical</td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>SÉCURITÉ</strong></td>
+<td><strong>Sécurité</strong> : danger pour la navigation ou alerte météo</td>
+<td>Conteneur à la dérive, phare éteint, vent de plus de force 7 non annoncé</td>
+</tr>
+<tr>
+<td>4</td>
+<td>—</td>
+<td><strong>Routine</strong> : tout le reste</td>
+<td>Parler à un ami, réserver une place au port</td>
+</tr>
+</tbody>
+</table>
+<p>Le message <strong>SÉCURITÉ</strong> précède aussi les <strong>BMS</strong> (bulletins météo spéciaux) et les <strong>AVURNAV</strong> (avis urgents aux navigateurs).</p>
+<h2>Comment choisir ? Une seule question</h2>
+<ul>
+<li>« Des vies sont-elles menacées <strong>maintenant</strong> ? » → <strong>MAYDAY</strong>.</li>
+<li>« J'ai un problème à bord, mais pas de danger immédiat ? » → <strong>PAN PAN</strong>.</li>
+<li>« J'ai vu un danger pour <strong>les autres</strong> ? » → <strong>SÉCURITÉ</strong>.</li>
+</ul>
+<h2>À retenir</h2>
+<ul>
+<li>Ordre de priorité : MAYDAY &gt; PAN PAN &gt; SÉCURITÉ &gt; routine.</li>
+<li>Les trois premiers se lancent sur la voie 16.</li>
+<li>Le chef de bord décide de les émettre.</li>
+</ul>
+<h2>Le piège</h2>
+<p>Un <strong>blessé</strong> à bord n'est pas automatiquement un MAYDAY : c'est un <strong>PAN PAN</strong> si le bateau n'est pas en danger. À l'inverse, un <strong>homme à la mer</strong> est un MAYDAY.</p></section><section id="crr-mayday"><div class="meta">2. Radiotéléphonie VHF · manuel p. 20-22 · 406 mots</div><h1>La détresse en phonie : MAYDAY, accusé, relais, silence</h1><p>C'est la procédure la plus importante de l'examen et la plus utile en mer. Elle se fait sur la <strong>voie 16</strong>.</p>
+<h2>1. L'appel de détresse</h2>
+<table>
+<thead>
+<tr>
+<th>Élément</th>
+<th>Nombre de fois</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>MAYDAY</td>
+<td><strong>3</strong></td>
+</tr>
+<tr>
+<td>ICI (en anglais : THIS IS)</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Nom du bateau</td>
+<td><strong>3</strong></td>
+</tr>
+<tr>
+<td>Indicatif d'appel, épelé avec l'alphabet phonétique</td>
+<td><strong>1</strong></td>
+</tr>
+</tbody>
+</table>
+<h2>2. Le message, juste après</h2>
+<p>On redit une fois MAYDAY, le nom et l'indicatif, puis on donne :</p>
+<ol>
+<li><strong>la position</strong> : en coordonnées, ou par rapport à un point connu (« 2 milles à l'ouest de Quiberon ») ;</li>
+<li><strong>la nature de la détresse</strong> (feu, voie d'eau…) ;</li>
+<li><strong>l'aide demandée</strong> ;</li>
+<li><strong>le nombre de personnes à bord</strong> ;</li>
+<li><strong>les intentions</strong> du chef de bord (« nous quittons le bateau ») ;</li>
+<li>tout renseignement utile (couleur de la coque…).</li>
+</ol>
+<p>On termine par « <strong>À vous</strong> ». On répète l'appel et le message <strong>jusqu'à obtenir une réponse</strong>.</p>
+<p><strong>Mémo : « Où, Quoi, Aide, Qui, Intentions ».</strong></p>
+<h2>3. Vous entendez un MAYDAY</h2>
+<ol>
+<li><strong>Arrêter d'émettre et écouter.</strong></li>
+<li><strong>Noter</strong> le message en restant sur la voie 16.</li>
+<li><strong>Laisser du temps</strong> à une station côtière pour répondre.</li>
+<li>Si personne ne répond et que vous pouvez aider : accuser réception, et essayer de prévenir une station côtière.</li>
+</ol>
+<p>L'accusé de réception se dit ainsi : <strong>MAYDAY</strong> (1 fois), nom et indicatif du bateau en détresse, <strong>ICI</strong>, votre nom et votre indicatif, puis <strong>REÇU MAYDAY</strong> (en anglais : RECEIVED MAYDAY). Ajoutez votre position et le temps qu'il vous faut pour arriver.</p>
+<h2>4. Relayer : MAYDAY RELAY</h2>
+<p>Vous <strong>devez</strong> relayer quand :</p>
+<ul>
+<li>personne n'a accusé réception <strong>au bout de 5 minutes</strong> ;</li>
+<li>ou le bateau en détresse n'arrive pas à joindre la terre (portée trop faible, radio en panne).</li>
+</ul>
+<p>Formule : <strong>MAYDAY RELAY</strong> ×3, <strong>À TOUS</strong> (ALL STATIONS) ×3, <strong>ICI</strong>, votre nom ×3 et votre indicatif ×1, puis <strong>MAYDAY</strong>, le nom et l'indicatif du bateau en détresse, et enfin son message.</p>
+<h2>5. Le silence radio</h2>
+<ul>
+<li><strong>SILENCE MAYDAY</strong> : la station qui coordonne les secours ordonne aux autres de <strong>se taire</strong> sur la voie 16.</li>
+<li><strong>SILENCE FINI</strong> : la même station annonce la <strong>fin de la détresse</strong>. La voie 16 redevient libre.</li>
+</ul>
+<h2>À retenir</h2>
+<ul>
+<li>MAYDAY ×3, ICI, nom ×3, indicatif ×1.</li>
+<li>Message : position, nature, aide, personnes, intentions.</li>
+<li>Accusé de réception : « REÇU MAYDAY ». Relais après 5 minutes sans réponse : « MAYDAY RELAY ».</li>
+<li>SILENCE MAYDAY = taisez-vous ; SILENCE FINI = c'est terminé.</li>
+</ul>
+<h2>Le piège</h2>
+<p>Dans l'<strong>appel</strong>, MAYDAY se dit <strong>3 fois</strong> ; dans l'<strong>accusé de réception</strong>, <strong>une seule fois</strong>.</p></section><section id="crr-panpan-securite"><div class="meta">2. Radiotéléphonie VHF · manuel p. 22-23 · 291 mots</div><h1>Urgence (PAN PAN), sécurité (SÉCURITÉ) et consultation radiomédicale</h1><p>Ces deux messages suivent le même schéma que le MAYDAY. Seul le mot de tête change, et le destinataire peut être choisi.</p>
+<h2>PAN PAN : l'urgence</h2>
+<p><strong>Appel</strong>, sur la voie 16 :</p>
+<ul>
+<li>PAN PAN ×3 ;</li>
+<li>la station appelée, ou <strong>À TOUS</strong> (ALL STATIONS) ×3 ;</li>
+<li>ICI, nom du bateau ×3, indicatif ×1.</li>
+</ul>
+<p><strong>Message</strong> : position, nature de l'urgence, aide demandée, intentions, renseignements utiles.</p>
+<p>On peut l'adresser <strong>à tous</strong> ou <strong>à une station précise</strong>. Si le message est long, on annonce sur la voie 16 une <strong>voie de dégagement</strong> où on le transmet.</p>
+<p><strong>Exemple</strong> : « Gouvernail cassé, nous dérivons, demandons remorquage, voilier coque blanche, 3 personnes à bord. À vous. »</p>
+<h2>La consultation médicale par radio</h2>
+<p>Si l'état de santé d'une personne à bord inquiète, on lance un <strong>PAN PAN</strong>. Une station côtière ou un CROSS vous met en relation avec le <strong>Centre de consultation médicale maritime (CCMM) de Toulouse</strong> ou avec un SAMU côtier. Si nécessaire, une <strong>évacuation sanitaire</strong> est organisée.</p>
+<h2>SÉCURITÉ : prévenir les autres</h2>
+<p><strong>Appel</strong> : SÉCURITÉ ×3, À TOUS ×3, ICI, nom du bateau ×3, indicatif ×1.</p>
+<ul>
+<li>On l'adresse en général <strong>à tous</strong>.</li>
+<li>Sur la voie 16 si le message est court ; sinon, on annonce une voie de dégagement.</li>
+<li>On répète le message jusqu'à ce qu'une <strong>station côtière</strong> en accuse réception. Elle transmet ensuite l'information aux services qui publient les <strong>AVURNAV</strong>.</li>
+</ul>
+<p><strong>Exemple</strong> : « Conteneur à la dérive, 1 mille au nord du cap Corse. Terminé. »</p>
+<h2>« À vous » ou « Terminé » ?</h2>
+<ul>
+<li><strong>À vous</strong> (Over) : j'attends votre réponse.</li>
+<li><strong>Terminé</strong> (Out) : la communication est finie.</li>
+</ul>
+<h2>À retenir</h2>
+<ul>
+<li>Pour les deux : mot de tête ×3, destinataire ×3, ICI, nom ×3, indicatif ×1.</li>
+<li>PAN PAN = urgence, y compris médicale (CCMM de Toulouse).</li>
+<li>SÉCURITÉ = danger pour la navigation ou alerte météo, relayé en AVURNAV.</li>
+</ul></section><section id="crr-routine-meteo"><div class="meta">2. Radiotéléphonie VHF · manuel p. 24 · 261 mots</div><h1>Appels de routine, météo et correspondance publique</h1><h2>Appeler un autre bateau</h2>
+<p>S'il n'y a ni voie ni heure convenues à l'avance :</p>
+<ol>
+<li>Appeler <strong>brièvement sur la voie 16</strong> ;</li>
+<li>puis <strong>passer sur une voie entre bateaux</strong> : <strong>6, 8, 72 ou 77</strong>.</li>
+</ol>
+<p><strong>Exemple :</strong></p>
+<ul>
+<li>Sur la 16 : « MARIE, MARIE, ICI JULES, JULES. Me recevez-vous ? À vous. »</li>
+<li>Réponse : « JULES, ICI MARIE, bonjour. Dégagez voie 72. À vous. »</li>
+</ul>
+<p>« Dégagez voie 72 » veut dire : on continue la conversation sur la 72, pour libérer la 16.</p>
+<h2>La météo à la VHF</h2>
+<ul>
+<li>Les <strong>CROSS</strong> diffusent la météo <strong>plusieurs fois par jour</strong>, à heures fixes, sur les <strong>voies 79 ou 80</strong> selon la zone.</li>
+<li>Au-delà de <strong>force 7</strong> dans la bande côtière des 20 milles, un <strong>BMS</strong> (bulletin météo spécial) est émis. Il est diffusé <strong>dès réception</strong>, puis <strong>toutes les heures</strong> tant qu'il reste valable.</li>
+</ul>
+<h2>La correspondance publique</h2>
+<p>C'est un appel qui passe par une <strong>station côtière</strong> pour joindre un <strong>téléphone à terre</strong>. Ce service n'existe plus en France, mais quelques stations étrangères le proposent encore.</p>
+<ol>
+<li>Appel sur la voie 16 : le nom de la station ×3, ICI, le nom du bateau ×3.</li>
+<li>La station indique une voie de dégagement.</li>
+<li>Sur cette voie, l'opérateur demande votre <strong>CIAC</strong> et le numéro de votre correspondant.</li>
+<li>L'appel prend fin quand votre correspondant <strong>raccroche</strong>.</li>
+</ol>
+<h2>À retenir</h2>
+<ul>
+<li>Routine : appel court sur la 16, puis 6, 8, 72 ou 77.</li>
+<li>Météo : voies 79 et 80 ; BMS au-delà de force 7, répété toutes les heures.</li>
+<li>Correspondance publique : il faut le CIAC ; le service n'existe plus en France.</li>
+</ul></section><section id="crr-asn-mmsi"><div class="meta">3. Utilisation pratique de la VHF ASN (SMDSM) · manuel p. 25-26 · 335 mots</div><h1>L&#x27;ASN, la voie 70 et le MMSI</h1><p>L'<strong>ASN</strong> (appel sélectif numérique, en anglais <strong>DSC</strong>) envoie des messages tout faits, sous forme de codes numériques. Ils s'affichent directement sur l'écran du destinataire. C'est rapide, automatique, et cela fonctionne même si personne ne parle.</p>
+<h2>La voie 70</h2>
+<p>L'ASN utilise <strong>uniquement la voie 70</strong> (156,525 MHz). <strong>On n'y parle jamais.</strong> Elle transporte :</p>
+<ul>
+<li>les <strong>alertes de détresse</strong>, leurs relais et leurs accusés de réception ;</li>
+<li>les annonces d'<strong>urgence</strong> et de <strong>sécurité</strong> ;</li>
+<li>les appels de <strong>routine</strong> (contacter un bateau, faire un essai, demander une position).</li>
+</ul>
+<p>Après l'appel numérique, on <strong>parle</strong> sur une autre voie : la voie 16 pour la détresse, ou la voie indiquée dans l'appel.</p>
+<h2>Le MMSI : l'adresse de votre VHF</h2>
+<p>Le <strong>MMSI</strong> compte <strong>9 chiffres</strong>. Il contient le <strong>MID</strong> (3 chiffres), qui indique le pays. Pour la <strong>France métropolitaine</strong>, les MID sont <strong>226, 227 et 228</strong>. C'est l'<strong>UIT</strong> qui attribue les MID.</p>
+<table>
+<thead>
+<tr>
+<th>Le MMSI commence par…</th>
+<th>Il désigne…</th>
+<th>Exemple</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>MID</td>
+<td>Un <strong>navire</strong></td>
+<td>227 132 120</td>
+</tr>
+<tr>
+<td>0 + MID</td>
+<td>Un <strong>groupe de navires</strong> (rare)</td>
+<td>0227 310 00</td>
+</tr>
+<tr>
+<td><strong>00</strong> + MID</td>
+<td>Une <strong>station côtière</strong></td>
+<td>002275100 = CROSS Gris-Nez</td>
+</tr>
+<tr>
+<td><strong>99</strong> + MID</td>
+<td>Une <strong>aide à la navigation</strong> (phare, bouée)</td>
+<td>99227…</td>
+</tr>
+<tr>
+<td><strong>98</strong> + MID</td>
+<td>Une <strong>annexe</strong> rattachée à un bateau</td>
+<td>98227…</td>
+</tr>
+<tr>
+<td><strong>111</strong> + MID</td>
+<td>Un <strong>aéronef de sauvetage</strong></td>
+<td>111227…</td>
+</tr>
+</tbody>
+</table>
+<p>À ne pas confondre : l'<strong>identifiant AIS</strong> (ID-AIS), lui aussi de 9 chiffres, est gravé en usine. Il commence par <strong>970, 972 ou 974</strong>. Ce n'est <strong>pas</strong> un MMSI.</p>
+<p>Les informations liées à votre MMSI (bateau, matériel, contacts à prévenir) sont dans la base de l'<strong>ANFR</strong>, que consultent les CROSS en cas d'alerte. D'où la règle : <strong>un MMSI ne se recode jamais sur un autre bateau.</strong></p>
+<h2>À retenir</h2>
+<ul>
+<li>ASN = DSC ; voie 70 ; jamais de voix.</li>
+<li>MMSI = 9 chiffres ; MID 226, 227, 228 pour la métropole.</li>
+<li>00 = station côtière ; 99 = balisage ; 98 = annexe ; 111 = aéronef.</li>
+</ul>
+<h2>Astuce mémo</h2>
+<p><strong>00</strong>, c'est la terre ferme : le MMSI d'une station côtière commence par deux zéros, comme deux pieds posés au sol.</p></section><section id="crr-asn-equipements"><div class="meta">3. Utilisation pratique de la VHF ASN (SMDSM) · manuel p. 26-27 · 268 mots</div><h1>Les VHF ASN fixes et portatives</h1><p>Une VHF ASN, c'est une VHF classique à laquelle on ajoute un <strong>codeur-décodeur ASN</strong> et un <strong>récepteur qui écoute la voie 70 en permanence</strong>.</p>
+<h2>Ce qui la distingue</h2>
+<ul>
+<li>Une touche <strong>rouge DISTRESS</strong>, souvent sous un <strong>capot</strong>, pour éviter les déclenchements accidentels. Un appui d'<strong>au moins 5 secondes</strong> envoie l'alerte.</li>
+<li>Un <strong>menu</strong> (CALL, DSC ou Tx Calls selon la marque) pour choisir le type d'appel :</li>
+<li><strong>DISTRESS</strong> ou <strong>ALL SHIPS</strong> : à tous ;</li>
+<li><strong>INDIVIDUAL</strong> : à une seule station, dont on saisit le MMSI.</li>
+<li>Un <strong>GPS</strong>, intégré ou relié à la VHF, pour que la <strong>position parte automatiquement</strong> dans l'alerte.</li>
+</ul>
+<h2>Le MMSI, première chose à programmer</h2>
+<p>Sans MMSI programmé, l'ASN ne fonctionne pas. Faites attention à la saisie : sur certains modèles, <strong>on ne peut saisir le MMSI qu'une fois</strong>. En cas d'erreur, il faut un professionnel.</p>
+<p>Un même bateau a <strong>un seul MMSI</strong>, programmé sur <strong>tous</strong> ses équipements : VHF fixe, portative ASN et balise.</p>
+<h2>Les classes de VHF</h2>
+<table>
+<thead>
+<tr>
+<th>Classe</th>
+<th>Utilisateurs</th>
+<th>Particularité</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>A</strong> (et B)</td>
+<td>Professionnels</td>
+<td>Peuvent <strong>accuser réception</strong> et <strong>relayer</strong> une détresse par ASN</td>
+</tr>
+<tr>
+<td><strong>D</strong></td>
+<td><strong>Plaisanciers</strong></td>
+<td>Accusent réception <strong>à la voix</strong>, sur la voie 16</td>
+</tr>
+</tbody>
+</table>
+<h2>La portative ASN</h2>
+<ul>
+<li><strong>6 W</strong> maximum, comme toute portative.</li>
+<li>Codée avec le MMSI du bateau.</li>
+<li>Étanche, flottante, avec un <strong>feu de repérage</strong> d'homme à la mer.</li>
+</ul>
+<p>Options possibles : carnet d'adresses, journal de bord, mode <strong>ATIS</strong> pour le fluvial, mini-récepteur AIS, bracelets homme à la mer (MOB).</p>
+<h2>À retenir</h2>
+<ul>
+<li>Touche rouge : au moins 5 secondes.</li>
+<li>Un bateau = un MMSI = programmé sur tous ses appareils.</li>
+<li>Plaisance = classe D ; l'accusé de réception se fait à la voix.</li>
+</ul></section><section id="crr-asn-detresse"><div class="meta">3. Utilisation pratique de la VHF ASN (SMDSM) · manuel p. 28-33 · 468 mots</div><h1>L&#x27;alerte de détresse en ASN, de l&#x27;envoi au sauvetage</h1><p>Voici le déroulé complet d'une détresse avec une VHF ASN, de l'appui sur le bouton rouge jusqu'aux secours.</p>
+<h2>1. Envoyer l'alerte</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Méthode 1 : rapide</th>
+<th>Méthode 2 : détaillée</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Geste</td>
+<td>Appui d'<strong>au moins 5 s</strong> sur DISTRESS</td>
+<td>Menu → DISTRESS → choisir la nature → <strong>SEND</strong></td>
+</tr>
+<tr>
+<td>Nature transmise</td>
+<td>« Undesignated » (non précisée)</td>
+<td>Celle choisie dans la liste</td>
+</tr>
+<tr>
+<td>Quand l'utiliser</td>
+<td>Pas une seconde à perdre</td>
+<td>Vous avez le temps de préciser</td>
+</tr>
+</tbody>
+</table>
+<p>L'alerte contient votre <strong>MMSI</strong>, votre <strong>position</strong> et l'<strong>heure</strong>. Elle part <strong>5 fois de suite</strong> sur la voie 70.</p>
+<h2>La liste des détresses (en anglais sur l'écran)</h2>
+<table>
+<thead>
+<tr>
+<th>Écran</th>
+<th>Signification</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Undesignated</td>
+<td>Non précisée</td>
+</tr>
+<tr>
+<td>Fire, explosion</td>
+<td>Incendie, explosion</td>
+</tr>
+<tr>
+<td>Flooding</td>
+<td>Voie d'eau</td>
+</tr>
+<tr>
+<td>Collision</td>
+<td>Abordage</td>
+</tr>
+<tr>
+<td>Grounding</td>
+<td>Échouement</td>
+</tr>
+<tr>
+<td>Listing, in danger of capsizing</td>
+<td>Gîte, risque de chavirer</td>
+</tr>
+<tr>
+<td>Sinking</td>
+<td>Le bateau coule</td>
+</tr>
+<tr>
+<td>Disabled and adrift</td>
+<td>Désemparé, à la dérive</td>
+</tr>
+<tr>
+<td>Abandoning ship</td>
+<td>Abandon du bateau</td>
+</tr>
+<tr>
+<td>Man over board</td>
+<td>Homme à la mer</td>
+</tr>
+<tr>
+<td>Piracy / armed robbery</td>
+<td>Piraterie, attaque armée</td>
+</tr>
+</tbody>
+</table>
+<h2>2. Attendre l'accusé de réception</h2>
+<ul>
+<li>Sans réponse, la VHF <strong>renvoie l'alerte toutes les 4 minutes</strong>.</li>
+<li>L'accusé arrive en général d'une <strong>station côtière</strong> (MMSI en <strong>00</strong>). La répétition s'arrête alors.</li>
+</ul>
+<h2>3. Passer à la voix</h2>
+<p>Dès l'accusé reçu, passez sur la <strong>voie 16</strong> et donnez votre message :</p>
+<ul>
+<li><strong>MAYDAY</strong> (une seule fois) ;</li>
+<li>ICI, nom du bateau, MMSI, indicatif ;</li>
+<li>position, nature de la détresse et aide demandée, autres informations utiles ;</li>
+<li>« À vous ».</li>
+</ul>
+<h2>4. Vous recevez une alerte ASN</h2>
+<ul>
+<li>Une <strong>alarme sonore</strong> retentit ; l'écran affiche le MMSI, la nature et la position.</li>
+<li>Passez sur la <strong>voie 16</strong> et écoutez.</li>
+<li>Avec une VHF de <strong>classe D</strong>, vous ne pouvez pas accuser réception par ASN : vous le faites <strong>à la voix</strong> sur la 16, si personne d'autre ne répond.</li>
+</ul>
+<h2>5. Ce qui se passe à terre</h2>
+<p>Le <strong>MRCC</strong> (le CROSS) coordonne les secours. Il évalue la situation selon <strong>trois phases</strong> :</p>
+<table>
+<thead>
+<tr>
+<th>Phase</th>
+<th>Quand ?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Incertitude</strong></td>
+<td>Une alerte arrive, ou un bateau n'est pas arrivé ou n'a pas donné sa position comme prévu</td>
+</tr>
+<tr>
+<td><strong>Alerte</strong></td>
+<td>Les tentatives de contact échouent, ou on pense que le bateau est en difficulté</td>
+</tr>
+<tr>
+<td><strong>Détresse</strong></td>
+<td>On sait que le bateau est en détresse, ou les tentatives de contact sont restées sans résultat</td>
+</tr>
+</tbody>
+</table>
+<p>À la demande du MRCC, une station côtière peut émettre un <strong>relais de détresse</strong> par ASN, « ALL SHIPS » ou vers certains navires.</p>
+<p><strong>Sur les lieux</strong> : la <strong>voie 16</strong> sert au trafic de détresse, la <strong>voie 6</strong> (ou une autre voie entre bateaux) aux échanges secondaires.</p>
+<h2>À retenir</h2>
+<ul>
+<li>Alerte ASN : 5 émissions de suite, répétées toutes les 4 minutes sans accusé.</li>
+<li>Accusé reçu → voie 16 → MAYDAY une seule fois.</li>
+<li>Classe D : accusé de réception à la voix seulement.</li>
+<li>Phases : incertitude → alerte → détresse.</li>
+</ul>
+<h2>Le piège</h2>
+<p><strong>5</strong> fois de suite à l'envoi, puis toutes les <strong>4</strong> minutes. Et en phonie après l'ASN, MAYDAY se dit <strong>une seule fois</strong>.</p></section><section id="crr-asn-urgence-routine"><div class="meta">3. Utilisation pratique de la VHF ASN (SMDSM) · manuel p. 34-35 · 258 mots</div><h1>Urgence, sécurité et routine en ASN</h1><h2>Urgence et sécurité : toujours en deux temps</h2>
+<ol>
+<li><strong>L'annonce numérique</strong>, sur la voie 70 : <strong>URGENCY</strong> pour l'urgence, <strong>SAFETY</strong> pour la sécurité. Elle peut viser tous les navires, une station précise ou une zone.</li>
+<li><strong>L'appel et le message à la voix</strong>, comme en radiotéléphonie classique : PAN PAN ×3 ou SÉCURITÉ ×3, À TOUS ×3, ICI, nom ×3, indicatif et MMSI.</li>
+</ol>
+<p><strong>Vous recevez une annonce « à tous » ?</strong> Vous <strong>n'accusez pas réception</strong>. Vous passez directement à l'écoute de la voie indiquée : la <strong>voie 16</strong> pour une urgence, la voie annoncée pour un message de sécurité.</p>
+<table>
+<thead>
+<tr>
+<th>Ordre de priorité</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Détresse</td>
+<td>passe avant tout</td>
+</tr>
+<tr>
+<td>Urgence</td>
+<td>passe avant tout, <strong>sauf</strong> la détresse</td>
+</tr>
+<tr>
+<td>Sécurité</td>
+<td>passe avant tout, <strong>sauf</strong> la détresse et l'urgence</td>
+</tr>
+</tbody>
+</table>
+<h2>La routine en ASN</h2>
+<p>Pour contacter un bateau ou une station dont vous connaissez le MMSI, <strong>préférez l'ASN à la voie 16</strong> : vous ne l'encombrez pas.</p>
+<p><strong>Pas à pas</strong> : voie 70 → menu appel → <strong>INDIVIDUAL</strong> → saisir le MMSI → catégorie <strong>ROUTINE</strong> → proposer une voie de travail (par ex. 06) → <strong>SEND</strong>.</p>
+<ul>
+<li>Le destinataire entend une sonnerie et accuse réception.</li>
+<li>Une station côtière vous indique dans son accusé la <strong>voie à utiliser</strong>.</li>
+<li>Pas de réponse ? Vous pouvez renvoyer l'appel <strong>après 5 minutes</strong>.</li>
+</ul>
+<h2>L'historique</h2>
+<p>Tous les appels ASN reçus et envoyés sont <strong>gardés en mémoire</strong>. On les consulte par le menu ou la touche RECEIVE.</p>
+<h2>À retenir</h2>
+<ul>
+<li>URGENCY, SAFETY : annonce ASN, puis message à la voix.</li>
+<li>Annonce « à tous » reçue : pas d'accusé, on écoute la voie indiquée.</li>
+<li>Routine : INDIVIDUAL + ROUTINE, pour ne pas encombrer la 16.</li>
+</ul></section><section id="crr-protection-fausse-alerte"><div class="meta">3. Utilisation pratique de la VHF ASN (SMDSM) · manuel p. 36-37 · 317 mots</div><h1>Protection des fréquences, essais et fausses alertes</h1><p>Les voies 16 et 70 sauvent des vies. Les encombrer ou les brouiller, c'est retarder des secours.</p>
+<h2>Les bons réflexes</h2>
+<ul>
+<li>Une détresse est en cours ? <strong>Arrêtez toute émission</strong> qui pourrait la gêner et <strong>restez à l'écoute</strong>.</li>
+<li>Sur la voie 16, chaque émission doit être <strong>courte : une minute au maximum</strong>.</li>
+<li>Avant d'émettre sur une voie de détresse et de sécurité, <strong>écoutez</strong> : aucune détresse ne doit être en cours.</li>
+<li>Les <strong>voies 75 et 76</strong>, voisines de la 16, ne sont <strong>pas utilisées</strong> : ce sont des voies de garde.</li>
+<li>Sur les <strong>voies 10 et 11</strong>, faites attention à ne pas brouiller la <strong>voie 70</strong>.</li>
+<li>Utiliser les voies de détresse pour autre chose est un <strong>brouillage préjudiciable</strong>.</li>
+</ul>
+<h2>Tester son matériel</h2>
+<ul>
+<li><strong>ASN</strong> : utilisez la <strong>fonction de test</strong> de la VHF, ou faites un appel <strong>INDIVIDUAL / ROUTINE</strong> vers une station côtière ou un autre bateau. Ne testez <strong>jamais</strong> avec le bouton DISTRESS.</li>
+<li><strong>Voix</strong> : faites des essais <strong>courts</strong> et en <strong>puissance réduite</strong>.</li>
+</ul>
+<h2>Fausse alerte : la procédure</h2>
+<p>Une fausse alerte peut entraîner des <strong>poursuites</strong>, même si elle vient d'une simple négligence. Mais ce qui compte, c'est de l'annuler <strong>tout de suite</strong>.</p>
+<ol>
+<li><strong>Annuler par ASN</strong>, si votre VHF le permet.</li>
+<li><strong>Dans tous les cas</strong>, annoncer l'annulation <strong>à la voix sur la voie 16</strong> :</li>
+<li>À TOUS, À TOUS, À TOUS ;</li>
+<li>ICI, nom du bateau ×3, indicatif, <strong>MMSI</strong> ;</li>
+<li>« Veuillez annuler mon alerte de détresse du… » (date et <strong>heure UTC</strong>).</li>
+<li><strong>Rester quelques minutes à l'écoute</strong> de la voie 16 pour répondre aux questions.</li>
+</ol>
+<h2>À retenir</h2>
+<ul>
+<li>Émissions sur la 16 : 1 minute au maximum ; voies 75 et 76 inutilisées.</li>
+<li>Tests : fonction de test ou appel de routine, jamais DISTRESS.</li>
+<li>Fausse alerte : annulation par ASN si possible, et toujours à la voix sur la 16, puis rester à l'écoute.</li>
+</ul>
+<h2>Le piège</h2>
+<p>Éteindre la VHF après une fausse alerte est la <strong>pire</strong> réaction : les secours vont chercher à vous joindre.</p></section><section id="crr-navtex"><div class="meta">3. Utilisation pratique de la VHF ASN (SMDSM) · manuel p. 38 · 216 mots</div><h1>Le NAVTEX et les renseignements de sécurité maritime</h1><p>Les <strong>RSM</strong> (renseignements sur la sécurité maritime) regroupent les avis aux navigateurs, la météo et les informations de recherche et de sauvetage. Le <strong>NAVTEX</strong> les reçoit <strong>automatiquement</strong> et les affiche à l'écran ou les imprime.</p>
+<table>
+<thead>
+<tr>
+<th>Fréquence</th>
+<th>Service</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>518 kHz</strong></td>
+<td>NAVTEX international, en <strong>anglais</strong></td>
+</tr>
+<tr>
+<td><strong>490 kHz</strong></td>
+<td>NAVTEX national, dans la <strong>langue du pays</strong> (en français en France)</td>
+</tr>
+<tr>
+<td>4 209,5 kHz</td>
+<td>Zones tropicales</td>
+</tr>
+</tbody>
+</table>
+<h2>Comment ça marche</h2>
+<ul>
+<li><strong>Portée : 250 à 400 milles</strong> ; le système couvre donc la zone <strong>A2</strong>.</li>
+<li>Les stations à terre émettent <strong>à tour de rôle</strong>, des messages de 10 minutes <strong>toutes les 4 heures</strong>, sur une seule fréquence, pour ne pas se brouiller.</li>
+<li>Le récepteur permet de choisir les stations et les types de messages. Trois catégories <strong>ne peuvent pas être refusées</strong> :</li>
+<li>les avertissements de navigation (<strong>AVURNAV</strong>) ;</li>
+<li>les avertissements météo (<strong>BMS</strong>) ;</li>
+<li>les informations de <strong>recherche et sauvetage</strong>.</li>
+</ul>
+<h2>En France</h2>
+<p>Ce sont les <strong>CROSS La Garde et Corsen</strong> qui assurent le NAVTEX, avec un service en <strong>français sur 490 kHz</strong>.</p>
+<h2>À retenir</h2>
+<ul>
+<li>518 kHz = anglais ; 490 kHz = français.</li>
+<li>Portée de 250 à 400 milles (zone A2).</li>
+<li>AVURNAV, BMS et SAR ne peuvent pas être refusés.</li>
+<li>En France : CROSS La Garde et Corsen.</li>
+</ul>
+<h2>Astuce mémo</h2>
+<p><strong>490</strong>, c'est <strong>la France</strong> : le chiffre est plus petit que 518, comme une zone nationale plus petite que le monde.</p></section><section id="crr-balises-ais-sart"><div class="meta">3. Utilisation pratique de la VHF ASN (SMDSM) · manuel p. 39-41 · 455 mots</div><h1>Balises EPIRB et PLB, AIS, AIS-SART et SART</h1><h2>L'EPIRB (radiobalise de localisation des sinistres)</h2>
+<p>Elle alerte les secours <strong>par satellite</strong> (Cospas-Sarsat). <strong>Obligatoire au-delà de 60 milles</strong> d'un abri en plaisance.</p>
+<table>
+<thead>
+<tr>
+<th>Fréquence</th>
+<th>Rôle</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>406 MHz</strong></td>
+<td>Transmet l'alerte aux satellites et <strong>identifie</strong> la balise</td>
+</tr>
+<tr>
+<td><strong>121,5 MHz</strong></td>
+<td><strong>Radioralliement</strong> : guide les sauveteurs sur les derniers milles</td>
+</tr>
+</tbody>
+</table>
+<p>Beaucoup de balises ajoutent un émetteur <strong>AIS</strong> pour le repérage final et un <strong>GPS</strong> qui donne une position à quelques mètres près.</p>
+<ul>
+<li><strong>Codage</strong> : un code <strong>hexadécimal de 15 caractères</strong>, calculé à partir du MMSI, inscrit sur la balise et reporté sur la <strong>licence</strong>.</li>
+<li><strong>Deux modèles</strong> :</li>
+<li><strong>de survie</strong> : portable, déclenchée <strong>à la main</strong> ;</li>
+<li><strong>de pont</strong> : dans un support avec <strong>largueur hydrostatique</strong>, qui la libère et la déclenche <strong>automatiquement</strong> si le bateau coule (à moins de 4 m de profondeur).</li>
+<li><strong>Caractéristiques</strong> : jaune ou orange, étanche jusqu'à 10 m, <strong>48 h</strong> d'autonomie.</li>
+<li><strong>Entretien</strong> : utiliser l'<strong>autotest</strong> (sans risque de fausse alerte) ; la <strong>pile dure environ 5 ans</strong>, sa date de fin est inscrite sur la balise ; contrôler régulièrement le largueur.</li>
+<li><strong>Return Link System</strong> (depuis 2023) : un voyant confirme que l'alerte a été <strong>reçue</strong>. Attention, ces balises sont aussi appelées « RLS », à ne pas confondre avec radiobalise de localisation des sinistres.</li>
+</ul>
+<p><strong>Le trajet de l'alerte</strong> : satellites → stations au sol (<strong>LUT</strong>) → <strong>FMCC de Toulouse</strong> → CROSS.</p>
+<h2>La PLB (balise personnelle)</h2>
+<ul>
+<li>Petite, <strong>portée sur soi</strong>, mêmes fréquences (406 et 121,5 MHz).</li>
+<li>Codée en usine, <strong>sans MMSI</strong> : il faut la <strong>déclarer au FMCC de Toulouse</strong> (registre406.cnes.fr).</li>
+<li>Pour qu'elle fonctionne, l'<strong>antenne</strong> doit être <strong>déployée à la verticale</strong>, hors de l'eau.</li>
+</ul>
+<h2>L'AIS (système d'identification automatique)</h2>
+<ul>
+<li>Il échange par VHF l'<strong>identité</strong>, la <strong>position</strong> et la <strong>route</strong> des bateaux proches (portée de 20 à 40 milles).</li>
+<li>Il utilise les voies <strong>AIS1 (161,975 MHz)</strong> et <strong>AIS2 (162,025 MHz)</strong>.</li>
+<li>L'AIS <strong>ne fait pas partie du SMDSM</strong>.</li>
+<li>Un émetteur AIS est codé avec le MMSI ; un simple <strong>récepteur</strong> AIS ne l'est pas.</li>
+</ul>
+<h2>L'AIS-SART</h2>
+<p>Une fois déclenché, il émet votre <strong>position GPS</strong> sur AIS1 et AIS2 pendant <strong>au moins 96 heures</strong>. Vous apparaissez sur l'écran AIS des bateaux proches.</p>
+<h2>Le SART (répondeur radar)</h2>
+<p>Il <strong>répond aux radars</strong> (9 200 à 9 500 MHz) en affichant <strong>12 traits</strong> alignés sur leur écran. Ce signal est reconnu partout comme une détresse. Portée : <strong>5 à 10 milles</strong>.</p>
+<h2>À retenir</h2>
+<ul>
+<li>EPIRB : 406 MHz pour l'alerte, 121,5 MHz pour le ralliement ; 48 h ; pile de 5 ans.</li>
+<li>PLB : se déclare au FMCC de Toulouse.</li>
+<li>AIS : hors SMDSM ; AIS-SART : 96 h ; SART : 12 traits, 5 à 10 milles.</li>
+</ul>
+<h2>Le piège</h2>
+<p><strong>48 h</strong> pour l'EPIRB, <strong>96 h</strong> pour l'AIS-SART. Et le chiffre <strong>12</strong> est celui des traits du SART, pas une durée.</p></section><section id="crr-fluvial-bonus"><div class="meta">Bonus (hors examen) · manuel annexe, p. 56 · 228 mots</div><h1>La VHF en navigation fluviale</h1><p><em>Fiche bonus : ce sujet n'est pas à l'examen du CRR maritime, mais il est utile si vous naviguez aussi en fluvial. Le CRR maritime est valable sur les voies navigables.</em></p>
+<h2>Les règles qui changent en fluvial</h2>
+<ul>
+<li><strong>ASN interdite</strong>.</li>
+<li><strong>Puissance réduite</strong> obligatoire : mettez la VHF en mode <strong>« ATIS »</strong> ou <strong>« Fluvial »</strong>.</li>
+<li>Les voies <strong>16 et 70 sont interdites</strong> sur les voies d'eau intérieures, sauf dans les zones proches de la mer. Particularité : la voie 16 est utilisée sur le <strong>lac Léman</strong>.</li>
+<li>Les messages de détresse, d'urgence et de sécurité passent en général sur la <strong>voie 10</strong>.</li>
+<li>Au lieu de coordonnées, on donne sa position par le <strong>point kilométrique</strong> (PK) de la voie d'eau.</li>
+</ul>
+<h2>L'ATIS</h2>
+<p>Toute VHF utilisée en fluvial doit avoir l'<strong>ATIS</strong> (identification automatique de l'émetteur). Un code de <strong>10 chiffres</strong> part <strong>automatiquement</strong> chaque fois qu'on <strong>relâche</strong> la touche d'émission.</p>
+<h2>Les voies principales</h2>
+<table>
+<thead>
+<tr>
+<th>Réseau</th>
+<th>Puissance</th>
+<th>Voies</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bateau – bateau</td>
+<td>1 W</td>
+<td>Appel sur la <strong>10</strong> ; travail sur 6, 8, 13, 72, 77</td>
+</tr>
+<tr>
+<td>Bateau – autorité portuaire</td>
+<td>1 W</td>
+<td>Appel selon le secteur ; travail sur 11, 12, 14, 71, 74</td>
+</tr>
+</tbody>
+</table>
+<p>Les antennes « à gain » sont <strong>interdites</strong>.</p>
+<h2>À retenir</h2>
+<ul>
+<li>En fluvial : pas d'ASN, puissance réduite, mode ATIS.</li>
+<li>Voie 10 pour la sécurité ; voies 16 et 70 interdites, sauf près de la mer et sur le Léman.</li>
+<li>La position se donne en point kilométrique.</li>
+</ul></section>
+<script>document.querySelectorAll('h2').forEach(h=>{const t=h.textContent.trim();
+if(/^(À retenir|Le piège|Astuce mémo)/.test(t)){let n=h.nextElementSibling;const box=document.createElement('div');
+box.style.cssText='border-radius:10px;padding:4px 14px;margin:12px 0;background:'+(t.startsWith('Le piège')?'#FCEBEE;border-left:4px solid #C8102E':t.startsWith('Astuce')?'#FFF6E0;border-left:4px solid #E0A100':'#EAF0FB;border-left:4px solid #14295E');
+h.parentNode.insertBefore(box,h);box.appendChild(h);while(n&&n.tagName!=='H2'){const x=n.nextElementSibling;box.appendChild(n);n=x;}}});</script>
+</body></html>

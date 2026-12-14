@@ -1,13 +1,17 @@
 import { BarreNavigation } from '../composants/BarreNavigation'
-import { permisActif, themes } from '../donnees/exemple'
+import { lienErreurs, lienExamen, themesDe } from '../donnees/catalogue'
+import { usePermis } from '../moteur/permis'
 import { useProgression } from '../moteur/progression'
 
 const HAUTEUR_GRAPHIQUE = 150 // px pour un score de 40/40 environ
 
 export function Progression() {
+  const { permis: permisActif } = usePermis() // le permis choisi sur l'Accueil
+  const themes = themesDe(permisActif.id)
   const total = permisActif.nbQuestionsExamen
-  const seuil = total - permisActif.fautesMax
-  const echelle = 3.5 // px par point, comme la maquette
+  // Seuil de réussite (null tant qu'il n'est pas fixé, CRR)
+  const seuil = permisActif.fautesMax !== null ? total - permisActif.fautesMax : null
+  const echelle = 140 / total // px par point : 3,5 pour 40 questions, comme la maquette
   const p = useProgression(permisActif.id)
   const derniersExamens = p.derniersExamens
   // Points faibles : les 3 thèmes au plus faible taux de bonnes réponses,
@@ -21,7 +25,9 @@ export function Progression() {
   return (
     <div className="ecran">
       <header className="entete-accueil entete-progres">
-        <p className="sous-titre">Permis {permisActif.nom.toLowerCase()}</p>
+        <p className="sous-titre">
+          {permisActif.id === 'crr' ? 'CRR · radio VHF' : `Permis ${permisActif.nom.toLowerCase()}`}
+        </p>
         <h1 className="titre-ecran">Ta progression</h1>
       </header>
 
@@ -55,18 +61,24 @@ export function Progression() {
         {derniersExamens.length === 0 ? (
           <div className="etat-vide">
             <strong>Aucun examen blanc pour l'instant</strong>
-            <p>Tes scores s'afficheront ici, avec le seuil de réussite ({seuil}/{total}).</p>
-            <a href="#/examen" className="bouton bouton-secondaire bouton-48">
+            <p>
+              Tes scores s'afficheront ici{seuil !== null ? `, avec le seuil de réussite (${seuil}/${total})` : ''}.
+            </p>
+            <a href={lienExamen(permisActif.id)} className="bouton bouton-secondaire bouton-48">
               Lancer un examen blanc
             </a>
           </div>
         ) : (
         <>
         <div className="graphique" style={{ height: HAUTEUR_GRAPHIQUE }}>
-          <div className="seuil" style={{ bottom: Math.round(seuil * echelle) }} />
-          <span className="seuil-libelle" style={{ bottom: Math.round(seuil * echelle) + 4 }}>
-            Réussite {seuil}
-          </span>
+          {seuil !== null && (
+            <>
+              <div className="seuil" style={{ bottom: Math.round(seuil * echelle) }} />
+              <span className="seuil-libelle" style={{ bottom: Math.round(seuil * echelle) + 4 }}>
+                Réussite {seuil}
+              </span>
+            </>
+          )}
           {derniersExamens.map(({ id, score, reussi }) => (
             <div key={id} className="colonne">
               <span className="colonne-score">{score}</span>
@@ -104,7 +116,7 @@ export function Progression() {
           </div>
         )}
         {pointsFaibles.map((t) => (
-          <a key={t.id} href={`#/cours/fluvial/${t.id}`} className="point-faible">
+          <a key={t.id} href={`#/cours/${permisActif.id}/${t.id}`} className="point-faible">
             <div className="point-faible-haut">
               <span className="point-faible-nom">{t.nom}</span>
               <span className="point-faible-pct">{t.taux}% de bonnes réponses</span>
@@ -115,7 +127,7 @@ export function Progression() {
           </a>
         ))}
         {pointsFaibles.length > 0 && (
-          <a href="#/entrainement/erreurs" className="bouton bouton-principal bouton-48">
+          <a href={lienErreurs(permisActif.id)} className="bouton bouton-principal bouton-48">
             Réviser mes erreurs
           </a>
         )}
