@@ -66,3 +66,23 @@ Administration > **Réglages** > carte **CRR** :
 
 Le pack source est dans `contenu/crr/`. Après une modification, on régénère les deux scripts
 d'import avec la commande `node scripts/generer-imports-crr.mjs`, puis tu relances les étapes 2 et 3.
+
+## Mise à jour de décembre 2026 : textes réécrits (80 questions)
+
+80 questions reprenaient mot pour mot des phrases du manuel officiel de l'ANFR
+(surtout dans l'explication). Leurs textes ont été réécrits avec nos propres mots,
+sans changer les règles ni les bonnes réponses.
+
+Relancer l'import (étape 3) ne suffit pas : il ignore les questions déjà présentes.
+On utilise donc un script de mise à jour, à lancer une seule fois :
+
+Script : [`crr/maj-textes-originaux-crr.sql`](crr/maj-textes-originaux-crr.sql)
+
+- Il ne crée et ne supprime rien : il remplace seulement les textes concernés.
+- Il ne touche pas une question que tu as déjà corrigée à la main dans l'admin.
+- Le statut (brouillon, relu, publié) ne change pas.
+- Il peut être relancé sans risque.
+
+Résultat attendu : une ligne `mise à jour | 80`. Si une ligne
+`modifiée à la main : à revoir` apparaît, les numéros indiqués sont les lignes
+du fichier `contenu/crr/questions_crr.csv` (1 = première question) : compare-les dans l'admin.
