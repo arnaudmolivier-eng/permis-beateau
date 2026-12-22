@@ -66,6 +66,11 @@ Une **web app installable (PWA)**, en français, pensée d'abord pour le télép
 - 4 modules (table `modules`) dont « Bonus (hors examen) », jamais utilisé pour l'examen. 20 thèmes.
 - Tant que le CRR n'est pas « ouvert au public » (admin > Réglages), seul l'admin le voit, en aperçu (brouillons compris).
 
+### Site vitrine (balisa.app)
+- balisa.app = site vitrine en HTML pré-rendu (Astro, dossier `site/`), l'app est sur **balisa.app/app/** (dossier `src/`, build Vite dans `dist/app/`). Guide : `SITE.md`.
+- Textes partagés (FAQ, permis, description) : `site/donnees.ts`. Les anciens liens `balisa.app/#/…`, les retours de lien magique et l'app installée sont redirigés vers /app/ par un script de `site/pages/index.astro`.
+- Stratégie GEO : pages HTML complètes, schema.org, sitemap, robots.txt ouvert aux robots des IA. Rubrique Ressources (articles Markdown dans `contenu/ressources/`), llms.txt et RSS à venir.
+
 ### Thèmes du fluvial (V1)
 - Signalisation & panneaux
 - Feux des bateaux

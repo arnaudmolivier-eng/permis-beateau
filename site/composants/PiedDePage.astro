@@ -1,0 +1,41 @@
+---
+import { PERMIS } from '../donnees'
+---
+
+<footer class="pied">
+  <div class="conteneur pied-ligne">
+    <div class="pied-marque">
+      <span class="marque-nom">BALISA</span>
+      <span class="pied-signature">PRÉPA NAVIGATION</span>
+      <p>
+        Balisa est une application indépendante de préparation au permis bateau, sans lien avec
+        l'administration.
+      </p>
+    </div>
+    <nav aria-label="Liens du pied de page" class="pied-liens">
+      <div>
+        <p class="pied-titre">Permis</p>
+        {
+          PERMIS.map((p) => (
+            <a href={p.page}>
+              {p.nom}
+              {!p.disponible && ' (bientôt)'}
+            </a>
+          ))
+        }
+      </div>
+      <div>
+        <p class="pied-titre">Balisa</p>
+        <a href="/app/">Ouvrir l'application</a>
+        <a href="/faq/">Questions fréquentes</a>
+        <a href="/a-propos/">À propos</a>
+      </div>
+      <div>
+        <p class="pied-titre">Informations</p>
+        <a href="/mentions-legales/">Mentions légales</a>
+        <a href="/confidentialite/">Confidentialité</a>
+        <a href="/cgv/">CGV</a>
+      </div>
+    </nav>
+  </div>
+</footer>

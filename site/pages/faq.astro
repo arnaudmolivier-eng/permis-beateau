@@ -1,0 +1,40 @@
+---
+// Questions fréquentes : balisa.app/faq/
+import Page from '../mise-en-page/Page.astro'
+import { FAQ, SITE } from '../donnees'
+
+// Données structurées « FAQPage » : les moteurs et les IA reconnaissent chaque question-réponse
+const donnees = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: FAQ.map((q) => ({
+    '@type': 'Question',
+    name: q.question,
+    acceptedAnswer: { '@type': 'Answer', text: q.reponse },
+  })),
+}
+---
+
+<Page
+  titre="Questions fréquentes sur Balisa et le permis bateau"
+  description="Les réponses aux questions fréquentes sur Balisa : examen théorique du permis fluvial, compte, Pass, application et origine des questions."
+  donnees={donnees}
+>
+  <section class="conteneur page-texte">
+    <nav class="fil-ariane" aria-label="Fil d'Ariane"><a href="/">Accueil</a><span>/</span><span>Questions fréquentes</span></nav>
+    <h1 class="titre-page" style="margin-bottom: 28px">Questions fréquentes</h1>
+    <div class="faq">
+      {
+        FAQ.map((q) => (
+          <details open>
+            <summary>{q.question}</summary>
+            <p>{q.reponse}</p>
+          </details>
+        ))
+      }
+    </div>
+    <div class="boutons" style="margin-top: 32px">
+      <a href={SITE.app} class="bouton bouton-principal">Commencer gratuitement</a>
+    </div>
+  </section>
+</Page>

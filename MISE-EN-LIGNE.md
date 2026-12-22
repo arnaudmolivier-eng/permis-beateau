@@ -1,5 +1,9 @@
 # Mettre Balisa en ligne sur balisa.app (étape 7)
 
+> Depuis décembre 2026 : **https://balisa.app** affiche le site vitrine et l'app est sur
+> **https://balisa.app/app/** (voir `SITE.md`). Les réglages ci-dessous restent valables :
+> `https://balisa.app/**` couvre déjà /app/ dans Supabase.
+
 Objectif : l'app est publiée sur **https://balisa.app** et se republie toute seule
 à chaque modification fusionnée dans GitHub (branche `main`).
 

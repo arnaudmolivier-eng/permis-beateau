@@ -1,0 +1,42 @@
+---
+// À propos : balisa.app/a-propos/
+import Page from '../mise-en-page/Page.astro'
+import { ORGANISATION, SITE } from '../donnees'
+---
+
+<Page
+  titre="À propos de Balisa"
+  description="Balisa est une application indépendante de préparation au permis bateau. Découvre sa méthode : questions originales, sources réglementaires, relecture avant publication."
+  donnees={ORGANISATION}
+>
+  <article class="conteneur page-texte">
+    <nav class="fil-ariane" aria-label="Fil d'Ariane"><a href="/">Accueil</a><span>/</span><span>À propos</span></nav>
+    <h1 class="titre-page">À propos de Balisa</h1>
+    <p class="chapo" style="margin-top: 16px">
+      Balisa, c'est la balise qui guide jusqu'au permis. Une application indépendante, pensée
+      d'abord pour le téléphone, pour préparer l'examen théorique du permis bateau.
+    </p>
+
+    <h2>Notre méthode</h2>
+    <ul>
+      <li><strong>Des contenus originaux</strong> : chaque question et chaque fiche est rédigée pour Balisa.</li>
+      <li><strong>Des sources citées</strong> : chaque question indique le texte réglementaire sur lequel elle repose.</li>
+      <li><strong>Une relecture avant publication</strong> : une question passe par les statuts brouillon, relu, puis publié.</li>
+      <li><strong>Un bouton « Signaler une erreur »</strong> sur chaque question, pour corriger vite.</li>
+    </ul>
+
+    <h2>Ce que Balisa n'est pas</h2>
+    <p>
+      Balisa n'est pas un service officiel et n'a pas de lien avec l'administration. Elle ne remplace
+      pas un établissement de formation agréé, qui reste nécessaire pour la formation pratique et
+      l'inscription à l'examen.
+    </p>
+
+    <h2>Qui est derrière Balisa</h2>
+    <p>Balisa est éditée par une société française. Les informations légales figurent dans les <a href="/mentions-legales/">mentions légales</a>.</p>
+
+    <div class="boutons" style="margin-top: 32px">
+      <a href={SITE.app} class="bouton bouton-principal">Essayer Balisa</a>
+    </div>
+  </article>
+</Page>

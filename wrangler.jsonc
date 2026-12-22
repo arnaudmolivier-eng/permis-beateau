@@ -1,5 +1,6 @@
 // Réglages de publication sur Cloudflare (Worker « ressources statiques »).
-// Cloudflare fabrique l'app (npm run build) puis publie le dossier dist tel quel.
+// Cloudflare fabrique le site vitrine et l'app (npm run build) puis publie le dossier dist tel quel :
+// le site à la racine (balisa.app/), l'app dans /app/. Une adresse inconnue affiche la page 404 du site.
 // Le nom doit être identique au nom du Worker créé dans le tableau de bord Cloudflare.
 {
   "$schema": "./node_modules/wrangler/config-schema.json",
@@ -7,7 +8,7 @@
   "compatibility_date": "2026-12-01",
   "assets": {
     "directory": "./dist",
-    "not_found_handling": "single-page-application"
+    "not_found_handling": "404-page"
   },
   // Réglages des versions d'essai (une par PR, commande « npx wrangler preview »).
   // Ce bloc est obligatoire pour Cloudflare, même vide : l'app n'a besoin de rien

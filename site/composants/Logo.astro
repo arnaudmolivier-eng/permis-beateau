@@ -1,0 +1,28 @@
+---
+// Logo « Horizon » (même dessin que dans l'app, design/logo/logo-horizon.svg).
+// surFondMarine : cercle et mer en blanc, soleil rouge.
+interface Props {
+  taille?: number
+  surFondMarine?: boolean
+  decoratif?: boolean
+}
+const { taille = 32, surFondMarine = false, decoratif = false } = Astro.props
+const couleur = surFondMarine ? '#FFFFFF' : '#14295E'
+const id = `disque-${Math.random().toString(36).slice(2, 8)}`
+---
+
+<svg
+  width={taille}
+  height={taille}
+  viewBox="0 0 100 100"
+  role={decoratif ? undefined : 'img'}
+  aria-label={decoratif ? undefined : 'Logo Balisa'}
+  aria-hidden={decoratif ? 'true' : undefined}
+>
+  <defs><clipPath id={id}><circle cx="50" cy="50" r="43"></circle></clipPath></defs>
+  <circle cx="50" cy="50" r="46" fill="none" stroke={couleur} stroke-width="6"></circle>
+  <g clip-path={`url(#${id})`}>
+    <circle cx="50" cy="44" r="12" fill="#C8102E"></circle>
+    <path d="M0 62 q8.5 -6 17 0 t17 0 t17 0 t17 0 t17 0 t17 0 V100 H0 Z" fill={couleur}></path>
+  </g>
+</svg>

@@ -1,7 +1,7 @@
 // Service worker de Balisa : garde une copie de l'app pour qu'elle s'ouvre
 // même avec un mauvais réseau. Version « réseau d'abord » : on prend toujours
 // la version en ligne si possible, la copie ne sert qu'en secours.
-const CACHE = 'balisa-v2'
+const CACHE = 'balisa-app-v1'
 
 self.addEventListener('install', () => self.skipWaiting())
 

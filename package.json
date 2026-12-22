@@ -5,7 +5,9 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && vite build",
+    "dev:site": "astro dev",
+    "build": "astro build && tsc -b && vite build",
+    "build:site": "astro build",
     "lint": "oxlint",
     "preview": "vite preview"
   },
@@ -15,10 +17,12 @@
     "react-dom": "^19.3.1"
   },
   "devDependencies": {
+    "@astrojs/sitemap": "^3.7.8",
     "@types/node": "^26.6.6",
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.3.0",
+    "astro": "^7.5.3",
     "oxlint": "^1.94.0",
     "typescript": "~7.0.2",
     "vite": "^8.4.0",
