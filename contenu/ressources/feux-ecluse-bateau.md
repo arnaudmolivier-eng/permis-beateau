@@ -1,10 +1,10 @@
 ---
-titre: "Feux d'écluse : que signifient le rouge et le vert, et comment passer ?"
-description: "Rouge : écluse fermée. Rouge et vert : elle se prépare. Vert : entre. Deux rouges superposés : hors service. Les feux d'écluse et le passage étape par étape."
+titre: "Feux d'écluse : que signifient le rouge et le vert, et comment passer ?"
+description: "Rouge : écluse fermée. Rouge et vert : elle se prépare. Vert : entre. Deux rouges superposés : hors service. Les feux d'écluse et le passage étape par étape."
 categorie: reglementation
 date: 2026-12-22
 sources:
-  - titre: "Règlement général de police de la navigation intérieure, articles A. 4241-53-30 et A. 4241-53-31 : passage aux écluses"
+  - titre: "Règlement général de police de la navigation intérieure, articles A. 4241-53-30 et A. 4241-53-31 : passage aux écluses"
     lien: "https://www.fluvial.developpement-durable.gouv.fr/IMG/pdf/recueil_rgpni___2019_09.pdf"
   - titre: "Guide des loisirs nautiques en eau douce, ministère chargé de la Mer, édition 2021"
     lien: "https://www.mer.gouv.fr/sites/default/files/2021-07/13058-9_GUIDE_Loisirs-nautiques-eau-douce%20-%20edition2021_web.pdf"
@@ -16,7 +16,7 @@ lienApp:
 brouillon: true
 ---
 
-Devant une écluse, un feu vert autorise l'entrée et un feu rouge l'interdit. Rouge et vert ensemble : l'écluse se prépare, l'entrée est encore interdite. Deux feux rouges l'un au-dessus de l'autre : l'écluse est hors service.
+Devant une écluse, un feu vert autorise l'entrée et un feu rouge l'interdit. Rouge et vert ensemble : l'écluse se prépare, l'entrée est encore interdite. Deux feux rouges l'un au-dessus de l'autre : l'écluse est hors service.
 
 ## Les feux d'entrée
 
@@ -27,30 +27,30 @@ Devant une écluse, un feu vert autorise l'entrée et un feu rouge l'interdit. R
 | Un vert, ou deux verts côte à côte | Accès autorisé | Tu entres lentement |
 | Deux rouges superposés | Écluse hors service | Tu t'amarres et tu te renseignes |
 
-**Aucun feu ni panneau ?** L'entrée est interdite, sauf si le personnel ou le système de l'écluse te donne une instruction.
+**Aucun feu ni panneau ?** L'entrée est interdite, sauf si le personnel ou le système de l'écluse te donne une instruction.
 
-> **Astuce mémo** : deux rouges **côte à côte**, l'écluse est fermée pour l'instant. Deux rouges **empilés**, elle est en panne.
+> **Astuce mémo** : deux rouges **côte à côte**, l'écluse est fermée pour l'instant. Deux rouges **empilés**, elle est en panne.
 
 ## Passer l'écluse étape par étape
 
 1. **Ralentis à l'approche** et attends dans la zone prévue. Il est interdit de dépasser un autre bateau à cet endroit.
 2. **Prépare tes amarres** et place tes défenses avant d'entrer. Les défenses sont obligatoires, et celles qui s'enlèvent doivent flotter.
 3. **Entre lentement** au feu vert. S'il y a un éclusier, attends qu'il t'invite à entrer.
-4. **Passe l'amarre autour d'un bollard** et garde-la en main. Ne la noue pas : tu dois l'ajuster quand le niveau change.
+4. **Passe l'amarre autour d'un bollard** et garde-la en main. Ne la noue pas : tu dois l'ajuster quand le niveau change.
 5. **N'utilise plus ton moteur** une fois amarré et jusqu'à l'autorisation de sortir, sauf si le règlement local le permet.
 6. **Attends l'ouverture complète des portes** et l'autorisation de sortir, puis sors dans l'ordre indiqué.
 
-Reste à bord : sauf autorisation de l'éclusier, il est interdit de débarquer pendant le passage. Aux écluses automatiques, suis les consignes affichées sur place.
+Reste à bord : sauf autorisation de l'éclusier, il est interdit de débarquer pendant le passage. Aux écluses automatiques, suis les consignes affichées sur place.
 
 En descendant, l'erreur la plus dangereuse est de bloquer l'amarre. Le niveau baisse et le bateau peut rester suspendu à son cordage.
 
-## Qui passe en premier ?
+## Qui passe en premier ?
 
-En principe, on passe dans l'ordre d'arrivée. Mais une menue embarcation, c'est-à-dire en général un bateau de moins de 20 mètres, ne peut pas exiger une éclusée pour elle seule. Quand elle partage le sas avec de plus gros bateaux, elle entre après eux.
+En principe, on passe dans l'ordre d'arrivée. Mais une menue embarcation, c'est-à-dire en général un bateau de moins de 20 mètres, ne peut pas exiger une éclusée pour elle seule. Quand elle partage le sas avec de plus gros bateaux, elle entre après eux.
 
 ## Ce qu'il faut retenir pour l'examen
 
-- Rouge et vert ensemble ne veut pas dire « avance » : l'accès reste interdit.
-- Deux rouges superposés : hors service.
-- Sans feu ni panneau : on n'entre pas sans instruction.
+- Rouge et vert ensemble ne veut pas dire « avance » : l'accès reste interdit.
+- Deux rouges superposés : hors service.
+- Sans feu ni panneau : on n'entre pas sans instruction.
 - Le petit bateau entre après les gros.

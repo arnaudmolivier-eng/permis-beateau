@@ -1,10 +1,10 @@
 ---
-titre: "Qui a la priorité sur une rivière ou un canal ?"
-description: "Un bateau de moins de 20 m laisse la place aux gros bateaux. Entre petits bateaux, le moteur s'écarte. Croisement, dépassement et panneau bleu expliqués simplement."
+titre: "Qui a la priorité sur une rivière ou un canal ?"
+description: "Un bateau de moins de 20 m laisse la place aux gros bateaux. Entre petits bateaux, le moteur s'écarte. Croisement, dépassement et panneau bleu expliqués simplement."
 categorie: reglementation
 date: 2026-12-22
 sources:
-  - titre: "Code des transports, articles A. 4241-53-1 à A. 4241-53-12 : règles de route (Légifrance)"
+  - titre: "Code des transports, articles A. 4241-53-1 à A. 4241-53-12 : règles de route (Légifrance)"
     lien: "https://www.legifrance.gouv.fr/codes/section_lc/LEGITEXT000023086525/LEGISCTA000027909207/"
   - titre: "Règlement général de police de la navigation intérieure, recueil du ministère chargé des Transports, 2019"
     lien: "https://www.fluvial.developpement-durable.gouv.fr/IMG/pdf/recueil_rgpni___2019_09.pdf"
@@ -16,26 +16,26 @@ lienApp:
 brouillon: true
 ---
 
-Avec un bateau de plaisance de moins de 20 mètres, tu laisses la place aux bateaux de commerce et à passagers : tu ne peux pas exiger qu'ils s'écartent. Entre petits bateaux, celui qui navigue au moteur s'écarte de ceux qui avancent à la voile ou à la rame.
+Avec un bateau de plaisance de moins de 20 mètres, tu laisses la place aux bateaux de commerce et à passagers : tu ne peux pas exiger qu'ils s'écartent. Entre petits bateaux, celui qui navigue au moteur s'écarte de ceux qui avancent à la voile ou à la rame.
 
-## La règle qui change tout : es-tu une « menue embarcation » ?
+## La règle qui change tout : es-tu une « menue embarcation » ?
 
-Le règlement appelle « menue embarcation » un bateau dont la coque mesure moins de 20 mètres, sauf exceptions. C'est le cas de la plupart des bateaux de plaisance. Tu dois laisser aux autres bateaux l'espace nécessaire pour suivre leur route et manœuvrer.
+Le règlement appelle « menue embarcation » un bateau dont la coque mesure moins de 20 mètres, sauf exceptions. C'est le cas de la plupart des bateaux de plaisance. Tu dois laisser aux autres bateaux l'espace nécessaire pour suivre leur route et manœuvrer.
 
-La raison est pratique : un bateau de commerce chargé s'arrête lentement, tourne difficilement et a besoin de la partie profonde du chenal.
+La raison est pratique : un bateau de commerce chargé s'arrête lentement, tourne difficilement et a besoin de la partie profonde du chenal.
 
 ## Entre petits bateaux
 
-| Tu rencontres… | Qui s'écarte ? |
+| Tu rencontres… | Qui s'écarte ? |
 | --- | --- |
 | Un voilier, et tu es au moteur | Toi |
 | Un bateau à rames, et tu es au moteur | Toi |
 | Un voilier, et tu es à la rame | Toi |
 | Un bateau à moteur en face, et tu es au moteur | Chacun vient sur tribord (à droite) |
 
-Dans ce tableau, une exception : l'embarcation qui suit le côté droit du chenal garde sa route.
+Dans ce tableau, une exception : l'embarcation qui suit le côté droit du chenal garde sa route.
 
-Et si deux bateaux à moteur se coupent la route ? Celui qui voit l'autre sur sa droite (tribord) s'écarte et évite de lui passer devant.
+Et si deux bateaux à moteur se coupent la route ? Celui qui voit l'autre sur sa droite (tribord) s'écarte et évite de lui passer devant.
 
 Un voilier qui utilise son moteur compte comme un bateau à moteur, même si ses voiles sont hissées.
 
@@ -43,24 +43,24 @@ Un voilier qui utilise son moteur compte comme un bateau à moteur, même si ses
 
 L'**avalant** descend le courant, le **montant** le remonte. Entre deux bateaux du même type, l'avalant a la priorité, car le courant le pousse et il s'arrête plus difficilement. Dans un passage étroit, le montant s'arrête donc en aval et laisse passer l'avalant. Si le montant est déjà engagé, c'est l'avalant qui attend, dans la mesure du possible.
 
-> **Astuce mémo** : l'**aval**ant va vers l'**aval**. Il a le courant dans le dos, on lui laisse la voie.
+> **Astuce mémo** : l'**aval**ant va vers l'**aval**. Il a le courant dans le dos, on lui laisse la voie.
 
 ## Croiser et dépasser
 
-**Croiser** : on se croise en principe bâbord sur bâbord, c'est-à-dire chacun à droite, comme sur la route.
+**Croiser** : on se croise en principe bâbord sur bâbord, c'est-à-dire chacun à droite, comme sur la route.
 
-**Dépasser** : on dépasse en principe par bâbord, donc par la gauche du bateau rattrapé. Il faut d'abord s'assurer que la manœuvre est sans danger.
+**Dépasser** : on dépasse en principe par bâbord, donc par la gauche du bateau rattrapé. Il faut d'abord s'assurer que la manœuvre est sans danger.
 
 ## Le panneau bleu sur un gros bateau
 
 Un bateau de commerce qui remonte le courant peut montrer un panneau bleu clair avec un feu blanc scintillant. Il demande un croisement par tribord, donc du côté inverse de l'habitude. L'avalant répond avec le même signal.
 
-Ce dialogue concerne les gros bateaux entre eux. Pour toi, c'est une information précieuse : ils vont se croiser à l'envers, donc reste à l'écart de leur trajectoire.
+Ce dialogue concerne les gros bateaux entre eux. Pour toi, c'est une information précieuse : ils vont se croiser à l'envers, donc reste à l'écart de leur trajectoire.
 
 ## Ce qu'il faut retenir pour l'examen
 
-- Moins de 20 m : tu laisses la place aux gros bateaux.
+- Moins de 20 m : tu laisses la place aux gros bateaux.
 - Le moteur s'écarte de la voile et de la rame. La rame s'écarte de la voile.
 - Croisement bâbord sur bâbord, dépassement par bâbord.
 - L'avalant a la priorité sur le montant de même type.
-- En cas de danger d'abordage : une série de sons très brefs.
+- En cas de danger d'abordage : une série de sons très brefs.

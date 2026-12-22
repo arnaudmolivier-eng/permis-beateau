@@ -1,6 +1,6 @@
 ---
-titre: "Peut-on conduire un bateau sans permis en rivière ou sur un canal ?"
-description: "Oui, si le moteur ne dépasse pas 4,5 kW (6 CV), ou si tu loues un bateau auprès d'un loueur agréé. Les cas permis, les pièges et les règles qui restent obligatoires."
+titre: "Peut-on conduire un bateau sans permis en rivière ou sur un canal ?"
+description: "Oui, si le moteur ne dépasse pas 4,5 kW (6 CV), ou si tu loues un bateau auprès d'un loueur agréé. Les cas permis, les pièges et les règles qui restent obligatoires."
 categorie: choisir-son-permis
 date: 2026-12-22
 sources:
@@ -18,37 +18,37 @@ lienApp:
 brouillon: true
 ---
 
-Oui, dans deux cas principaux : le moteur ne dépasse pas 4,5 kW (6 CV), ou tu loues le bateau à un professionnel agréé qui te remet un document de conduite. Au-delà de 4,5 kW, le permis fluvial est obligatoire sur les rivières et les canaux.
+Oui, dans deux cas principaux : le moteur ne dépasse pas 4,5 kW (6 CV), ou tu loues le bateau à un professionnel agréé qui te remet un document de conduite. Au-delà de 4,5 kW, le permis fluvial est obligatoire sur les rivières et les canaux.
 
 ## Les cas où tu peux conduire sans permis
 
 | Situation | Condition principale |
 | --- | --- |
-| Petit moteur | 4,5 kW (6 CV) au maximum |
-| Location à la journée, bateau non habitable de moins de 5 m | Contremarque du loueur agréé, valable le jour même |
-| Location d'un bateau de 5 à 15 m | Carte de plaisance remise par le loueur agréé, sur les voies autorisées |
+| Petit moteur | 4,5 kW (6 CV) au maximum |
+| Location à la journée, bateau non habitable de moins de 5 m | Contremarque du loueur agréé, valable le jour même |
+| Location d'un bateau de 5 à 15 m | Carte de plaisance remise par le loueur agréé, sur les voies autorisées |
 | Conduite accompagnée | Dès 16 ans, avec un titulaire du permis depuis au moins 3 ans et une déclaration préalable |
 
 ## Trois pièges fréquents
 
-**Le voilier avec un moteur.** En mer, un voilier avec un moteur auxiliaire se conduit sans permis. Sur une rivière ou un canal, c'est différent : si ce moteur dépasse 4,5 kW, il faut un permis.
+**Le voilier avec un moteur.** En mer, un voilier avec un moteur auxiliaire se conduit sans permis. Sur une rivière ou un canal, c'est différent : si ce moteur dépasse 4,5 kW, il faut un permis.
 
 **La motomarine.** Le permis est exigé pour piloter un scooter des mers, sur l'eau douce aussi.
 
-**Le permis côtier.** Il ne vaut pas sur les rivières, les fleuves et les canaux. Avec un moteur de plus de 4,5 kW, il te faut l'option eaux intérieures.
+**Le permis côtier.** Il ne vaut pas sur les rivières, les fleuves et les canaux. Avec un moteur de plus de 4,5 kW, il te faut l'option eaux intérieures.
 
 ## Sans permis ne veut pas dire sans règles
 
 - **La signalisation et les priorités** s'appliquent à tous les bateaux.
-- **L'alcool** : la limite est de 0,5 g par litre de sang, avec ou sans permis.
+- **L'alcool** : la limite est de 0,5 g par litre de sang, avec ou sans permis.
 - **Les stupéfiants** sont interdits à la barre.
-- **Les gilets** : il faut un équipement de flottabilité adapté pour chaque personne à bord.
-- **Les papiers du bateau** : un titre de navigation est nécessaire si le bateau dépasse 5 m ou si son moteur dépasse 4,5 kW.
+- **Les gilets** : il faut un équipement de flottabilité adapté pour chaque personne à bord.
+- **Les papiers du bateau** : un titre de navigation est nécessaire si le bateau dépasse 5 m ou si son moteur dépasse 4,5 kW.
 
-> **Réflexe** : la puissance se lit sur la plaque du moteur ou dans les papiers du bateau. Regarde la valeur en kW : la limite légale est 4,5 kW, « 6 CV » n'est qu'un équivalent.
+> **Réflexe** : la puissance se lit sur la plaque du moteur ou dans les papiers du bateau. Regarde la valeur en kW : la limite légale est 4,5 kW, « 6 CV » n'est qu'un équivalent.
 
 ## Ce qu'il faut retenir
 
-- Jusqu'à 4,5 kW inclus : pas de permis. Au-dessus : permis fluvial.
+- Jusqu'à 4,5 kW inclus : pas de permis. Au-dessus : permis fluvial.
 - En location, la dispense dépend du loueur agréé, du bateau et de la voie d'eau.
 - Les règles de navigation et d'alcool sont les mêmes pour tous.
