@@ -807,3 +807,17 @@ svg {
   color: var(--marine);
   white-space: nowrap;
 }
+/* Sur téléphone, les tableaux des articles tiennent dans la largeur de l'écran */
+@media (max-width: 640px) {
+  .prose table {
+    font-size: 14px;
+  }
+  .prose th,
+  .prose td {
+    padding: 10px;
+  }
+  .prose td:first-child {
+    min-width: 76px;
+    white-space: normal;
+  }
+}
