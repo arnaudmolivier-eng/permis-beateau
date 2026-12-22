@@ -1,0 +1,16 @@
+---
+// Page juridique pas encore rédigée (prévue à l'étape 9 du plan de lancement)
+import Page from '../mise-en-page/Page.astro'
+interface Props {
+  titre: string
+}
+const { titre } = Astro.props
+---
+
+<Page titre={titre} description={`${titre} de Balisa.`} indexer={false}>
+  <article class="conteneur page-texte">
+    <nav class="fil-ariane" aria-label="Fil d'Ariane"><a href="/">Accueil</a><span>/</span><span>{titre}</span></nav>
+    <h1 class="titre-page">{titre}</h1>
+    <p class="chapo" style="margin-top: 16px">Cette page est en cours de rédaction.</p>
+  </article>
+</Page>

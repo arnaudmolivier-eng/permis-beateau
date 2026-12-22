@@ -1,0 +1,38 @@
+---
+import { PERMIS, SITE } from '../donnees'
+import Logo from './Logo.astro'
+const chemin = Astro.url.pathname
+const actif = (debut: string) => (chemin.startsWith(debut) ? 'page' : undefined)
+---
+
+<header class="en-tete">
+  <div class="conteneur en-tete-ligne">
+    <a href="/" class="marque" aria-label="Balisa, accueil">
+      <Logo taille={32} decoratif />
+      <span class="marque-nom">BALISA</span>
+    </a>
+    <nav aria-label="Navigation du site" class="nav">
+      <details class="menu-permis">
+        <summary class="nav-lien">
+          Permis
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
+        </summary>
+        <div class="menu-permis-liste">
+          {
+            PERMIS.map((p) => (
+              <a href={p.page} class="menu-permis-lien" aria-current={actif(p.page)}>
+                <span class="menu-permis-nom">{p.nom}</span>
+                <span class="menu-permis-detail">
+                  {p.sousTitre} · {p.disponible ? 'disponible' : 'bientôt'}
+                </span>
+              </a>
+            ))
+          }
+        </div>
+      </details>
+      <a href="/faq/" class="nav-lien nav-secondaire" aria-current={actif('/faq/')}>FAQ</a>
+      <a href={SITE.connexion} class="nav-lien">Se connecter</a>
+      <a href={SITE.app} class="bouton bouton-principal bouton-petit">Commencer</a>
+    </nav>
+  </div>
+</header>

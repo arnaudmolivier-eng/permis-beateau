@@ -1,0 +1,28 @@
+---
+// Page d'un permis pas encore disponible dans Balisa (CRR, côtier)
+import Page from '../mise-en-page/Page.astro'
+import { SITE } from '../donnees'
+
+interface Props {
+  titre: string
+  description: string
+  surtitre: string
+  nom: string
+}
+const { titre, description, surtitre, nom } = Astro.props
+---
+
+<Page titre={titre} description={description}>
+  <article class="conteneur page-texte">
+    <nav class="fil-ariane" aria-label="Fil d'Ariane"><a href="/">Accueil</a><span>/</span><span>{nom}</span></nav>
+    <p class="surtitre">{surtitre}</p>
+    <h1 class="titre-page">{titre}</h1>
+    <span class="etiquette" style="display: inline-block; margin-top: 16px">Bientôt dans Balisa</span>
+    <slot />
+    <div class="appel" style="margin-top: 40px">
+      <h2 style="margin: 0">En attendant, découvre Balisa avec le permis fluvial</h2>
+      <p>Fiches, entraînement et examens blancs, gratuitement.</p>
+      <a href={SITE.app} class="bouton bouton-blanc">Ouvrir l'application</a>
+    </div>
+  </article>
+</Page>

@@ -1,0 +1,37 @@
+# Règles lues par Cloudflare à chaque publication (en-têtes HTTP).
+# Le site vitrine est à la racine (balisa.app/), l'application dans /app/.
+
+# Pages du site et de l'app : toujours relues en ligne, pour que les mises à jour arrivent vite.
+/
+  Cache-Control: no-cache
+
+/*/
+  Cache-Control: no-cache
+
+# Service workers (celui de l'app et l'ancien, remplacé par un « nettoyeur ») : jamais gardés en cache
+/sw.js
+  Cache-Control: no-cache
+
+/app/sw.js
+  Cache-Control: no-cache
+
+/app/index.html
+  Cache-Control: no-cache
+
+/app/manifest.webmanifest
+  Content-Type: application/manifest+json
+  Cache-Control: no-cache
+
+# Fichiers dont le nom change à chaque version : on peut les garder longtemps.
+/app/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/_astro/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Protections de base pour toutes les pages
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Frame-Options: DENY
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
