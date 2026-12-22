@@ -8,7 +8,7 @@ import { z } from 'astro/zod'
 export const CATEGORIES = {
   examen: "L'examen",
   reglementation: 'Réglementation',
-  'choisir-son-permis': 'Choisir son permis',
+  'choisir-son-permis': 'Choisir son examen',
   naviguer: 'Naviguer',
 } as const
 

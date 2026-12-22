@@ -17,7 +17,7 @@ const actif = (debut: string) => (chemin.startsWith(debut) ? 'page' : undefined)
     <nav aria-label="Navigation du site" class="nav">
       <details class="menu-permis">
         <summary class="nav-lien">
-          Permis
+          Permis &amp; CRR
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
         </summary>
         <div class="menu-permis-liste">
@@ -35,7 +35,7 @@ const actif = (debut: string) => (chemin.startsWith(debut) ? 'page' : undefined)
       </details>
       {avecRessources && <a href="/ressources/" class="nav-lien nav-secondaire" aria-current={actif('/ressources/')}>Ressources</a>}
       <a href="/faq/" class="nav-lien nav-secondaire" aria-current={actif('/faq/')}>FAQ</a>
-      <a href={SITE.connexion} class="nav-lien">Se connecter</a>
+      <a href={SITE.connexion} class="nav-lien nav-secondaire">Se connecter</a>
       <a href={SITE.app} class="bouton bouton-principal bouton-petit">Commencer</a>
     </nav>
   </div>

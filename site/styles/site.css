@@ -229,7 +229,8 @@ svg {
   color: var(--texte-secondaire);
 }
 
-/* Sur téléphone : on garde Permis, Se connecter et Commencer ; la FAQ reste dans le pied de page */
+/* Sur téléphone : on garde « Permis & CRR » et Commencer ; FAQ et Ressources restent dans le pied de page,
+   la connexion dans le bouton « J'ai déjà un compte » de l'accueil et dans l'app */
 @media (max-width: 560px) {
   .nav-secondaire {
     display: none;
