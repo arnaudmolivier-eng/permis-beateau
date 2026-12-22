@@ -11,7 +11,7 @@ sources:
 lienApp:
   texte: "Entraîne-toi sur les panneaux"
   adresse: "/app/#/cours/fluvial/signalisation"
-brouillon: true
+brouillon: false
 ---
 
 Regarde d'abord la couleur, puis la barre. Fond blanc, bord rouge et symbole barré : c'est une interdiction. Bord rouge sans barre : une obligation ou une restriction. Fond bleu et symbole blanc : une indication ou une autorisation.

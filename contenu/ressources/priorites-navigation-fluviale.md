@@ -13,7 +13,7 @@ sources:
 lienApp:
   texte: "Teste-toi sur les règles de route"
   adresse: "/app/#/cours/fluvial/regles-de-route"
-brouillon: true
+brouillon: false
 ---
 
 Avec un bateau de plaisance de moins de 20 mètres, tu laisses la place aux bateaux de commerce et à passagers : tu ne peux pas exiger qu'ils s'écartent. Entre petits bateaux, celui qui navigue au moteur s'écarte de ceux qui avancent à la voile ou à la rame.
@@ -41,7 +41,9 @@ Un voilier qui utilise son moteur compte comme un bateau à moteur, même si ses
 
 ## Montant et avalant
 
-L'**avalant** descend le courant, le **montant** le remonte. Entre deux bateaux du même type, l'avalant a la priorité, car le courant le pousse et il s'arrête plus difficilement. Dans un passage étroit, le montant s'arrête donc en aval et laisse passer l'avalant. Si le montant est déjà engagé, c'est l'avalant qui attend, dans la mesure du possible.
+L'**avalant** descend le courant, le **montant** le remonte. Entre deux bateaux du même type, l'avalant a en principe la priorité, car le courant le pousse et il s'arrête plus difficilement. Dans un passage étroit, le montant s'arrête donc en aval et laisse passer l'avalant. Si le montant est déjà engagé, c'est l'avalant qui attend, dans la mesure du possible.
+
+Entre deux bateaux de loisirs, le ministère donne un autre repère : la priorité va au moins manœuvrable des deux.
 
 > **Astuce mémo** : l'**aval**ant va vers l'**aval**. Il a le courant dans le dos, on lui laisse la voie.
 

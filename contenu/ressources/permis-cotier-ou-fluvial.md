@@ -8,12 +8,14 @@ sources:
     lien: "https://www.legifrance.gouv.fr/loda/id/JORFTEXT000000648362"
   - titre: "Arrêté du 28 septembre 2007 relatif au permis plaisance, articles 1 à 5 (Légifrance)"
     lien: "https://www.legifrance.gouv.fr/loda/id/LEGITEXT000006057103"
+  - titre: "Pratique de la navigation de plaisance en eau douce : plans d'eau fermés, ministère chargé de la Mer"
+    lien: "https://www.mer.gouv.fr/pratique-de-la-navigation-de-plaisance-et-des-activites-nautiques-en-eau-douce-lacs-rivieres-et"
   - titre: "Le permis plaisance, ministère chargé de la Mer"
     lien: "https://www.mer.gouv.fr/le-permis-plaisance-permis-de-conduire-les-bateaux-de-plaisance-moteur"
 lienApp:
   texte: "Découvre le programme du permis fluvial"
   adresse: "/app/#/cours/fluvial"
-brouillon: true
+brouillon: false
 ---
 
 Choisis selon l'endroit où tu navigueras. Pour les rivières, les fleuves et les canaux, il faut le permis fluvial (option « eaux intérieures »). Pour la mer, jusqu'à 6 milles d'un abri, il faut le permis côtier. Aucun des deux ne remplace l'autre.
@@ -34,11 +36,11 @@ Six milles nautiques font environ 11 km. La distance se compte depuis un abri, 
 
 ## Et sur un lac ?
 
-Le permis côtier est valable sur les lacs et plans d'eau **fermés**, mais pas sur les canaux, les fleuves et les rivières. Un lac relié à une voie navigable peut donc poser question : renseigne-toi auprès du service local de la navigation avant de partir.
+Le permis côtier est valable sur les lacs et plans d'eau **fermés**, mais pas sur les canaux, les fleuves et les rivières. Un plan d'eau est fermé quand le bateau ne peut pas en sortir par ses propres moyens. En cas de doute, renseigne-toi auprès du service local de la navigation.
 
 ## Quel permis pour ton projet ?
 
-- **Tu veux naviguer sur la Seine, la Saône ou le canal du Midi avec ton bateau** : fluvial.
+- **Tu veux naviguer sur la Seine, la Saône ou le canal du Midi avec un moteur de plus de 4,5 kW** : fluvial.
 - **Tu veux pêcher ou te promener en mer** : côtier.
 - **Tu veux descendre un fleuve jusqu'à la mer** : les deux.
 - **Tu veux seulement louer un bateau habitable une semaine sur un canal** : peut-être aucun, car les loueurs agréés peuvent te dispenser de permis sur certaines voies.

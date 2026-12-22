@@ -9,7 +9,7 @@ sources:
 lienApp:
   texte: "Teste-toi sur les signaux sonores"
   adresse: "/app/#/cours/fluvial/signaux-sonores"
-brouillon: true
+brouillon: false
 ---
 
 En eaux intérieures, un bateau annonce sa manœuvre par des sons brefs (environ 1 seconde) ou prolongés (environ 4 secondes). Un son bref : je viens sur tribord. Deux : sur bâbord. Trois : je bats en arrière. Quatre : je suis incapable de manœuvrer.

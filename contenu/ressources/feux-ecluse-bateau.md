@@ -13,7 +13,7 @@ sources:
 lienApp:
   texte: "Teste-toi sur les écluses et les ouvrages"
   adresse: "/app/#/cours/fluvial/ecluses"
-brouillon: true
+brouillon: false
 ---
 
 Devant une écluse, un feu vert autorise l'entrée et un feu rouge l'interdit. Rouge et vert ensemble : l'écluse se prépare, l'entrée est encore interdite. Deux feux rouges l'un au-dessus de l'autre : l'écluse est hors service.
@@ -42,7 +42,7 @@ Devant une écluse, un feu vert autorise l'entrée et un feu rouge l'interdit. R
 
 Reste à bord : sauf autorisation de l'éclusier, il est interdit de débarquer pendant le passage. Aux écluses automatiques, suis les consignes affichées sur place.
 
-En descendant, l'erreur la plus dangereuse est de bloquer l'amarre. Le niveau baisse et le bateau peut rester suspendu à son cordage.
+En descendant, ne bloque jamais l'amarre : le niveau baisse et le bateau peut rester suspendu à son cordage.
 
 ## Qui passe en premier ?
 

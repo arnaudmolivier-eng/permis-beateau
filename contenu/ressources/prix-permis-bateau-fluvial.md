@@ -11,7 +11,7 @@ sources:
 lienApp:
   texte: "Entraîne-toi avant de payer l'examen"
   adresse: "/app/#/examen"
-brouillon: true
+brouillon: false
 ---
 
 Le permis bateau fluvial coûte 108 € de frais fixes : 30 € d'inscription au QCM et 78 € de timbre fiscal. S'y ajoutent la formation, dont chaque bateau-école fixe librement le prix, et le certificat médical.
@@ -25,7 +25,7 @@ Le permis bateau fluvial coûte 108 € de frais fixes : 30 € d'inscription
 | Formation théorique et pratique | Prix libre | Le bateau-école |
 | Certificat médical | Selon le médecin | Le médecin |
 
-Les 30 € sont dus à chaque inscription au QCM. Un échec coûte donc 30 € de plus, sans compter le temps perdu. Le timbre de 78 €, lui, correspond à la délivrance du permis.
+Les 30 € correspondent à un passage du QCM. En cas d'échec, prévois donc de les payer à nouveau pour te réinscrire. Le timbre de 78 €, lui, correspond à la délivrance du permis.
 
 ## Tu as déjà le permis côtier : 30 € au lieu de 108 €
 

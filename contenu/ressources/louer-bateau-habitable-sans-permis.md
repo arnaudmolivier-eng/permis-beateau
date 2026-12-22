@@ -13,7 +13,7 @@ sources:
 lienApp:
   texte: "Révise les écluses avant ta croisière"
   adresse: "/app/#/cours/fluvial/ecluses"
-brouillon: true
+brouillon: false
 ---
 
 Tu peux louer un bateau habitable de 5 à 15 mètres sans permis si le loueur est agréé par l'État. Il te forme avant le départ et te remet une **carte de plaisance**, qui remplace le permis pendant la location, uniquement sur les voies autorisées.
@@ -28,7 +28,7 @@ Tu peux louer un bateau habitable de 5 à 15 mètres sans permis si le loueur e
 | Document | Carte de plaisance à ton nom, valable 6 semaines au maximum |
 | Formation | Avant le départ, assurée par le loueur |
 
-La carte indique les dates et les lieux de départ et de retour. Une autre personne peut prendre la barre, à condition qu'une personne désignée sur la carte soit présente à bord.
+La carte indique les dates et les lieux de départ et de retour. Une autre personne de plus de 16 ans peut prendre la barre, à condition qu'une personne désignée sur la carte soit présente à bord. Celle-ci reste responsable.
 
 Dans les textes, ce bateau s'appelle un « coche de plaisance nolisé ». Nolisé veut simplement dire loué.
 
@@ -38,7 +38,7 @@ La dispense ne vaut pas partout. Elle exclut des voies plus difficiles ou très 
 
 - le Rhin et la Moselle ;
 - le Rhône, sauf le Petit-Rhône ;
-- la Seine dans la traversée de Paris, et de Rouen à la mer ;
+- la Seine dans la traversée de Paris, et de l'écluse d'Amfreville, en amont de Rouen, jusqu'à la mer ;
 - la Gironde et certains tronçons de la Garonne, de la Dordogne et du Lot ;
 - de grands lacs, comme le Léman, Annecy, le Bourget ou Serre-Ponçon.
 

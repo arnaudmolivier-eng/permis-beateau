@@ -15,10 +15,10 @@ sources:
 lienApp:
   texte: "Apprends les règles de route, même sans permis"
   adresse: "/app/#/cours/fluvial/regles-de-route"
-brouillon: true
+brouillon: false
 ---
 
-Oui, dans deux cas principaux : le moteur ne dépasse pas 4,5 kW (6 CV), ou tu loues le bateau à un professionnel agréé qui te remet un document de conduite. Au-delà de 4,5 kW, le permis fluvial est obligatoire sur les rivières et les canaux.
+Oui, dans deux cas principaux : le moteur ne dépasse pas 4,5 kW (6 CV), ou tu loues le bateau à un professionnel agréé qui te remet un document de conduite. En dehors de ces locations, le permis fluvial est obligatoire au-delà de 4,5 kW sur les rivières et les canaux.
 
 ## Les cas où tu peux conduire sans permis
 
@@ -49,6 +49,6 @@ Oui, dans deux cas principaux : le moteur ne dépasse pas 4,5 kW (6 CV), ou t
 
 ## Ce qu'il faut retenir
 
-- Jusqu'à 4,5 kW inclus : pas de permis. Au-dessus : permis fluvial.
+- Jusqu'à 4,5 kW inclus : pas de permis. Au-dessus : permis fluvial, sauf location agréée ou conduite accompagnée.
 - En location, la dispense dépend du loueur agréé, du bateau et de la voie d'eau.
 - Les règles de navigation et d'alcool sont les mêmes pour tous.

@@ -13,12 +13,12 @@ sources:
 lienApp:
   texte: "Teste ton niveau sur 40 questions"
   adresse: "/app/#/examen"
-brouillon: true
+brouillon: false
 ---
 
 Le 1er avril 2027, les questions de l'examen théorique du permis plaisance sont renouvelées, avec davantage de mises en situation. Le format ne change pas : 40 questions, 30 € d'inscription et 78 € pour la délivrance du permis.
 
-Le ministère chargé de la Mer l'a annoncé en novembre 2026, au Paris Nautic Show.
+Le ministère chargé de la Mer a présenté cette évolution en novembre 2026, au Paris Nautic Show. Son site décrit les changements sans donner de date. Celle du 1er avril 2027 vient du communiqué du ministère, tel que la presse l'a repris.
 
 ## Ce qui change et ce qui ne change pas
 
@@ -41,7 +41,7 @@ Le ministère chargé de la Mer l'a annoncé en novembre 2026, au Paris Nautic S
 
 ## Et pour le permis fluvial ?
 
-L'annonce parle du permis plaisance en général et ne détaille pas l'option eaux intérieures. Plusieurs thèmes cités, comme les herbiers marins, concernent surtout la mer. Les bateaux-écoles doivent recevoir des informations détaillées en janvier 2027 : nous mettrons cet article à jour à ce moment-là.
+L'annonce parle du permis plaisance en général et ne détaille pas l'option eaux intérieures. L'effet sur le permis fluvial n'est donc pas précisé à ce jour. Plusieurs thèmes cités, comme les herbiers marins, concernent surtout la mer. Les bateaux-écoles doivent recevoir des informations détaillées en janvier 2027 : nous mettrons cet article à jour à ce moment-là.
 
 ## Faut-il passer l'examen avant le 1er avril ?
 

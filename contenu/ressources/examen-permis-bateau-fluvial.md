@@ -13,7 +13,7 @@ sources:
 lienApp:
   texte: "Fais un examen blanc de 40 questions"
   adresse: "/app/#/examen"
-brouillon: true
+brouillon: false
 ---
 
 L'examen du permis fluvial (option « eaux intérieures ») est un QCM de 40 questions, passé sur tablette, avec 5 erreurs admises. La conduite ne donne pas lieu à un examen séparé : elle est validée par ton bateau-école, au cours d'une formation pratique d'au moins 3 h 30.
@@ -26,7 +26,7 @@ L'examen du permis fluvial (option « eaux intérieures ») est un QCM de 40 
 4. **Suivre la formation pratique**, validée par le bateau-école.
 5. **Recevoir ton permis.** En attendant, l'attestation de réussite du livret d'apprentissage sert de titre provisoire pendant un mois.
 
-La pratique peut commencer avant le QCM, mais le bateau-école ne peut délivrer l'attestation de réussite qu'une fois le QCM obtenu.
+Le bateau-école ne peut délivrer l'attestation de fin de formation pratique qu'une fois le QCM réussi.
 
 ## Le QCM : 40 questions, 5 erreurs admises
 
@@ -38,7 +38,7 @@ Il faut donc au moins 35 bonnes réponses. Avec 5 fautes, tu es reçu. Avec 6, t
 
 | Partie | Durée minimale | Contenu |
 | --- | --- | --- |
-| Collective | 1 h 30 | Sécurité, météo, balisage |
+| Peut être collective | 1 h 30 | Sécurité, météo, balisage, rôle du chef de bord |
 | Individuelle | 2 h | Conduite effective, à la barre |
 
 Il y a au maximum quatre élèves à bord. Les 2 heures de conduite sont comptées pour chaque candidat : regarder les autres conduire ne compte pas.
@@ -53,7 +53,7 @@ Il y a au maximum quatre élèves à bord. Les 2 heures de conduite sont compté
 
 Il faut avoir **16 ans** pour obtenir le permis.
 
-> **Conseil d'organisation** : ne fais pas le certificat médical trop tôt. Il doit avoir moins de 6 mois, alors que la réussite au QCM te laisse 18 mois. C'est donc lui qui risque d'expirer en premier.
+> **Conseil d'organisation** : demande à ton bateau-école quand fournir le certificat médical avant de prendre rendez-vous. Il doit avoir moins de 6 mois : fait trop tôt, il serait à refaire.
 
 ## Ce qu'il faut retenir
 
