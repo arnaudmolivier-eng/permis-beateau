@@ -69,7 +69,7 @@ Une **web app installable (PWA)**, en français, pensée d'abord pour le télép
 ### Site vitrine (balisa.app)
 - balisa.app = site vitrine en HTML pré-rendu (Astro, dossier `site/`), l'app est sur **balisa.app/app/** (dossier `src/`, build Vite dans `dist/app/`). Guide : `SITE.md`.
 - Textes partagés (FAQ, permis, description) : `site/donnees.ts`. Les anciens liens `balisa.app/#/…`, les retours de lien magique et l'app installée sont redirigés vers /app/ par un script de `site/pages/index.astro`.
-- Stratégie GEO : pages HTML complètes, schema.org, sitemap, robots.txt ouvert aux robots des IA. Rubrique Ressources (articles Markdown dans `contenu/ressources/`), llms.txt et RSS à venir.
+- Stratégie GEO : pages HTML complètes, schema.org, sitemap, robots.txt ouvert aux robots des IA, llms.txt, rss.xml. Rubrique Ressources : articles Markdown dans `contenu/ressources/` (format vérifié par `site/content.config.ts`, modèle `_modele.md`). `brouillon: true` = visible seulement dans les versions de test Cloudflare (variable `WORKERS_CI_BRANCH` ≠ main).
 
 ### Thèmes du fluvial (V1)
 - Signalisation & panneaux

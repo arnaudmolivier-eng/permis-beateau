@@ -1,0 +1,16 @@
+---
+import { CATEGORIES } from '../content.config'
+import { dateAffichee, dureeLecture, formaterDate, type Article } from '../ressources'
+interface Props {
+  article: Article
+}
+const { article } = Astro.props
+const d = article.data
+---
+
+<a href={`/ressources/${article.id}/`} class="carte carte-article">
+  <span class="categorie">{CATEGORIES[d.categorie]}{d.brouillon && ' · brouillon'}</span>
+  <h3>{d.titre}</h3>
+  <p>{d.description}</p>
+  <span class="meta">Mis à jour le {formaterDate(dateAffichee(article))} · {dureeLecture(article)} min</span>
+</a>

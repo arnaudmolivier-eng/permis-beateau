@@ -1,6 +1,9 @@
 ---
 import { PERMIS, SITE } from '../donnees'
 import Logo from './Logo.astro'
+import { articlesPublies } from '../ressources'
+// Le lien Ressources n'apparaît qu'une fois le premier article publié
+const avecRessources = (await articlesPublies()).length > 0
 const chemin = Astro.url.pathname
 const actif = (debut: string) => (chemin.startsWith(debut) ? 'page' : undefined)
 ---
@@ -30,6 +33,7 @@ const actif = (debut: string) => (chemin.startsWith(debut) ? 'page' : undefined)
           }
         </div>
       </details>
+      {avecRessources && <a href="/ressources/" class="nav-lien nav-secondaire" aria-current={actif('/ressources/')}>Ressources</a>}
       <a href="/faq/" class="nav-lien nav-secondaire" aria-current={actif('/faq/')}>FAQ</a>
       <a href={SITE.connexion} class="nav-lien">Se connecter</a>
       <a href={SITE.app} class="bouton bouton-principal bouton-petit">Commencer</a>
