@@ -12,7 +12,7 @@ export async function GET() {
     '',
     "Balisa est indépendante : ce n'est pas un service officiel et elle ne remplace pas un établissement de formation agréé. Toutes les questions et fiches sont rédigées pour Balisa et citent leur source réglementaire.",
     '',
-    '## Permis',
+    '## Permis et CRR',
     '',
     ...PERMIS.map(
       (p) => `- [${p.nom}](${SITE.adresse}${p.page}): ${p.sousTitre}${p.disponible ? '' : ' (bientôt disponible)'}`,

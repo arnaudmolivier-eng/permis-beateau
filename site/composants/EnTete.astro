@@ -2,7 +2,7 @@
 import { PERMIS, SITE } from '../donnees'
 import Logo from './Logo.astro'
 import { articlesPublies } from '../ressources'
-// Le lien Ressources n'apparaît qu'une fois le premier article publié
+// Menu « Ressources » : FAQ, et Articles dès que le premier article est publié
 const avecRessources = (await articlesPublies()).length > 0
 const chemin = Astro.url.pathname
 const actif = (debut: string) => (chemin.startsWith(debut) ? 'page' : undefined)
@@ -17,7 +17,7 @@ const actif = (debut: string) => (chemin.startsWith(debut) ? 'page' : undefined)
     <nav aria-label="Navigation du site" class="nav">
       <details class="menu-permis">
         <summary class="nav-lien">
-          Permis
+          Permis &amp; CRR
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
         </summary>
         <div class="menu-permis-liste">
@@ -33,9 +33,26 @@ const actif = (debut: string) => (chemin.startsWith(debut) ? 'page' : undefined)
           }
         </div>
       </details>
-      {avecRessources && <a href="/ressources/" class="nav-lien nav-secondaire" aria-current={actif('/ressources/')}>Ressources</a>}
-      <a href="/faq/" class="nav-lien nav-secondaire" aria-current={actif('/faq/')}>FAQ</a>
-      <a href={SITE.connexion} class="nav-lien">Se connecter</a>
+      <details class="menu-permis nav-secondaire">
+        <summary class="nav-lien">
+          Ressources
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
+        </summary>
+        <div class="menu-permis-liste">
+          {
+            avecRessources && (
+              <a href="/ressources/" class="menu-permis-lien" aria-current={actif('/ressources/')}>
+                <span class="menu-permis-nom">Articles</span>
+                <span class="menu-permis-detail">L'examen et la réglementation expliqués</span>
+              </a>
+            )
+          }
+          <a href="/faq/" class="menu-permis-lien" aria-current={actif('/faq/')}>
+            <span class="menu-permis-nom">Questions fréquentes</span>
+            <span class="menu-permis-detail">Les réponses courtes sur Balisa</span>
+          </a>
+        </div>
+      </details>
       <a href={SITE.app} class="bouton bouton-principal bouton-petit">Commencer</a>
     </nav>
   </div>
