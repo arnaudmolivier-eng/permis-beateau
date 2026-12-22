@@ -1,0 +1,52 @@
+---
+// Liste des articles : balisa.app/ressources/
+import CarteArticle from '../../composants/CarteArticle.astro'
+import { CATEGORIES } from '../../content.config'
+import Page from '../../mise-en-page/Page.astro'
+import { articlesPublies } from '../../ressources'
+import { SITE } from '../../donnees'
+
+const articles = await articlesPublies()
+const categoriesUtilisees = Object.entries(CATEGORIES).filter(([id]) => articles.some((a) => a.data.categorie === id))
+const donnees = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: 'Ressources Balisa',
+  url: `${SITE.adresse}/ressources/`,
+  publisher: { '@id': `${SITE.adresse}/#organisation` },
+}
+---
+
+<Page
+  titre="Ressources pour réussir le permis bateau"
+  description="Articles pour préparer le permis bateau : déroulement de l'examen, réglementation expliquée simplement, choix du permis et conseils de navigation."
+  donnees={donnees}
+  indexer={articles.length > 0}
+>
+  <section class="conteneur page-texte" style="max-width: 1120px">
+    <nav class="fil-ariane" aria-label="Fil d'Ariane"><a href="/">Accueil</a><span>/</span><span>Ressources</span></nav>
+    <h1 class="titre-page">Ressources</h1>
+    <p class="chapo" style="margin-top: 16px">
+      L'examen, la réglementation et la navigation expliqués simplement, avec les sources officielles.
+    </p>
+    {
+      categoriesUtilisees.length > 1 && (
+        <nav class="filtres" aria-label="Catégories">
+          <a href="/ressources/" class="filtre" aria-current="page">Tout</a>
+          {categoriesUtilisees.map(([id, nom]) => (
+            <a href={`/ressources/categorie/${id}/`} class="filtre">{nom}</a>
+          ))}
+        </nav>
+      )
+    }
+    {
+      articles.length === 0 ? (
+        <div class="encadre"><p>Les premiers articles arrivent bientôt.</p></div>
+      ) : (
+        <div class="grille" style="margin-top: 28px">
+          {articles.map((a) => <CarteArticle article={a} />)}
+        </div>
+      )
+    }
+  </section>
+</Page>

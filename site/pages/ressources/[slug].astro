@@ -1,0 +1,92 @@
+---
+// Un article : balisa.app/ressources/nom-du-fichier/
+import { render } from 'astro:content'
+import CarteArticle from '../../composants/CarteArticle.astro'
+import { CATEGORIES } from '../../content.config'
+import Page from '../../mise-en-page/Page.astro'
+import { SITE } from '../../donnees'
+import { articlesPublies, dateAffichee, dureeLecture, formaterDate, type Article } from '../../ressources'
+
+export async function getStaticPaths() {
+  const articles = await articlesPublies()
+  return articles.map((article) => ({ params: { slug: article.id }, props: { article } }))
+}
+
+const { article } = Astro.props as { article: Article }
+const d = article.data
+const { Content } = await render(article)
+const adresse = `${SITE.adresse}/ressources/${article.id}/`
+const autres = (await articlesPublies())
+  .filter((a) => a.id !== article.id)
+  .sort((a, b) => Number(b.data.categorie === d.categorie) - Number(a.data.categorie === d.categorie))
+  .slice(0, 2)
+
+const donnees = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: d.titre,
+    description: d.description,
+    inLanguage: 'fr-FR',
+    datePublished: d.date.toISOString(),
+    dateModified: dateAffichee(article).toISOString(),
+    author: { '@type': 'Organization', name: d.auteur, url: `${SITE.adresse}/a-propos/` },
+    publisher: { '@id': `${SITE.adresse}/#organisation` },
+    mainEntityOfPage: adresse,
+    articleSection: CATEGORIES[d.categorie],
+    citation: d.sources.map((s) => ({ '@type': 'CreativeWork', name: s.titre, ...(s.lien ? { url: s.lien } : {}) })),
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Accueil', item: `${SITE.adresse}/` },
+      { '@type': 'ListItem', position: 2, name: 'Ressources', item: `${SITE.adresse}/ressources/` },
+      { '@type': 'ListItem', position: 3, name: d.titre, item: adresse },
+    ],
+  },
+]
+---
+
+<Page titre={d.titre} description={d.description} donnees={donnees} indexer={!d.brouillon} type="article">
+  <article class="conteneur page-texte">
+    {d.brouillon && <div class="bandeau-brouillon">Brouillon : visible seulement dans les versions de test, pas sur balisa.app.</div>}
+    <nav class="fil-ariane" aria-label="Fil d'Ariane">
+      <a href="/">Accueil</a><span>/</span><a href="/ressources/">Ressources</a><span>/</span>
+      <a href={`/ressources/categorie/${d.categorie}/`}>{CATEGORIES[d.categorie]}</a>
+    </nav>
+    <p class="surtitre">{CATEGORIES[d.categorie]}</p>
+    <h1 class="titre-page" style="font-size: clamp(30px, 5vw, 40px); margin-top: 8px">{d.titre}</h1>
+    <p class="meta-article">
+      Par {d.auteur} · Mis à jour le <time datetime={dateAffichee(article).toISOString()}>{formaterDate(dateAffichee(article))}</time> · {dureeLecture(article)} min de lecture
+    </p>
+
+    <div class="prose"><Content /></div>
+
+    <div class="encadre sources">
+      <p class="pied-titre">Sources</p>
+      <ul>
+        {d.sources.map((s) => <li>{s.lien ? <a href={s.lien} rel="noopener">{s.titre}</a> : s.titre}</li>)}
+      </ul>
+    </div>
+
+    {
+      d.lienApp && (
+        <div class="appel" style="margin-top: 32px">
+          <h2 style="margin: 0">{d.lienApp.texte}</h2>
+          <p>Gratuit, sans inscription.</p>
+          <a href={d.lienApp.adresse} class="bouton bouton-blanc">Ouvrir dans Balisa</a>
+        </div>
+      )
+    }
+
+    {
+      autres.length > 0 && (
+        <>
+          <h2>À lire aussi</h2>
+          <div class="grille">{autres.map((a) => <CarteArticle article={a} />)}</div>
+        </>
+      )
+    }
+  </article>
+</Page>

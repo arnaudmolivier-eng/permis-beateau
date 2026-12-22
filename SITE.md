@@ -37,11 +37,39 @@ Sur GitHub, ouvre le fichier, clique sur le crayon, modifie le texte entre les b
 - Les liens de connexion reçus par email fonctionnent toujours.
 - Les progrès enregistrés sans compte sont conservés : ils sont liés à l'adresse balisa.app, pas au dossier /app/.
 
+## Publier un article dans Ressources
+
+Les articles sont des fichiers Markdown (texte simple avec `##` pour les intertitres) dans
+`contenu/ressources/`. Le nom du fichier devient l'adresse : `passer-une-ecluse.md` →
+balisa.app/ressources/passer-une-ecluse/.
+
+1. Sur GitHub, ouvre `contenu/ressources/_modele.md` et copie tout son contenu.
+2. Dans le dossier `contenu/ressources/`, clique sur **Add file > Create new file**, nomme-le
+   (minuscules, tirets, sans accents, terminé par `.md`) et colle le modèle.
+3. Remplis l'en-tête (entre les deux lignes `---`) et écris le texte. Laisse `brouillon: true`.
+4. **Commit changes** > nouvelle branche > **Propose changes** > **Create pull request**.
+5. Cloudflare publie une version de test (1 à 2 minutes) : l'article y est visible, avec un
+   bandeau « Brouillon ». Relis-le sur ton téléphone.
+6. Quand il est prêt : modifie le fichier dans la même PR, passe `brouillon: false`, puis fusionne.
+
+Si un champ obligatoire manque (titre, description, catégorie, date, au moins une source), la
+fabrication s'arrête et Cloudflare affiche le nom du fichier et du champ en cause : rien de cassé
+n'est publié. Le lien « Ressources » apparaît dans le menu dès le premier article publié.
+
+Règles d'écriture pour être cité par les IA : le titre est la question que les gens posent, la
+réponse tient dans le premier paragraphe, chaque règle cite sa source, aucune règle inventée.
+
 ## Fichiers pour Google et les IA (GEO)
 
-Générés à chaque publication : `sitemap-index.xml` (plan du site), `robots.txt` (autorise aussi
-les robots des IA), données schema.org dans chaque page (Organisation, Site, FAQ, fil d'Ariane).
-À venir à l'étape suivante : rubrique Ressources, `llms.txt` et flux RSS.
+Générés à chaque publication, sans rien faire :
+
+| Fichier | Rôle |
+| --- | --- |
+| `sitemap-index.xml` | Plan du site pour Google |
+| `robots.txt` | Autorise les moteurs et les robots des IA (GPTBot, ClaudeBot, PerplexityBot…) |
+| `llms.txt` | Résumé de Balisa et liste des pages clés et des articles, pour les IA |
+| `rss.xml` | Flux des articles publiés |
+| Données schema.org | Dans chaque page : Organisation, Site, FAQ, Article, fil d'Ariane |
 
 ## Tester sur l'ordinateur
 

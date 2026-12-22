@@ -10,9 +10,10 @@ interface Props {
   description: string // résumé affiché par Google et repris par les IA
   donnees?: object | object[] // données structurées schema.org (JSON-LD)
   indexer?: boolean // false = page exclue des moteurs (ex. 404)
+  type?: 'website' | 'article'
 }
 
-const { titre, description, donnees, indexer = true } = Astro.props
+const { titre, description, donnees, indexer = true, type = 'website' } = Astro.props
 const titreComplet = titre.includes('Balisa') ? titre : `${titre} | Balisa`
 const canonique = new URL(Astro.url.pathname, Astro.site).href
 const listeDonnees = donnees ? (Array.isArray(donnees) ? donnees : [donnees]) : []
@@ -27,7 +28,7 @@ const listeDonnees = donnees ? (Array.isArray(donnees) ? donnees : [donnees]) : 
     <meta name="description" content={description} />
     <link rel="canonical" href={canonique} />
     {!indexer && <meta name="robots" content="noindex" />}
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={type} />
     <meta property="og:locale" content="fr_FR" />
     <meta property="og:site_name" content="Balisa" />
     <meta property="og:title" content={titreComplet} />
@@ -37,6 +38,7 @@ const listeDonnees = donnees ? (Array.isArray(donnees) ? donnees : [donnees]) : 
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="sitemap" href="/sitemap-index.xml" />
+    <link rel="alternate" type="application/rss+xml" title="Ressources Balisa" href="/rss.xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link

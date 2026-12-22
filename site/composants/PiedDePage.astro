@@ -1,5 +1,7 @@
 ---
 import { PERMIS } from '../donnees'
+import { articlesPublies } from '../ressources'
+const avecRessources = (await articlesPublies()).length > 0
 ---
 
 <footer class="pied">
@@ -27,6 +29,7 @@ import { PERMIS } from '../donnees'
       <div>
         <p class="pied-titre">Balisa</p>
         <a href="/app/">Ouvrir l'application</a>
+        {avecRessources && <a href="/ressources/">Ressources</a>}
         <a href="/faq/">Questions fréquentes</a>
         <a href="/a-propos/">À propos</a>
       </div>

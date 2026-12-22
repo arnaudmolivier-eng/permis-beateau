@@ -1,0 +1,43 @@
+---
+// Articles d'une catégorie : balisa.app/ressources/categorie/reglementation/
+import CarteArticle from '../../../composants/CarteArticle.astro'
+import { CATEGORIES } from '../../../content.config'
+import Page from '../../../mise-en-page/Page.astro'
+import { articlesPublies } from '../../../ressources'
+
+export async function getStaticPaths() {
+  const articles = await articlesPublies()
+  return Object.keys(CATEGORIES)
+    .filter((id) => articles.some((a) => a.data.categorie === id))
+    .map((categorie) => ({ params: { categorie } }))
+}
+
+const { categorie } = Astro.params as { categorie: keyof typeof CATEGORIES }
+const nom = CATEGORIES[categorie]
+const tous = await articlesPublies()
+const articles = tous.filter((a) => a.data.categorie === categorie)
+const categoriesUtilisees = Object.entries(CATEGORIES).filter(([id]) => tous.some((a) => a.data.categorie === id))
+---
+
+<Page
+  titre={`${nom} : articles pour le permis bateau`}
+  description={`Les articles Balisa de la catégorie « ${nom} » pour préparer le permis bateau.`}
+>
+  <section class="conteneur page-texte" style="max-width: 1120px">
+    <nav class="fil-ariane" aria-label="Fil d'Ariane">
+      <a href="/">Accueil</a><span>/</span><a href="/ressources/">Ressources</a><span>/</span><span>{nom}</span>
+    </nav>
+    <h1 class="titre-page">{nom}</h1>
+    <nav class="filtres" aria-label="Catégories">
+      <a href="/ressources/" class="filtre">Tout</a>
+      {
+        categoriesUtilisees.map(([id, n]) => (
+          <a href={`/ressources/categorie/${id}/`} class="filtre" aria-current={id === categorie ? 'page' : undefined}>{n}</a>
+        ))
+      }
+    </nav>
+    <div class="grille" style="margin-top: 28px">
+      {articles.map((a) => <CarteArticle article={a} />)}
+    </div>
+  </section>
+</Page>

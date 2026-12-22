@@ -2,7 +2,11 @@
 // Accueil du site vitrine : balisa.app/
 import Logo from '../composants/Logo.astro'
 import Page from '../mise-en-page/Page.astro'
+import CarteArticle from '../composants/CarteArticle.astro'
 import { FAQ, ORGANISATION, PERMIS, SITE } from '../donnees'
+import { articlesPublies } from '../ressources'
+
+const derniers = (await articlesPublies()).slice(0, 3)
 
 const donnees = [
   ORGANISATION,
@@ -179,6 +183,18 @@ const donnees = [
     </div>
     <a href="/faq/" class="lien-fort">Toutes les questions</a>
   </section>
+
+  {
+    derniers.length > 0 && (
+      <section class="conteneur section">
+        <div class="entete-section">
+          <h2>Ressources</h2>
+          <a href="/ressources/" class="lien-fort">Toutes les ressources</a>
+        </div>
+        <div class="grille">{derniers.map((a) => <CarteArticle article={a} />)}</div>
+      </section>
+    )
+  }
 
   <section class="conteneur section">
     <div class="appel">
