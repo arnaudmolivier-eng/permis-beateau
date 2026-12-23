@@ -16,7 +16,7 @@ brouillon: true
 
 En eaux intérieures abritées, il faut au minimum un équipement de flottabilité par personne, un moyen de lutte contre l'incendie, de quoi vider l'eau et de quoi amarrer ou remorquer le bateau. En eaux intérieures dites « exposées », ajoutez une ancre avec sa ligne et une lampe étanche ou un repère lumineux individuel.
 
-Ces règles visent les bateaux de plaisance de 2,50 m à moins de 20 m, immatriculés ou non.
+Ces règles visent les bateaux de plaisance de 2,50 m à moins de 20 m, immatriculés ou non. La liste ci-dessous suit la fiche publiée par le ministère chargé de la Mer en mars 2024.
 
 ## La liste selon votre zone
 

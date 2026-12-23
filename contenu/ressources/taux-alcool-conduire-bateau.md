@@ -38,10 +38,10 @@ Pour les stupéfiants, il n'y a pas de seuil toléré : conduire après en avoi
 
 ## Quelles sanctions ?
 
-| Taux dans le sang | Nature | Peine maximale |
-| --- | --- | --- |
-| De 0,5 à moins de 0,8 g/L | Contravention | 750 € |
-| 0,8 g/L ou plus | Délit | 9 000 € et 3 ans de prison |
+| Taux dans le sang | Nature de l'infraction |
+| --- | --- |
+| De 0,5 à moins de 0,8 g/L | Contravention |
+| 0,8 g/L ou plus | Délit |
 
 Le bateau peut aussi être immobilisé et le titre de conduite suspendu.
 
