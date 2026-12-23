@@ -1,5 +1,5 @@
 ---
-import { PERMIS } from '../donnees'
+import { PERMIS, SITE } from '../donnees'
 import { articlesPublies } from '../ressources'
 const avecRessources = (await articlesPublies()).length > 0
 ---
@@ -21,14 +21,14 @@ const avecRessources = (await articlesPublies()).length > 0
           PERMIS.map((p) => (
             <a href={p.page}>
               {p.nom}
-              {!p.disponible && ' (bientôt)'}
             </a>
           ))
         }
       </div>
       <div>
         <p class="pied-titre">Balisa</p>
-        <a href="/app/">Ouvrir l'application</a>
+        <a href="/offres/">Offres</a>
+        <a href={SITE.connexion}>Se connecter</a>
         {avecRessources && <a href="/ressources/">Ressources</a>}
         <a href="/faq/">Questions fréquentes</a>
         <a href="/a-propos/">À propos</a>

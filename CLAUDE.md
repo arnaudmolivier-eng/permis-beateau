@@ -51,7 +51,9 @@ Une **web app installable (PWA)**, en français, pensée d'abord pour le télép
 3. **Entraînement par thème** avec correction immédiate.
 4. **Suivi de progression** : historique des examens, points faibles par thème.
 5. **Comptes utilisateurs** (connexion par lien magique envoyé par email).
-6. **Paiement** : quelques thèmes gratuits, puis un « Pass Fluvial » en paiement unique (prix à définir).
+6. **Paiement** : inscription obligatoire, aucune offre gratuite. Trois packs en paiement unique (prix, durées et conditions de la garantie à définir) : **Essentiel** (1 examen), **Duo** (2 examens, mis en avant, moins cher que deux Essentiel), **Intégral** (3 examens, garantie « réussi ou prolongé »). Passage au pack supérieur en payant la différence. Objectif : panier moyen, pas d'abonnement.
+   - Ouverture quand le fluvial, le côtier et le CRR sont complets. D'ici là, le site propose « Être prévenu de l'ouverture » (liste d'attente, guide : `supabase/LISTE-ATTENTE.md`).
+   - Bateaux-écoles : apporteurs d'affaires, avec un code de réduction pour leurs élèves, sans commission.
 7. **Page d'administration** réservée au porteur : ajouter/modifier/publier des questions et des fiches, importer un CSV.
 
 ### Règles d'examen (doivent être paramétrables par permis, pas codées en dur)
@@ -94,7 +96,7 @@ Une **web app installable (PWA)**, en français, pensée d'abord pour le télép
 **Ne pas utiliser Vercel** : son offre gratuite interdit l'usage commercial.
 
 ### Paiement
-- Stripe Checkout pour l'achat du Pass.
+- Stripe Checkout pour l'achat d'un pack.
 - Synchronisation Stripe → Supabase via l'**intégration officielle « Stripe Sync Engine »** du tableau de bord Supabase (Integrations → Stripe Sync Engine → Install), plutôt qu'un webhook codé à la main, si elle couvre le besoin.
 - L'accès payant d'un utilisateur à un permis est déduit des paiements réussis. Les thèmes payants sont verrouillés sans cet accès.
 - Tester en mode test Stripe (carte 4242 4242 4242 4242) avant tout passage en réel.

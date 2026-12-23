@@ -26,7 +26,7 @@ const actif = (debut: string) => (chemin.startsWith(debut) ? 'page' : undefined)
               <a href={p.page} class="menu-permis-lien" aria-current={actif(p.page)}>
                 <span class="menu-permis-nom">{p.nom}</span>
                 <span class="menu-permis-detail">
-                  {p.sousTitre} · {p.disponible ? 'disponible' : 'bientôt'}
+                  {p.sousTitre} · {p.disponible ? 'disponible' : 'en préparation'}
                 </span>
               </a>
             ))
@@ -53,7 +53,8 @@ const actif = (debut: string) => (chemin.startsWith(debut) ? 'page' : undefined)
           </a>
         </div>
       </details>
-      <a href={SITE.app} class="bouton bouton-principal bouton-petit">Commencer</a>
+      <a href="/offres/" class="nav-lien nav-secondaire" aria-current={actif('/offres/')}>Offres</a>
+      <a href={SITE.listeAttente} class="bouton bouton-principal bouton-petit">Être prévenu</a>
     </nav>
   </div>
 </header>

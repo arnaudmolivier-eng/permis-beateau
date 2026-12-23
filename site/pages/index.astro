@@ -3,6 +3,7 @@
 import Logo from '../composants/Logo.astro'
 import Page from '../mise-en-page/Page.astro'
 import CarteArticle from '../composants/CarteArticle.astro'
+import CartesPacks from '../composants/CartesPacks.astro'
 import { FAQ, ORGANISATION, PERMIS, SITE } from '../donnees'
 import { articlesPublies } from '../ressources'
 
@@ -24,7 +25,7 @@ const donnees = [
 
 <Page
   titre="Balisa — Prépa permis bateau : fiches, entraînement et examens blancs"
-  description="Préparez l'examen théorique du permis bateau depuis votre téléphone : fiches de cours, entraînement par thème et examens blancs de 40 questions. Commencez gratuitement."
+  description="Préparez l'examen théorique du permis bateau depuis votre téléphone : fiches de cours, entraînement par thème et examens blancs de 40 questions. Ouverture prochaine."
   donnees={donnees}
 >
   <script slot="tete" is:inline>
@@ -48,13 +49,13 @@ const donnees = [
       <h1>Réussissez le code du permis bateau, depuis votre téléphone</h1>
       <p class="chapo">
         Fiches de cours claires, entraînement par thème et examens blancs en conditions réelles.
-        Commencez gratuitement, sans carte bancaire.
+        Balisa ouvrira prochainement.
       </p>
       <div class="boutons">
-        <a href={SITE.app} class="bouton bouton-principal">Commencer gratuitement</a>
-        <a href={SITE.connexion} class="bouton bouton-secondaire">J'ai déjà un compte</a>
+        <a href={SITE.listeAttente} class="bouton bouton-principal">Être prévenu de l'ouverture</a>
+        <a href="/offres/" class="bouton bouton-secondaire">Découvrir les offres</a>
       </div>
-      <p class="note">Permis plaisance option eaux intérieures. CRR et option côtière bientôt.</p>
+      <p class="note">Permis fluvial, permis côtier et CRR.</p>
     </div>
 
     <div class="telephone-zone" aria-hidden="true">
@@ -127,46 +128,21 @@ const donnees = [
     <h2>Choisissez votre examen</h2>
     <div class="grille">
       {
-        PERMIS.map((p) =>
-          p.disponible ? (
-            <div class="carte carte-marine">
-              <span class="etiquette">Disponible</span>
-              <h3>{p.nom}</h3>
-              <p>Option eaux intérieures : rivières, canaux, lacs. Six thèmes, fiches et examens blancs.</p>
-              <a href={p.page} class="bouton bouton-blanc">Découvrir</a>
-            </div>
-          ) : (
-            <a href={p.page} class="carte carte-bordee" style="text-decoration: none; color: inherit">
-              <span class="etiquette">Bientôt</span>
-              <h3>{p.nom}</h3>
-              <p>
-                {p.id === 'crr'
-                  ? 'Certificat restreint de radiotéléphoniste, pour utiliser une radio VHF à bord.'
-                  : "Option côtière, pour naviguer en mer jusqu'à 6 milles d'un abri."}
-              </p>
-            </a>
-          ),
-        )
+        PERMIS.map((p) => (
+          <a href={p.page} class="carte carte-bordee" style="text-decoration: none; color: inherit">
+            <span class="etiquette">{p.disponible ? 'Disponible' : 'En préparation'}</span>
+            <h3>{p.nom}</h3>
+            <p>{p.resume}</p>
+          </a>
+        ))
       }
     </div>
   </section>
 
   <section class="conteneur section">
-    <h2>Un tarif simple</h2>
-    <div class="grille">
-      <div class="carte">
-        <h3>Gratuit</h3>
-        <p class="prix">0 €</p>
-        <p>Fiches de cours et entraînement pour commencer. Sans compte, sans carte bancaire.</p>
-        <a href={SITE.app} class="bouton bouton-secondaire">Commencer gratuitement</a>
-      </div>
-      <div class="carte carte-accent">
-        <h3>Pass Fluvial</h3>
-        <p class="prix">Bientôt</p>
-        <p>Tous les thèmes, examens blancs illimités et suivi de vos points faibles. Paiement unique, sans abonnement.</p>
-        <span class="bouton bouton-desactive">Bientôt disponible</span>
-      </div>
-    </div>
+    <h2>Trois offres, selon vos projets</h2>
+    <CartesPacks />
+    <a href="/offres/" class="lien-fort">Comparer les offres</a>
   </section>
 
   <section class="conteneur section">
@@ -200,8 +176,8 @@ const donnees = [
     <div class="appel">
       <Logo taille={56} surFondMarine decoratif />
       <h2>La navigation commence par la maîtrise des règles</h2>
-      <p>Votre première question vous attend, sans inscription.</p>
-      <a href={SITE.app} class="bouton bouton-blanc">Commencer gratuitement</a>
+      <p>Laissez votre adresse pour être informé de l'ouverture de Balisa.</p>
+      <a href={SITE.listeAttente} class="bouton bouton-blanc">Être prévenu de l'ouverture</a>
     </div>
   </section>
 </Page>

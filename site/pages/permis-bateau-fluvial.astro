@@ -29,18 +29,18 @@ const donnees = {
       5 fautes au maximum sont permises.
     </p>
     <div class="boutons" style="margin-top: 24px">
-      <a href={`${SITE.app}#/cours/fluvial`} class="bouton bouton-principal">Voir les cours</a>
-      <a href={`${SITE.app}#/examen`} class="bouton bouton-secondaire">Lancer un examen blanc</a>
+      <a href={SITE.listeAttente} class="bouton bouton-principal">Être prévenu de l'ouverture</a>
+      <a href="/offres/" class="bouton bouton-secondaire">Découvrir les offres</a>
     </div>
 
     <h2>Les 6 thèmes du programme</h2>
     <div class="grille" style="grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px">
       {
         themes.map((t) => (
-          <a href={`${SITE.app}#/cours/fluvial/${t.id}`} class="tel-theme" style="text-decoration: none; color: inherit; min-height: 56px; padding: 12px">
+          <div class="tel-theme" style="min-height: 56px; padding: 12px">
             <span class="tel-pastille">{t.code}</span>
             <span style="font-size: 15px; font-weight: 600">{t.nom}</span>
-          </a>
+          </div>
         ))
       }
     </div>
@@ -61,9 +61,9 @@ const donnees = {
     </div>
 
     <div class="appel" style="margin-top: 40px">
-      <h2 style="margin: 0">Commencez par une fiche ou un examen blanc</h2>
-      <p>Gratuit, sans inscription.</p>
-      <a href={SITE.app} class="bouton bouton-blanc">Commencer gratuitement</a>
+      <h2 style="margin: 0">Soyez informé de l'ouverture</h2>
+      <p>Balisa ouvrira lorsque les trois examens seront complets.</p>
+      <a href={SITE.listeAttente} class="bouton bouton-blanc">Être prévenu de l'ouverture</a>
     </div>
   </article>
 </Page>
