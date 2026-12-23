@@ -66,7 +66,7 @@ export function Accueil() {
             <IconeCompte />
           </a>
         </div>
-        <p className="sous-titre">Bonjour Matelot</p>
+        <p className="sous-titre">Préparez avec rigueur, naviguez avec assurance</p>
         <h1 className="titre-ecran">Ta préparation</h1>
       </header>
 
