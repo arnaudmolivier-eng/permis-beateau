@@ -32,7 +32,7 @@ export function demarrerSession() {
   if (erreur) {
     changer({
       erreurLien:
-        "Ce lien de connexion n'est plus valable (il a expiré ou a déjà servi). Demande un nouveau lien ci-dessous.",
+        "Ce lien de connexion n'est plus valable (il a expiré ou a déjà servi). Demandez un nouveau lien ci-dessous.",
     })
   }
 
@@ -49,7 +49,7 @@ export function demarrerSession() {
         // Cas typique : lien ouvert dans un autre navigateur que celui où il a été demandé
         changer({
           erreurLien:
-            "La connexion n'a pas abouti avec ce lien. Ouvre-le dans le même navigateur que celui où tu l'as demandé, ou saisis le code reçu par email.",
+            "La connexion n'a pas abouti avec ce lien. Ouvrez-le dans le même navigateur que celui où vous l'avez demandé, ou saisissez le code reçu par email.",
         })
       }
       nettoyerAdresse()

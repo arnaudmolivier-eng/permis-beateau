@@ -13,12 +13,12 @@ sources:
   - titre: "Le permis plaisance, ministère chargé de la Mer"
     lien: "https://www.mer.gouv.fr/le-permis-plaisance-permis-de-conduire-les-bateaux-de-plaisance-moteur"
 lienApp:
-  texte: "Découvre le programme du permis fluvial"
+  texte: "Découvrez le programme du permis fluvial"
   adresse: "/app/#/cours/fluvial"
 brouillon: false
 ---
 
-Choisis selon l'endroit où tu navigueras. Pour les rivières, les fleuves et les canaux, il faut le permis fluvial (option « eaux intérieures »). Pour la mer, jusqu'à 6 milles d'un abri, il faut le permis côtier. Aucun des deux ne remplace l'autre.
+Choisissez selon l'endroit où vous naviguerez. Pour les rivières, les fleuves et les canaux, il faut le permis fluvial (option « eaux intérieures »). Pour la mer, jusqu'à 6 milles d'un abri, il faut le permis côtier. Aucun des deux ne remplace l'autre.
 
 ## Comparaison des deux permis
 
@@ -32,24 +32,24 @@ Choisis selon l'endroit où tu navigueras. Pour les rivières, les fleuves et le
 | Pratique | 3 h 30 minimum | 3 h 30 minimum |
 | Pour aller plus loin | Extension grande plaisance (20 m et plus) | Extension hauturière (au-delà de 6 milles) |
 
-Six milles nautiques font environ 11 km. La distance se compte depuis un abri, pas forcément depuis ton port de départ.
+Six milles nautiques font environ 11 km. La distance se compte depuis un abri, pas forcément depuis votre port de départ.
 
 ## Et sur un lac ?
 
-Le permis côtier est valable sur les lacs et plans d'eau **fermés**, mais pas sur les canaux, les fleuves et les rivières. Un plan d'eau est fermé quand le bateau ne peut pas en sortir par ses propres moyens. En cas de doute, renseigne-toi auprès du service local de la navigation.
+Le permis côtier est valable sur les lacs et plans d'eau **fermés**, mais pas sur les canaux, les fleuves et les rivières. Un plan d'eau est fermé quand le bateau ne peut pas en sortir par ses propres moyens. En cas de doute, renseignez-vous auprès du service local de la navigation.
 
-## Quel permis pour ton projet ?
+## Quel permis pour votre projet ?
 
-- **Tu veux naviguer sur la Seine, la Saône ou le canal du Midi avec un moteur de plus de 4,5 kW** : fluvial.
-- **Tu veux pêcher ou te promener en mer** : côtier.
-- **Tu veux descendre un fleuve jusqu'à la mer** : les deux.
-- **Tu veux seulement louer un bateau habitable une semaine sur un canal** : peut-être aucun, car les loueurs agréés peuvent te dispenser de permis sur certaines voies.
+- **Vous voulez naviguer sur la Seine, la Saône ou le canal du Midi avec un moteur de plus de 4,5 kW** : fluvial.
+- **Vous voulez pêcher ou vous promener en mer** : côtier.
+- **Vous voulez descendre un fleuve jusqu'à la mer** : les deux.
+- **Vous voulez seulement louer un bateau habitable une semaine sur un canal** : peut-être aucun, car les loueurs agréés peuvent vous dispenser de permis sur certaines voies.
 
 ## Passer les deux sans tout recommencer
 
-La formation pratique est commune aux deux options. Quand tu en as une, tu peux passer le QCM de l'autre en candidat libre, sans refaire la pratique et pour 30 € d'inscription.
+La formation pratique est commune aux deux options. Quand vous en avez une, vous pouvez passer le QCM de l'autre en candidat libre, sans refaire la pratique et pour 30 € d'inscription.
 
-> **Conseil** : si tu hésites, commence par le permis dont tu auras besoin cet été. Le second ne demandera qu'un QCM de plus.
+> **Conseil** : si vous hésitez, commencez par le permis dont vous aurez besoin cet été. Le second ne demandera qu'un QCM de plus.
 
 ## Ce qu'il faut retenir
 

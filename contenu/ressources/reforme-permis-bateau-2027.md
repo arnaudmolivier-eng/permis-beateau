@@ -11,7 +11,7 @@ sources:
   - titre: "Arrêté du 28 septembre 2007 relatif au permis plaisance, articles 1 et 2 (Légifrance)"
     lien: "https://www.legifrance.gouv.fr/loda/id/LEGITEXT000006057103"
 lienApp:
-  texte: "Teste ton niveau sur 40 questions"
+  texte: "Testez votre niveau sur 40 questions"
   adresse: "/app/#/examen"
 brouillon: false
 ---
@@ -45,9 +45,9 @@ L'annonce parle du permis plaisance en général et ne détaille pas l'option ea
 
 ## Faut-il passer l'examen avant le 1er avril ?
 
-Si tu es prêt, rien ne justifie d'attendre : la réussite au QCM reste valable 18 mois pour terminer la pratique. Si tu ne l'es pas, inutile de te précipiter. Le ministère précise que le programme du permis ne change pas : la signalisation, les règles de route et les écluses restent la base de la navigation fluviale, avant comme après la réforme.
+Si vous êtes prêt, rien ne justifie d'attendre : la réussite au QCM reste valable 18 mois pour terminer la pratique. Si vous ne l'êtes pas, inutile de vous précipiter. Le ministère précise que le programme du permis ne change pas : la signalisation, les règles de route et les écluses restent la base de la navigation fluviale, avant comme après la réforme.
 
-> **À vérifier avec ton bateau-école** : si ta date d'examen tombe en avril 2027 ou après, demande si ses supports de cours sont à jour.
+> **À vérifier avec votre bateau-école** : si votre date d'examen tombe en avril 2027 ou après, demandez si ses supports de cours sont à jour.
 
 ## Ce qu'il faut retenir
 

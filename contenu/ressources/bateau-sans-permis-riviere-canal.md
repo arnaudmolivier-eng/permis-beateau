@@ -1,6 +1,6 @@
 ---
 titre: "Peut-on conduire un bateau sans permis en rivière ou sur un canal ?"
-description: "Oui, si le moteur ne dépasse pas 4,5 kW (6 CV), ou si tu loues un bateau auprès d'un loueur agréé. Les cas permis, les pièges et les règles qui restent obligatoires."
+description: "Oui, si le moteur ne dépasse pas 4,5 kW (6 CV), ou si vous louez un bateau auprès d'un loueur agréé. Les cas permis, les pièges et les règles qui restent obligatoires."
 categorie: choisir-son-permis
 date: 2026-12-22
 sources:
@@ -13,14 +13,14 @@ sources:
   - titre: "Alcool et stupéfiants sur le fleuve, DRIEAT Île-de-France"
     lien: "https://www.drieat.ile-de-france.developpement-durable.gouv.fr/alcool-et-stupefiants-sur-le-fleuve-les-memes-a13248.html"
 lienApp:
-  texte: "Apprends les règles de route, même sans permis"
+  texte: "Apprenez les règles de route, même sans permis"
   adresse: "/app/#/cours/fluvial/regles-de-route"
 brouillon: false
 ---
 
-Oui, dans deux cas principaux : le moteur ne dépasse pas 4,5 kW (6 CV), ou tu loues le bateau à un professionnel agréé qui te remet un document de conduite. En dehors de ces locations, le permis fluvial est obligatoire au-delà de 4,5 kW sur les rivières et les canaux.
+Oui, dans deux cas principaux : le moteur ne dépasse pas 4,5 kW (6 CV), ou vous louez le bateau à un professionnel agréé qui vous remet un document de conduite. En dehors de ces locations, le permis fluvial est obligatoire au-delà de 4,5 kW sur les rivières et les canaux.
 
-## Les cas où tu peux conduire sans permis
+## Les cas où vous pouvez conduire sans permis
 
 | Situation | Condition principale |
 | --- | --- |
@@ -35,7 +35,7 @@ Oui, dans deux cas principaux : le moteur ne dépasse pas 4,5 kW (6 CV), ou t
 
 **La motomarine.** Le permis est exigé pour piloter un scooter des mers, sur l'eau douce aussi.
 
-**Le permis côtier.** Il ne vaut pas sur les rivières, les fleuves et les canaux. Avec un moteur de plus de 4,5 kW, il te faut l'option eaux intérieures.
+**Le permis côtier.** Il ne vaut pas sur les rivières, les fleuves et les canaux. Avec un moteur de plus de 4,5 kW, il vous faut l'option eaux intérieures.
 
 ## Sans permis ne veut pas dire sans règles
 
@@ -45,7 +45,7 @@ Oui, dans deux cas principaux : le moteur ne dépasse pas 4,5 kW (6 CV), ou t
 - **Les gilets** : il faut un équipement de flottabilité adapté pour chaque personne à bord.
 - **Les papiers du bateau** : un titre de navigation est nécessaire si le bateau dépasse 5 m ou si son moteur dépasse 4,5 kW.
 
-> **Réflexe** : la puissance se lit sur la plaque du moteur ou dans les papiers du bateau. Regarde la valeur en kW : la limite légale est 4,5 kW, « 6 CV » n'est qu'un équivalent.
+> **Réflexe** : la puissance se lit sur la plaque du moteur ou dans les papiers du bateau. Regardez la valeur en kW : la limite légale est 4,5 kW, « 6 CV » n'est qu'un équivalent.
 
 ## Ce qu'il faut retenir
 

@@ -171,7 +171,7 @@ export function FormulaireFiche({
       ordre: Number.isFinite(f.ordre) ? Math.round(f.ordre) : 1,
     }
     const problemes: string[] = []
-    if (!propre.theme_id) problemes.push('Choisis un thème.')
+    if (!propre.theme_id) problemes.push('Choisissez un thème.')
     if (!propre.titre) problemes.push('Le titre est vide.')
     if (propre.statut === 'publie' && !propre.contenu) problemes.push('Le contenu est vide : impossible de publier.')
     setErreurs(problemes)

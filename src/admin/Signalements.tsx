@@ -45,7 +45,7 @@ export function Signalements({ themes }: { themes: ThemeAdmin[] }) {
         <h1 className="titre-ecran">Signalements</h1>
       </section>
       <p className="texte-aide adm-marge">
-        Les utilisateurs peuvent signaler une erreur sous chaque question. Corrige la question, puis marque le
+        Les utilisateurs peuvent signaler une erreur sous chaque question. Corrigez la question, puis marquez le
         signalement comme traité.
       </p>
 

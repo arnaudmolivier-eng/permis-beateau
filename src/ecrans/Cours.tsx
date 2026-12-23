@@ -16,7 +16,7 @@ export function ChoixOption() {
     <div className="ecran">
       <header className="entete-accueil entete-progres">
         <p className="sous-titre">Fiches de cours</p>
-        <h1 className="titre-ecran">Choisis ton permis</h1>
+        <h1 className="titre-ecran">Choisissez votre permis</h1>
       </header>
 
       <section className="liste-options">

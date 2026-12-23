@@ -43,17 +43,17 @@ export const FAQ: { question: string; reponse: string }[] = [
   {
     question: "Combien de questions à l'examen théorique du permis fluvial ?",
     reponse:
-      "40 questions à choix multiple. Tu es reçu avec 5 fautes au maximum. Les examens blancs de Balisa reprennent ce format.",
+      "40 questions à choix multiple. L'épreuve est réussie avec 5 fautes au maximum. Les examens blancs de Balisa reprennent ce format.",
   },
   {
     question: 'Faut-il créer un compte pour commencer ?',
     reponse:
-      'Non. Tu peux commencer tout de suite. Le compte sert à sauvegarder tes progrès sur plusieurs appareils et, bientôt, à acheter le Pass.',
+      'Non. Vous pouvez commencer tout de suite. Le compte sert à sauvegarder vos progrès sur plusieurs appareils et, bientôt, à acheter le Pass.',
   },
   {
     question: 'Balisa remplace-t-il un bateau-école ?',
     reponse:
-      "Non. Balisa t'aide à préparer l'épreuve théorique. L'inscription à l'examen et la formation pratique passent par un établissement de formation agréé.",
+      "Non. Balisa vous aide à préparer l'épreuve théorique. L'inscription à l'examen et la formation pratique passent par un établissement de formation agréé.",
   },
   {
     question: 'Le Pass sera-t-il un abonnement ?',
@@ -66,12 +66,12 @@ export const FAQ: { question: string; reponse: string }[] = [
   {
     question: 'Comment se connecter sans mot de passe ?',
     reponse:
-      'Tu saisis ton adresse email et tu reçois un email avec un lien de connexion et un code. Un clic sur le lien ou la saisie du code suffit.',
+      'Vous saisissez votre adresse email et vous recevez un email avec un lien de connexion et un code. Un clic sur le lien ou la saisie du code suffit.',
   },
   {
     question: "Faut-il installer l'application ?",
     reponse:
-      "Non, elle s'ouvre dans le navigateur. Tu peux aussi l'ajouter à l'écran d'accueil de ton téléphone pour l'ouvrir comme une application.",
+      "Non, elle s'ouvre dans le navigateur. Vous pouvez aussi l'ajouter à l'écran d'accueil de votre téléphone pour l'ouvrir comme une application.",
   },
   {
     question: 'D’où viennent les questions ?',
