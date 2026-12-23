@@ -117,7 +117,7 @@ export function useProgression(permisId: string): Progression {
       .catch(
         () =>
           actif &&
-          setEtat({ ...vide, chargement: false, erreur: 'Impossible de charger ta progression. Vérifie ta connexion.' }),
+          setEtat({ ...vide, chargement: false, erreur: 'Impossible de charger votre progression. Vérifiez votre connexion.' }),
       )
     return () => {
       actif = false

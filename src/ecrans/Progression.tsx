@@ -28,12 +28,12 @@ export function Progression() {
         <p className="sous-titre">
           {permisActif.id === 'crr' ? 'CRR · radio VHF' : `Permis ${permisActif.nom.toLowerCase()}`}
         </p>
-        <h1 className="titre-ecran">Ta progression</h1>
+        <h1 className="titre-ecran">Votre progression</h1>
       </header>
 
       {!p.chargement && !p.connecte && (
         <a href="#/compte" className="message-info message-marge">
-          <span className="lien-souligne">Connecte-toi</span> pour enregistrer tes examens et suivre ta progression.
+          <span className="lien-souligne">Connectez-vous</span> pour enregistrer vos examens et suivre votre progression.
         </a>
       )}
       {p.erreur && <p className="message-erreur message-marge">{p.erreur}</p>}
@@ -62,7 +62,7 @@ export function Progression() {
           <div className="etat-vide">
             <strong>Aucun examen blanc pour l'instant</strong>
             <p>
-              Tes scores s'afficheront ici{seuil !== null ? `, avec le seuil de réussite (${seuil}/${total})` : ''}.
+              Vos scores s'afficheront ici{seuil !== null ? `, avec le seuil de réussite (${seuil}/${total})` : ''}.
             </p>
             <a href={lienExamen(permisActif.id)} className="bouton bouton-secondaire bouton-48">
               Lancer un examen blanc
@@ -110,8 +110,8 @@ export function Progression() {
             <strong>Rien à revoir pour l'instant</strong>
             <p>
               {p.questionsVues > 0
-                ? "Aucune erreur dans tes réponses : continue comme ça !"
-                : "Entraîne-toi sur quelques thèmes : ceux où tu fais le plus d'erreurs apparaîtront ici."}
+                ? "Aucune erreur dans vos réponses à ce jour."
+                : "Entraînez-vous sur quelques thèmes : ceux où vous faites le plus d'erreurs apparaîtront ici."}
             </p>
           </div>
         )}

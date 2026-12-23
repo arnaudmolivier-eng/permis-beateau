@@ -1,6 +1,6 @@
 ---
 titre: "Feux d'écluse : que signifient le rouge et le vert, et comment passer ?"
-description: "Rouge : écluse fermée. Rouge et vert : elle se prépare. Vert : entre. Deux rouges superposés : hors service. Les feux d'écluse et le passage étape par étape."
+description: "Rouge : écluse fermée. Rouge et vert : elle se prépare. Vert : entrez. Deux rouges superposés : hors service. Les feux d'écluse et le passage étape par étape."
 categorie: reglementation
 date: 2026-12-22
 sources:
@@ -11,7 +11,7 @@ sources:
   - titre: "Avis à la batellerie n° 1/2022, Voies navigables de France, direction Sud-Ouest"
     lien: "https://www.vnf.fr/vnf/app/uploads/2022/02/1-AvisBat-n%C2%B01-2022.pdf"
 lienApp:
-  texte: "Teste-toi sur les écluses et les ouvrages"
+  texte: "Testez-vous sur les écluses et les ouvrages"
   adresse: "/app/#/cours/fluvial/ecluses"
 brouillon: false
 ---
@@ -20,29 +20,29 @@ Devant une écluse, un feu vert autorise l'entrée et un feu rouge l'interdit. R
 
 ## Les feux d'entrée
 
-| Feux | Signification | Ce que tu fais |
+| Feux | Signification | Ce que vous faites |
 | --- | --- | --- |
-| Un rouge, ou deux rouges côte à côte | Écluse fermée | Tu attends |
-| Rouge et vert | Écluse en préparation | Tu attends et tu te prépares |
-| Un vert, ou deux verts côte à côte | Accès autorisé | Tu entres lentement |
-| Deux rouges superposés | Écluse hors service | Tu t'amarres et tu te renseignes |
+| Un rouge, ou deux rouges côte à côte | Écluse fermée | Vous attendez |
+| Rouge et vert | Écluse en préparation | Vous attendez et vous vous préparez |
+| Un vert, ou deux verts côte à côte | Accès autorisé | Vous entrez lentement |
+| Deux rouges superposés | Écluse hors service | Vous vous amarrez et vous vous renseignez |
 
-**Aucun feu ni panneau ?** L'entrée est interdite, sauf si le personnel ou le système de l'écluse te donne une instruction.
+**Aucun feu ni panneau ?** L'entrée est interdite, sauf si le personnel ou le système de l'écluse vous donne une instruction.
 
 > **Astuce mémo** : deux rouges **côte à côte**, l'écluse est fermée pour l'instant. Deux rouges **empilés**, elle est en panne.
 
 ## Passer l'écluse étape par étape
 
-1. **Ralentis à l'approche** et attends dans la zone prévue. Il est interdit de dépasser un autre bateau à cet endroit.
-2. **Prépare tes amarres** et place tes défenses avant d'entrer. Les défenses sont obligatoires, et celles qui s'enlèvent doivent flotter.
-3. **Entre lentement** au feu vert. S'il y a un éclusier, attends qu'il t'invite à entrer.
-4. **Passe l'amarre autour d'un bollard** et garde-la en main. Ne la noue pas : tu dois l'ajuster quand le niveau change.
-5. **N'utilise plus ton moteur** une fois amarré et jusqu'à l'autorisation de sortir, sauf si le règlement local le permet.
-6. **Attends l'ouverture complète des portes** et l'autorisation de sortir, puis sors dans l'ordre indiqué.
+1. **Ralentissez à l'approche** et attendez dans la zone prévue. Il est interdit de dépasser un autre bateau à cet endroit.
+2. **Préparez vos amarres** et placez vos défenses avant d'entrer. Les défenses sont obligatoires, et celles qui s'enlèvent doivent flotter.
+3. **Entrez lentement** au feu vert. S'il y a un éclusier, attendez qu'il vous invite à entrer.
+4. **Passez l'amarre autour d'un bollard** et gardez-la en main. Ne la nouez pas : vous devez l'ajuster quand le niveau change.
+5. **N'utilisez plus votre moteur** une fois amarré et jusqu'à l'autorisation de sortir, sauf si le règlement local le permet.
+6. **Attendez l'ouverture complète des portes** et l'autorisation de sortir, puis sortez dans l'ordre indiqué.
 
-Reste à bord : sauf autorisation de l'éclusier, il est interdit de débarquer pendant le passage. Aux écluses automatiques, suis les consignes affichées sur place.
+Restez à bord : sauf autorisation de l'éclusier, il est interdit de débarquer pendant le passage. Aux écluses automatiques, suivez les consignes affichées sur place.
 
-En descendant, ne bloque jamais l'amarre : le niveau baisse et le bateau peut rester suspendu à son cordage.
+En descendant, ne bloquez jamais l'amarre : le niveau baisse et le bateau peut rester suspendu à son cordage.
 
 ## Qui passe en premier ?
 

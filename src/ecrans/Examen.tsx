@@ -92,11 +92,11 @@ async function preparer(mode: Mode, connecte: boolean, apercu: boolean): Promise
 
   if (mode.type === 'erreurs') {
     if (!connecte) {
-      return { etat: 'vide', titre: 'Connecte-toi', texte: 'Tes erreurs sont enregistrées sur ton compte.' }
+      return { etat: 'vide', titre: 'Connectez-vous', texte: 'Vos erreurs sont enregistrées sur votre compte.' }
     }
     const erreurs = await chargerErreurs(permisId)
     if (!erreurs.length) {
-      return { etat: 'vide', titre: 'Aucune erreur à revoir', texte: 'Toutes tes dernières réponses sont justes. Bravo !' }
+      return { etat: 'vide', titre: 'Aucune erreur à revoir', texte: 'Toutes vos dernières réponses sont justes.' }
     }
     return { etat: 'pret', questions: melanger(erreurs).slice(0, QUESTIONS_ERREURS), regles }
   }
@@ -135,7 +135,7 @@ export function Examen({ mode }: { mode: Mode }) {
       .catch(
         () =>
           actif &&
-          setChargement({ etat: 'erreur', message: 'Impossible de charger les questions. Vérifie ta connexion.' }),
+          setChargement({ etat: 'erreur', message: 'Impossible de charger les questions. Vérifiez votre connexion.' }),
       )
     return () => {
       actif = false
@@ -360,7 +360,7 @@ function Serie({
 
       {!session && numero === 0 && (
         <a href="#/compte" className="message-erreur message-marge avertissement-compte">
-          Tu n'es pas connecté : {examen ? 'ce résultat ne sera pas enregistré' : 'tes réponses ne seront pas enregistrées'}.{' '}
+          Vous n'êtes pas connecté : {examen ? 'ce résultat ne sera pas enregistré' : 'vos réponses ne seront pas enregistrées'}.{' '}
           <span className="lien-souligne">Me connecter</span>
         </a>
       )}
@@ -393,7 +393,7 @@ function Serie({
       {valide && <Signalement key={q.id} questionId={q.id} />}
       {erreurEnregistrement && (
         <p className="message-erreur message-marge">
-          Certaines réponses n'ont pas pu être enregistrées. Vérifie ta connexion.
+          Certaines réponses n'ont pas pu être enregistrées. Vérifiez votre connexion.
         </p>
       )}
 
@@ -508,16 +508,16 @@ function Resultat({
         {enregistrement === 'en-cours' && <p className="message-info">Enregistrement du résultat…</p>}
         {enregistrement === 'sans-seuil' && (
           <p className="message-info">
-            Le seuil de réussite de cet examen n'est pas encore fixé : ce résultat n'est pas enregistré dans ta
+            Le seuil de réussite de cet examen n'est pas encore fixé : ce résultat n'est pas enregistré dans votre
             progression.
           </p>
         )}
         {erreurEntrainement && (
-          <p className="message-erreur">Certaines réponses n'ont pas pu être enregistrées. Vérifie ta connexion.</p>
+          <p className="message-erreur">Certaines réponses n'ont pas pu être enregistrées. Vérifiez votre connexion.</p>
         )}
         {enregistrement === 'ok' && session && !erreurEntrainement && (
           <p className="message-info">
-            {examen ? 'Résultat enregistré sur ton compte.' : 'Tes réponses sont enregistrées sur ton compte.'}
+            {examen ? 'Résultat enregistré sur votre compte.' : 'Vos réponses sont enregistrées sur votre compte.'}
           </p>
         )}
         {enregistrement === 'erreur' && (
@@ -530,8 +530,8 @@ function Resultat({
         )}
         {enregistrement === 'hors-compte' && (
           <a href="#/compte" className="message-erreur avertissement-compte">
-            Tu n'étais pas connecté : ce résultat n'a pas été enregistré.{' '}
-            <span className="lien-souligne">Me connecter</span> pour suivre ta progression.
+            Vous n'étiez pas connecté : ce résultat n'a pas été enregistré.{' '}
+            <span className="lien-souligne">Me connecter</span> pour suivre votre progression.
           </a>
         )}
       </div>
@@ -547,7 +547,7 @@ function Resultat({
 
       {examen && erreurs.length > 0 && (
         <section className="liste-corrections">
-          <h2 className="section-titre">Correction de tes erreurs</h2>
+          <h2 className="section-titre">Correction de vos erreurs</h2>
           {erreurs.map((r) => (
             <Correction key={r.question.id} reponse={r} />
           ))}
@@ -567,7 +567,7 @@ function Correction({ reponse }: { reponse: Reponse }) {
       <span className="legende-petite">{nomTheme(q.themeSlug)}</span>
       <p className="correction-enonce">{q.enonce}</p>
       <p className="correction-ligne fausse">
-        Ta réponse : {reponse.donnee ? `${reponse.donnee}. ${texte(reponse.donnee)}` : 'question passée'}
+        Votre réponse : {reponse.donnee ? `${reponse.donnee}. ${texte(reponse.donnee)}` : 'question passée'}
       </p>
       <p className="correction-ligne bonne">
         Bonne réponse : {q.bonneReponse}. {texte(q.bonneReponse)}
@@ -585,7 +585,7 @@ function Signalement({ questionId }: { questionId: string }) {
   const [message, setMessage] = useState('')
   const [etat, setEtat] = useState<'saisie' | 'envoi' | 'envoye' | 'erreur'>('saisie')
 
-  if (etat === 'envoye') return <p className="signalement message-info">Merci, ton signalement a été transmis.</p>
+  if (etat === 'envoye') return <p className="signalement message-info">Merci, votre signalement a été transmis.</p>
 
   if (!ouvert) {
     return (
@@ -600,7 +600,7 @@ function Signalement({ questionId }: { questionId: string }) {
   if (!session) {
     return (
       <a href="#/compte" className="signalement message-info">
-        <span className="lien-souligne">Connecte-toi</span> pour signaler une erreur.
+        <span className="lien-souligne">Connectez-vous</span> pour signaler une erreur.
       </a>
     )
   }
@@ -628,7 +628,7 @@ function Signalement({ questionId }: { questionId: string }) {
           onChange={(e) => setMessage(e.target.value)}
         />
       </label>
-      {etat === 'erreur' && <p className="message-erreur">L'envoi a échoué. Réessaie.</p>}
+      {etat === 'erreur' && <p className="message-erreur">L'envoi a échoué. Réessayez.</p>}
       <button
         className="bouton bouton-secondaire bouton-48"
         onClick={envoyer}

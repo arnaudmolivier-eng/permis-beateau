@@ -32,7 +32,7 @@ function useRevise(permisId: string, slug: string) {
     let actif = true
     chargerRevises(permisId)
       .then((slugs) => actif && setRevises(slugs))
-      .catch(() => actif && setErreur('Impossible de charger tes thèmes révisés. Vérifie ta connexion.'))
+      .catch(() => actif && setErreur('Impossible de charger vos thèmes révisés. Vérifiez votre connexion.'))
     return () => {
       actif = false
     }
@@ -48,7 +48,7 @@ function useRevise(permisId: string, slug: string) {
       await enregistrerRevise(session, permisId, slug, !revise)
     } catch {
       setRevises(avant)
-      setErreur("L'enregistrement a échoué. Vérifie ta connexion et réessaie.")
+      setErreur("L'enregistrement a échoué. Vérifiez votre connexion et réessayez.")
     }
   }
 
@@ -123,7 +123,7 @@ export function Theme({ permisId, themeId }: { permisId: string; themeId: string
         {erreur && <p className="message-erreur">{erreur}</p>}
         {!session && !chargement && (
           <a href="#/compte" className="message-info">
-            <span className="lien-souligne">Connecte-toi</span> pour retrouver ta progression sur tous tes appareils.
+            <span className="lien-souligne">Connectez-vous</span> pour retrouver votre progression sur tous vos appareils.
           </a>
         )}
       </section>
@@ -139,7 +139,7 @@ function BlocFiche({ fiche, afficherTitre }: { fiche: FicheCours; afficherTitre:
   return (
     <>
       <section className="fiche-cours">
-        {fiche.statut !== 'publie' && <span className="etiquette etiquette-brouillon">Brouillon · visible par toi seul</span>}
+        {fiche.statut !== 'publie' && <span className="etiquette etiquette-brouillon">Brouillon · visible par vous seul</span>}
         {afficherTitre && <h2 className="fiche-cours-titre">{fiche.titre}</h2>}
         <TexteCours texte={fiche.contenu} />
       </section>

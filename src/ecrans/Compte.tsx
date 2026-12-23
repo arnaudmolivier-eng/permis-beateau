@@ -9,13 +9,13 @@ import { adresseDeRetour, supabase } from '../compte/supabase'
 function messageErreur(erreur: { message?: string; status?: number; code?: string }) {
   const texte = (erreur.message ?? '').toLowerCase()
   if (erreur.status === 429 || texte.includes('rate limit') || texte.includes('security purposes'))
-    return 'Trop de demandes en peu de temps. Patiente quelques minutes avant de redemander un lien.'
+    return 'Trop de demandes en peu de temps. Patientez quelques minutes avant de redemander un lien.'
   if (texte.includes('expired') || texte.includes('invalid') || erreur.code === 'otp_expired')
-    return "Ce code n'est pas valable ou a expiré. Vérifie-le ou demande un nouveau lien."
+    return "Ce code n'est pas valable ou a expiré. Vérifiez-le ou demandez un nouveau lien."
   if (texte.includes('email') && texte.includes('valid')) return "Cette adresse email n'est pas valide."
   if (texte.includes('fetch') || texte.includes('network'))
-    return 'Pas de connexion internet. Réessaie quand le réseau revient.'
-  return "Une erreur s'est produite. Réessaie dans un instant."
+    return 'Pas de connexion internet. Réessayez quand le réseau revient.'
+  return "Une erreur s'est produite. Réessayez dans un instant."
 }
 
 const DELAI_RENVOI = 60 // secondes avant de pouvoir redemander un lien
@@ -97,8 +97,8 @@ export function Compte() {
           </div>
         </div>
         <p className="texte-aide">
-          Ta progression (thèmes révisés, et bientôt tes examens) est enregistrée sur ton compte : tu la
-          retrouves sur n'importe quel appareil.
+          Votre progression (thèmes révisés, et bientôt vos examens) est enregistrée sur votre compte : vous la
+          retrouvez sur n'importe quel appareil.
         </p>
         {admin === true && (
           <a href="#/admin" className="bouton bouton-principal">
@@ -114,7 +114,7 @@ export function Compte() {
     contenu = (
       <form className="carte-blanche" onSubmit={envoyerLien}>
         <p className="texte-aide">
-          Pas de mot de passe : saisis ton adresse email, tu reçois un lien pour te connecter. Ton compte est créé
+          Pas de mot de passe : saisissez votre adresse email, vous recevez un lien pour vous connecter. Votre compte est créé
           automatiquement la première fois.
         </p>
         {erreurLien && <p className="message-erreur">{erreurLien}</p>}
@@ -144,10 +144,10 @@ export function Compte() {
           <div className="pastille-ronde">
             <IconeEmail taille={26} />
           </div>
-          <strong className="carte-titre">Regarde ta boîte mail</strong>
+          <strong className="carte-titre">Consultez votre boîte mail</strong>
           <p className="texte-aide centre">
-            Un email vient d'être envoyé à <strong>{email.trim()}</strong>. Clique sur le lien qu'il contient, ou
-            saisis ci-dessous le code à chiffres qui y figure.
+            Un email vient d'être envoyé à <strong>{email.trim()}</strong>. Cliquez sur le lien qu'il contient, ou
+            saisissez ci-dessous le code à chiffres qui y figure.
           </p>
         </div>
         <label className="champ">
@@ -169,7 +169,7 @@ export function Compte() {
         <button className="bouton bouton-principal" type="submit" disabled={enCours || code.length < 6}>
           {enCours ? 'Vérification…' : 'Valider le code'}
         </button>
-        <p className="texte-aide centre">Pense à regarder dans les spams.</p>
+        <p className="texte-aide centre">Pensez à regarder dans les spams.</p>
         <div className="liens-compte">
           <button type="button" className="lien-bouton" onClick={() => setEtape('email')}>
             Changer d'adresse

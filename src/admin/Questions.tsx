@@ -174,7 +174,7 @@ export function ListeQuestions({ themes }: { themes: ThemeAdmin[] }) {
           {visibles.length === 0 && (
             <div className="carte-blanche adm-vide">
               <strong>Aucune question ne correspond.</strong>
-              <p className="texte-aide">Change les filtres ou ajoute une question.</p>
+              <p className="texte-aide">Changez les filtres ou ajoutez une question.</p>
             </div>
           )}
 
@@ -213,7 +213,7 @@ export function ListeQuestions({ themes }: { themes: ThemeAdmin[] }) {
                       className="bouton bouton-secondaire bouton-48 adm-bouton-petit"
                       onClick={() => changerStatut([q.id], 'publie')}
                       disabled={enCours !== null || !q.source}
-                      title={q.source ? undefined : 'Ajoute une source avant de publier'}
+                      title={q.source ? undefined : 'Ajoutez une source avant de publier'}
                     >
                       Publier
                     </button>
@@ -268,16 +268,16 @@ function questionVide(themes: ThemeAdmin[]): NouvelleQuestion {
 // Règles vérifiées avant d'enregistrer
 function verifier(q: NouvelleQuestion): string[] {
   const erreurs: string[] = []
-  if (!q.theme_id) erreurs.push('Choisis un thème.')
+  if (!q.theme_id) erreurs.push('Choisissez un thème.')
   if (!q.enonce.trim()) erreurs.push("L'énoncé est vide.")
   if (!q.reponse_a.trim() || !q.reponse_b.trim()) erreurs.push('Les réponses A et B sont obligatoires.')
-  if (!q.reponse_c?.trim() && q.reponse_d?.trim()) erreurs.push('Remplis la réponse C avant la D.')
+  if (!q.reponse_c?.trim() && q.reponse_d?.trim()) erreurs.push('Remplissez la réponse C avant la D.')
   if (!q[CHAMP_REPONSE[q.bonne_reponse]]?.trim())
     erreurs.push(`La bonne réponse est ${q.bonne_reponse}, mais cette réponse est vide.`)
   if (q.statut === 'publie' && !q.source?.trim())
-    erreurs.push('Indique la source réglementaire avant de publier la question.')
+    erreurs.push('Indiquez la source réglementaire avant de publier la question.')
   if (q.image_url?.trim() && !cheminImageValide(q.image_url.trim()))
-    erreurs.push("Image : mets une adresse https://… ou un chemin d'image déposée (ex. signalisation/A1.png)")
+    erreurs.push("Image : mettez une adresse https://… ou un chemin d'image déposée (ex. signalisation/A1.png)")
   return erreurs
 }
 
@@ -350,7 +350,7 @@ export function FormulaireQuestion({ themes, id }: { themes: ThemeAdmin[]; id?: 
         setQ(questionVide(themes))
         setErreurs([])
         setEnCours(false)
-        setAnnonce('Question enregistrée. Tu peux saisir la suivante.')
+        setAnnonce('Question enregistrée. Vous pouvez saisir la suivante.')
         window.scrollTo(0, 0)
         return
       }
@@ -457,7 +457,7 @@ export function FormulaireQuestion({ themes, id }: { themes: ThemeAdmin[]; id?: 
       <section className="carte-blanche">
         <div className="champ">
           <span className="champ-libelle">Réponses (A et B obligatoires, C et D facultatives)</span>
-          <span className="texte-aide">Clique sur la lettre de la bonne réponse : elle passe en vert.</span>
+          <span className="texte-aide">Cliquez sur la lettre de la bonne réponse : elle passe en vert.</span>
         </div>
         {LETTRES.map((l) => {
           const champ = CHAMP_REPONSE[l]

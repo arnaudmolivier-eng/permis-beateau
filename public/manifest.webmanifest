@@ -1,7 +1,7 @@
 {
   "name": "Balisa — Prépa permis bateau",
   "short_name": "Balisa",
-  "description": "Prépare l'examen théorique du permis bateau : examens blancs, fiches de cours et entraînement par thème.",
+  "description": "Préparez l'examen théorique du permis bateau : examens blancs, fiches de cours et entraînement par thème.",
   "lang": "fr",
   "start_url": "./",
   "scope": "./",

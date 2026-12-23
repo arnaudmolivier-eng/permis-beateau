@@ -67,7 +67,7 @@ export function Accueil() {
           </a>
         </div>
         <p className="sous-titre">Préparez avec rigueur, naviguez avec assurance</p>
-        <h1 className="titre-ecran">Ta préparation</h1>
+        <h1 className="titre-ecran">Votre préparation</h1>
       </header>
 
       <nav className="pastilles" aria-label="Choix du permis">
@@ -86,7 +86,7 @@ export function Accueil() {
 
       {apercu(permisChoisi.id) && (
         <p className="message-info message-marge apercu-admin">
-          <strong>Aperçu administrateur.</strong> Ce permis n'est pas encore ouvert au public : tu vois aussi les
+          <strong>Aperçu administrateur.</strong> Ce permis n'est pas encore ouvert au public : vous voyez aussi les
           fiches et les questions en brouillon.
         </p>
       )}

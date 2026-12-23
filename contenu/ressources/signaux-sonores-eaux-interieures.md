@@ -7,7 +7,7 @@ sources:
   - titre: "Règlement général de police de la navigation intérieure, articles A. 4241-1, A. 4241-49-1 à A. 4241-49-4 et annexe 4 (signaux sonores, pages 83 à 87)"
     lien: "https://www.fluvial.developpement-durable.gouv.fr/IMG/pdf/recueil_rgpni___2019_09.pdf"
 lienApp:
-  texte: "Teste-toi sur les signaux sonores"
+  texte: "Testez-vous sur les signaux sonores"
   adresse: "/app/#/cours/fluvial/signaux-sonores"
 brouillon: false
 ---
@@ -33,7 +33,7 @@ En eaux intérieures, un bateau annonce sa manœuvre par des sons brefs (environ
 | Prolongé | Environ 4 secondes |
 | Série de sons très brefs | Au moins 6 sons d'environ un quart de seconde |
 
-Compte d'abord les sons, puis regarde s'ils sont brefs ou prolongés.
+Comptez d'abord les sons, puis regardez s'ils sont brefs ou prolongés.
 
 > **Astuce mémo** : un son bref, on vient à droite (tribord), comme on serre à droite sur la route. Deux sons brefs : à gauche (bâbord).
 
@@ -51,7 +51,7 @@ Le même son bref change de sens quand un son prolongé le précède ou quand il
 
 ## Un petit bateau doit-il émettre ces signaux ?
 
-Pas systématiquement. Les bateaux de moins de 20 mètres (les « menues embarcations ») peuvent utiliser ces signaux en cas de besoin. Tu dois en revanche savoir les comprendre, car les gros bateaux s'en servent pour annoncer leur manœuvre.
+Pas systématiquement. Les bateaux de moins de 20 mètres (les « menues embarcations ») peuvent utiliser ces signaux en cas de besoin. Vous devez en revanche savoir les comprendre, car les gros bateaux s'en servent pour annoncer leur manœuvre.
 
 En cas de détresse, on émet des sons prolongés répétés ou des volées de cloche.
 

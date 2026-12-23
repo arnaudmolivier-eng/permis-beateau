@@ -21,7 +21,7 @@ export function Admin({ chemin }: { chemin: string[] }) {
   else if (chargement || (session && admin === 'inconnu')) contenu = <p className="texte-intro centre">Chargement…</p>
   else if (!session)
     contenu = (
-      <Message titre="Connecte-toi avec ton compte administrateur.">
+      <Message titre="Connectez-vous avec votre compte administrateur.">
         <a href="#/compte" className="bouton bouton-principal">
           Se connecter
         </a>
@@ -31,7 +31,7 @@ export function Admin({ chemin }: { chemin: string[] }) {
     contenu = (
       <Message titre="Ce compte n'est pas administrateur.">
         <p className="texte-aide">
-          Connecté avec <strong>{session.user.email}</strong>. Pour l'ajouter à la liste des administrateurs, lance
+          Connecté avec <strong>{session.user.email}</strong>. Pour l'ajouter à la liste des administrateurs, lancez
           dans Supabase (SQL Editor) la requête du guide supabase/LISEZMOI.md, partie 4.
         </p>
       </Message>

@@ -52,15 +52,15 @@ recopie dans l'app, où qu'on ait lu l'email.
 Supabase > **Authentication** > **Emails** (ou « Email Templates ») :
 
 1. Ouvre le modèle **Magic Link**.
-2. **Subject** : `Ta connexion à Balisa`
+2. **Subject** : `Votre connexion à Balisa`
 3. **Body** (remplace tout le contenu) :
 
 ```html
 <h2>Connexion à Balisa</h2>
-<p>Pour te connecter, clique sur ce lien :</p>
+<p>Pour vous connecter, cliquez sur ce lien :</p>
 <p><a href="{{ .ConfirmationURL }}">Me connecter à Balisa</a></p>
-<p>Ou saisis ce code dans l'app : <strong>{{ .Token }}</strong></p>
-<p>Le lien et le code ne servent qu'une fois. Si tu n'as rien demandé, ignore cet email.</p>
+<p>Ou saisissez ce code dans l'app : <strong>{{ .Token }}</strong></p>
+<p>Le lien et le code ne servent qu'une fois. Si vous n'avez rien demandé, ignorez cet email.</p>
 <p>Balisa — Prépa permis bateau</p>
 ```
 

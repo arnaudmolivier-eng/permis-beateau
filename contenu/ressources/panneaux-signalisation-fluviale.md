@@ -9,12 +9,12 @@ sources:
   - titre: "Règlement général de police de la navigation intérieure, annexe 5 (signaux)"
     lien: "https://www.fluvial.developpement-durable.gouv.fr/IMG/pdf/recueil_rgpni___2019_09.pdf"
 lienApp:
-  texte: "Entraîne-toi sur les panneaux"
+  texte: "Entraînez-vous sur les panneaux"
   adresse: "/app/#/cours/fluvial/signalisation"
 brouillon: false
 ---
 
-Regarde d'abord la couleur, puis la barre. Fond blanc, bord rouge et symbole barré : c'est une interdiction. Bord rouge sans barre : une obligation ou une restriction. Fond bleu et symbole blanc : une indication ou une autorisation.
+Regardez d'abord la couleur, puis la barre. Fond blanc, bord rouge et symbole barré : c'est une interdiction. Bord rouge sans barre : une obligation ou une restriction. Fond bleu et symbole blanc : une indication ou une autorisation.
 
 ## Les 5 familles de panneaux
 
@@ -54,7 +54,7 @@ Les lettres ne sont pas écrites sur les panneaux. Elles servent à les classer 
 
 1. **Quelle est la couleur du fond ?** Bleu : indication. Blanc à bord rouge : interdiction, obligation ou restriction.
 2. **Y a-t-il une barre rouge ?** Si oui, c'est interdit.
-3. **Y a-t-il un chiffre ?** Il donne une limite. Vérifie l'unité : des km/h pour la vitesse, des mètres pour une hauteur, une profondeur ou une largeur.
+3. **Y a-t-il un chiffre ?** Il donne une limite. Vérifiez l'unité : des km/h pour la vitesse, des mètres pour une hauteur, une profondeur ou une largeur.
 
 ## Ce qu'il faut retenir pour l'examen
 

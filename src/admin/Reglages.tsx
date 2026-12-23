@@ -39,9 +39,9 @@ export function Reglages() {
         <h1 className="titre-ecran">Réglages des permis</h1>
       </section>
       <p className="texte-aide adm-marge">
-        Le seuil de réussite est le nombre de fautes maximum pour réussir l'examen blanc. Laisse-le vide tant qu'il
+        Le seuil de réussite est le nombre de fautes maximum pour réussir l'examen blanc. Laissez-le vide tant qu'il
         n'est pas confirmé : l'examen affiche alors le score sans dire « réussi » ou « échoué ». Un permis « ouvert
-        au public » est visible par tous ; sinon, seul ton compte le voit, en aperçu (brouillons compris).
+        au public » est visible par tous ; sinon, seul votre compte le voit, en aperçu (brouillons compris).
       </p>
       {erreur && <p className="message-erreur message-marge">{erreur}</p>}
       {!lignes && !erreur && <p className="texte-intro centre">Chargement…</p>}
@@ -107,7 +107,7 @@ function ReglagePermis({ ligne }: { ligne: LignePermis }) {
         />
       </label>
       {invalide && (
-        <p className="message-erreur">Saisis un nombre entier entre 0 et {total !== null ? total - 1 : '…'}.</p>
+        <p className="message-erreur">Saisissez un nombre entier entre 0 et {total !== null ? total - 1 : '…'}.</p>
       )}
 
       <label className="adm-case">

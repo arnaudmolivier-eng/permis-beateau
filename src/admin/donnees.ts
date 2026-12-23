@@ -238,9 +238,9 @@ export async function marquerSignalement(id: string, traite: boolean) {
 export function messageErreur(e: unknown): string {
   const m = (e as { message?: string })?.message ?? ''
   if (/bucket not found/i.test(m))
-    return "Le stockage d'images n'existe pas encore : lance d'abord le script SQL des images dans Supabase."
-  if (/fetch|network/i.test(m)) return 'Pas de connexion internet. Réessaie quand le réseau revient.'
+    return "Le stockage d'images n'existe pas encore : lancez d'abord le script SQL des images dans Supabase."
+  if (/fetch|network/i.test(m)) return 'Pas de connexion internet. Réessayez quand le réseau revient.'
   if (/row-level security|permission denied/i.test(m))
-    return "La base a refusé l'opération : ton compte n'est pas reconnu comme administrateur."
-  return m ? `La base a renvoyé une erreur : ${m}` : "Une erreur s'est produite. Réessaie."
+    return "La base a refusé l'opération : votre compte n'est pas reconnu comme administrateur."
+  return m ? `La base a renvoyé une erreur : ${m}` : "Une erreur s'est produite. Réessayez."
 }

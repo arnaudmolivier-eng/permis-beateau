@@ -79,11 +79,11 @@ function DepotImages({ themes }: { themes: ThemeAdmin[] }) {
 
   return (
     <section className="carte-blanche">
-      <strong className="carte-titre">2. Dépose les images (si les questions en ont)</strong>
+      <strong className="carte-titre">2. Déposez les images (si les questions en ont)</strong>
       <p className="texte-aide">
         La colonne <strong>image</strong> contient le chemin de l'image, par exemple{' '}
-        <code className="adm-code">signalisation/A1.png</code> : le dossier, puis le nom exact du fichier. Choisis le
-        dossier, puis sélectionne toutes les images d'un coup (Ctrl+A ou Cmd+A dans la fenêtre de choix). Une image
+        <code className="adm-code">signalisation/A1.png</code> : le dossier, puis le nom exact du fichier. Choisissez le
+        dossier, puis sélectionnez toutes les images d'un coup (Ctrl+A ou Cmd+A dans la fenêtre de choix). Une image
         déjà déposée avec le même nom est remplacée.
       </p>
       <label className="champ">
@@ -194,7 +194,7 @@ export function ImportCsv({ themes }: { themes: ThemeAdmin[] }) {
       setTexte('')
       setNomFichier(null)
     } catch (e) {
-      setErreur(`${messageErreur(e)} Les ${faites} premières questions ont peut-être été importées : relance l'analyse, les doublons seront ignorés.`)
+      setErreur(`${messageErreur(e)} Les ${faites} premières questions ont peut-être été importées : relancez l'analyse, les doublons seront ignorés.`)
       setEtat('saisie')
     }
   }
@@ -215,7 +215,7 @@ export function ImportCsv({ themes }: { themes: ThemeAdmin[] }) {
       )}
 
       <section className="carte-blanche">
-        <strong className="carte-titre">1. Prépare ton fichier</strong>
+        <strong className="carte-titre">1. Préparez votre fichier</strong>
         <p className="texte-aide">
           Une question par ligne, avec ces colonnes dans la première ligne :{' '}
           <code className="adm-code">{COLONNES_CSV.join(', ')}</code>. La colonne <strong>theme</strong> contient le code
@@ -234,13 +234,13 @@ export function ImportCsv({ themes }: { themes: ThemeAdmin[] }) {
       <DepotImages themes={themes} />
 
       <section className="carte-blanche">
-        <strong className="carte-titre">3. Choisis le fichier</strong>
+        <strong className="carte-titre">3. Choisissez le fichier</strong>
         <label className="bouton bouton-secondaire bouton-48 adm-fichier">
           {nomFichier ?? 'Choisir un fichier .csv'}
           <input type="file" accept=".csv,text/csv" onChange={choisirFichier} />
         </label>
         <details className="adm-aide">
-          <summary>Ou colle directement le contenu</summary>
+          <summary>Ou collez directement le contenu</summary>
           <textarea
             className="champ-saisie champ-zone adm-contenu"
             rows={8}
@@ -287,7 +287,7 @@ export function ImportCsv({ themes }: { themes: ThemeAdmin[] }) {
                 {enErreur.length > 0 && (
                   <li className="adm-bilan-erreur">
                     <strong>{enErreur.length}</strong> ligne{enErreur.length > 1 ? 's' : ''} avec une erreur :
-                    ignorée{enErreur.length > 1 ? 's' : ''} (corrige le fichier puis recommence)
+                    ignorée{enErreur.length > 1 ? 's' : ''} (corrigez le fichier puis recommencez)
                   </li>
                 )}
               </ul>

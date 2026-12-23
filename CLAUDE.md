@@ -174,7 +174,7 @@ Le rouge reste un accent ponctuel : ne pas reproduire le drapeau bleu-blanc-roug
 
 ### Accueil
 - En haut : logo Horizon + « BALISA » en capitales espacées.
-- Salutation + titre « Ta préparation ».
+- Salutation + titre « Votre préparation ».
 - Pastilles de choix du permis : **Fluvial** (actif, fond encre), **Côtier · bientôt**, **CRR · bientôt**.
 - Carte principale (fond bleu marine `#14295E`, texte blanc) : « Option eaux intérieures », jauge de progression globale en %, rappel « QCM de 40 questions, 5 fautes maximum », bouton blanc **Lancer un examen blanc**.
 - Section « Entraînement par thème » : une ligne par thème (pastille avec abréviation, nom, % de maîtrise, barre de progression) → ouvre la fiche du thème.
@@ -202,7 +202,7 @@ Le rouge reste un accent ponctuel : ne pas reproduire le drapeau bleu-blanc-roug
 - Note : en examen blanc réel, la correction peut être affichée seulement à la fin ; en entraînement, correction immédiate comme ci-dessus.
 
 ### Progression
-- Titre « Ta progression ».
+- Titre « Votre progression ».
 - 3 chiffres clés : examens blancs passés, examens réussis, questions vues.
 - Graphique en barres des derniers examens (score sur 40), ligne pointillée du seuil de réussite (35/40), barres réussies en couleur principale, échouées en gris-bleu.
 - « Points faibles à revoir » : les 3 thèmes avec le plus faible taux de bonnes réponses, barres rouge cocarde → lien vers la fiche.
@@ -211,6 +211,8 @@ Le rouge reste un accent ponctuel : ne pas reproduire le drapeau bleu-blanc-roug
 ---
 
 ## 7. Contenu : règles éditoriales
+
+- **Ton institutionnel, au vouvoiement**, dans tous les textes adressés à l'utilisateur (site, articles, appli, emails). Pas de clin d'œil marin (« matelot », « larguer les amarres »…). Les boutons à la première personne (« Voir ma progression ») restent possibles.
 
 - Toutes les questions, fiches et illustrations sont **originales**. Ne jamais copier des manuels, sites ou applis existants (contenus protégés).
 - Chaque question indique sa **source réglementaire** et passe par le circuit brouillon → relu → publié.

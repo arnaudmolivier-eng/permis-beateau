@@ -11,26 +11,26 @@ sources:
   - titre: "Le permis plaisance, ministère chargé de la Mer"
     lien: "https://www.mer.gouv.fr/le-permis-plaisance-permis-de-conduire-les-bateaux-de-plaisance-moteur"
 lienApp:
-  texte: "Fais un examen blanc de 40 questions"
+  texte: "Faites un examen blanc de 40 questions"
   adresse: "/app/#/examen"
 brouillon: false
 ---
 
-L'examen du permis fluvial (option « eaux intérieures ») est un QCM de 40 questions, passé sur tablette, avec 5 erreurs admises. La conduite ne donne pas lieu à un examen séparé : elle est validée par ton bateau-école, au cours d'une formation pratique d'au moins 3 h 30.
+L'examen du permis fluvial (option « eaux intérieures ») est un QCM de 40 questions, passé sur tablette, avec 5 erreurs admises. La conduite ne donne pas lieu à un examen séparé : elle est validée par votre bateau-école, au cours d'une formation pratique d'au moins 3 h 30.
 
 ## Les étapes dans l'ordre
 
-1. **Constituer ton dossier** avec un établissement de formation agréé.
+1. **Constituer votre dossier** avec un établissement de formation agréé.
 2. **Suivre la formation théorique** : au moins 5 heures en salle, avec un formateur, pour un premier permis.
 3. **Réussir le QCM** auprès d'un organisme agréé : La Poste, Dekra, SGS ou Bureau Veritas.
 4. **Suivre la formation pratique**, validée par le bateau-école.
-5. **Recevoir ton permis.** En attendant, l'attestation de réussite du livret d'apprentissage sert de titre provisoire pendant un mois.
+5. **Recevoir votre permis.** En attendant, l'attestation de réussite du livret d'apprentissage sert de titre provisoire pendant un mois.
 
 Le bateau-école ne peut délivrer l'attestation de fin de formation pratique qu'une fois le QCM réussi.
 
 ## Le QCM : 40 questions, 5 erreurs admises
 
-Il faut donc au moins 35 bonnes réponses. Avec 5 fautes, tu es reçu. Avec 6, tu dois repasser l'épreuve. Prévois une pièce d'identité : ton identité est vérifiée avant de commencer.
+Il faut donc au moins 35 bonnes réponses. Avec 5 fautes, vous êtes reçu. Avec 6, vous devez repasser l'épreuve. Prévoyez une pièce d'identité : votre identité est vérifiée avant de commencer.
 
 **La réussite au QCM reste valable 18 mois.** C'est le délai pour terminer la pratique. Au-delà, il faut repasser la théorie.
 
@@ -47,13 +47,13 @@ Il y a au maximum quatre élèves à bord. Les 2 heures de conduite sont compté
 
 - la demande d'inscription ;
 - une photo d'identité aux normes ;
-- une copie de ta pièce d'identité ;
+- une copie de votre pièce d'identité ;
 - un certificat médical de moins de 6 mois, établi par n'importe quel médecin, mais pas en téléconsultation ;
 - le timbre fiscal électronique.
 
 Il faut avoir **16 ans** pour obtenir le permis.
 
-> **Conseil d'organisation** : demande à ton bateau-école quand fournir le certificat médical avant de prendre rendez-vous. Il doit avoir moins de 6 mois : fait trop tôt, il serait à refaire.
+> **Conseil d'organisation** : demandez à votre bateau-école quand fournir le certificat médical avant de prendre rendez-vous. Il doit avoir moins de 6 mois : fait trop tôt, il serait à refaire.
 
 ## Ce qu'il faut retenir
 
