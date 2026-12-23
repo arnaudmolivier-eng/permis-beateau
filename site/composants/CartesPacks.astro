@@ -1,0 +1,36 @@
+---
+// Les trois offres, sans prix (contenu dans site/donnees.ts)
+import { PACKS } from '../donnees'
+---
+
+<div class="grille packs">
+  {
+    PACKS.map((p) => (
+      <div class:list={['carte', p.conseille ? 'carte-accent' : 'carte-bordee']}>
+        <div class="pack-haut">
+          <h3>{p.nom}</h3>
+          {p.conseille && <span class="etiquette">Recommandé</span>}
+        </div>
+        <p class="pack-examens">{p.examens}</p>
+        <p>{p.pourQui}</p>
+        <ul class="pack-points">
+          {p.points.map((point) => (
+            <li>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#14295E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg>
+              <span>{point}</span>
+            </li>
+          ))}
+        </ul>
+        <a
+          href={`/offres/?pack=${p.id}#liste-attente`}
+          class:list={['bouton', p.conseille ? 'bouton-principal' : 'bouton-secondaire']}
+          data-pack={p.id}
+          aria-label={`Être prévenu de l'ouverture, pack ${p.nom}`}
+        >
+          Être prévenu
+        </a>
+      </div>
+    ))
+  }
+</div>
+<p class="note packs-note">Paiement unique, sans abonnement. Les tarifs, les durées d'accès et les conditions de la garantie seront communiqués à l'ouverture.</p>

@@ -1,5 +1,57 @@
 ---
-import PageEnPreparation from "../composants/PageEnPreparation.astro"
+// Politique de confidentialité. Couvre la liste d'attente ; à compléter pour l'application et
+// le paiement avant l'ouverture (étape 9), puis à faire relire.
+import Page from '../mise-en-page/Page.astro'
+import { EDITEUR } from '../donnees'
+const nom = EDITEUR.nom || '[société à renseigner]'
+const adresse = EDITEUR.adresse || '[adresse à renseigner]'
+const contact = EDITEUR.contact || '[email à renseigner]'
 ---
 
-<PageEnPreparation titre="Politique de confidentialité" />
+<Page titre="Politique de confidentialité" description="Politique de confidentialité de Balisa." indexer={false}>
+  <article class="conteneur page-texte">
+    <nav class="fil-ariane" aria-label="Fil d'Ariane"><a href="/">Accueil</a><span>/</span><span>Politique de confidentialité</span></nav>
+    <h1 class="titre-page">Politique de confidentialité</h1>
+    <p class="chapo" style="margin-top: 16px">
+      Cette page décrit l'utilisation des données de la liste d'attente. Elle sera complétée pour
+      l'application avant l'ouverture de Balisa.
+    </p>
+
+    <h2>Qui est responsable de vos données</h2>
+    <p>{nom}, {adresse}. Contact : {contact}.</p>
+
+    <h2>Données enregistrées et utilisation</h2>
+    <p>
+      Lorsque vous rejoignez la liste d'attente, nous enregistrons votre adresse email, l'offre
+      envisagée si vous l'indiquez, la date de votre inscription et le texte de l'accord que vous avez
+      donné. Ces données servent uniquement à vous informer de l'ouverture de Balisa et de ses offres,
+      et à préparer ces offres. Elles ne sont ni vendues ni cédées.
+    </p>
+
+    <h2>Base légale</h2>
+    <p>
+      Ce traitement repose sur votre consentement. Seule l'adresse email est nécessaire. Vous pouvez
+      retirer votre accord à tout moment en écrivant à {contact} : votre adresse est alors supprimée.
+    </p>
+
+    <h2>Destinataires</h2>
+    <p>
+      Vos données sont accessibles à l'éditeur de Balisa et à son prestataire technique Supabase, qui
+      héberge la base de données dans une région européenne. Le site est diffusé par Cloudflare.
+    </p>
+
+    <h2>Durée de conservation</h2>
+    <p>
+      Votre adresse est supprimée après l'annonce de l'ouverture, et au plus tard 12 mois après votre
+      inscription.
+    </p>
+
+    <h2>Vos droits</h2>
+    <p>
+      Vous pouvez demander l'accès à vos données, leur rectification, leur effacement, la limitation de
+      leur traitement ou leur portabilité, en écrivant à {contact}. Si vous estimez que vos droits ne
+      sont pas respectés, vous pouvez adresser une réclamation à la
+      <a href="https://www.cnil.fr/fr/plaintes" rel="noopener">CNIL</a>.
+    </p>
+  </article>
+</Page>

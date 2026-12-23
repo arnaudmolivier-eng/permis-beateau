@@ -20,9 +20,11 @@ nécessaire : c'est un outil gratuit installé avec le code, comme Vite.
 | Je veux changer… | Fichier |
 | --- | --- |
 | Les questions fréquentes, la liste des permis, la description de Balisa | `site/donnees.ts` |
+| Les trois offres, la société éditrice (nom, adresse, contact) | `site/donnees.ts` (`PACKS`, `EDITEUR`) |
+| La page des offres et le formulaire de la liste d'attente | `site/pages/offres.astro`, `site/composants/ListeAttente.astro` (guide : `supabase/LISTE-ATTENTE.md`) |
 | La page d'accueil | `site/pages/index.astro` |
 | La page du permis fluvial | `site/pages/permis-bateau-fluvial.astro` |
-| Les pages CRR et côtier (« bientôt ») | `site/pages/crr.astro`, `site/pages/permis-bateau-cotier.astro` |
+| Les pages CRR et côtier (« en préparation ») | `site/pages/crr.astro`, `site/pages/permis-bateau-cotier.astro` |
 | L'en-tête (menu Permis) et le pied de page | `site/composants/EnTete.astro`, `site/composants/PiedDePage.astro` |
 | Les couleurs et la mise en forme | `site/styles/site.css` |
 | Les pages juridiques (étape 9) | `site/pages/mentions-legales.astro`, `confidentialite.astro`, `cgv.astro` |

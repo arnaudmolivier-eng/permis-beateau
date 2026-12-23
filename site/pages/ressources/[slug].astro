@@ -70,15 +70,12 @@ const donnees = [
       </ul>
     </div>
 
-    {
-      d.lienApp && (
-        <div class="appel" style="margin-top: 32px">
-          <h2 style="margin: 0">{d.lienApp.texte}</h2>
-          <p>Gratuit, sans inscription.</p>
-          <a href={d.lienApp.adresse} class="bouton bouton-blanc">Ouvrir dans Balisa</a>
-        </div>
-      )
-    }
+    {/* Avant l'ouverture : liste d'attente. Le champ « lienApp » des articles servira après. */}
+    <div class="appel" style="margin-top: 32px">
+      <h2 style="margin: 0">Préparez votre examen avec Balisa</h2>
+      <p>Fiches de cours, entraînement par thème et examens blancs. Ouverture prochaine.</p>
+      <a href={SITE.listeAttente} class="bouton bouton-blanc">Être prévenu de l'ouverture</a>
+    </div>
 
     {
       autres.length > 0 && (

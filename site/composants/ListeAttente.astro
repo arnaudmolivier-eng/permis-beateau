@@ -1,0 +1,123 @@
+---
+// Formulaire « Être prévenu de l'ouverture » : enregistre l'adresse dans Supabase
+// (table liste_attente, voir supabase/LISTE-ATTENTE.md)
+import { EDITEUR, EDITEUR_COMPLET, PACKS } from '../donnees'
+
+const versionDeTest = import.meta.env.DEV || (process.env.WORKERS_CI_BRANCH ?? 'main') !== 'main'
+const consentement = "J'accepte de recevoir un email m'informant de l'ouverture de Balisa et de ses offres."
+---
+
+<section class="liste-attente" id="liste-attente">
+  <h2>Être prévenu de l'ouverture</h2>
+  {
+    EDITEUR_COMPLET || versionDeTest ? (
+      <>
+        <p>Laissez votre adresse : vous recevrez un email à l'ouverture de Balisa.</p>
+        {!EDITEUR_COMPLET && (
+          <div class="bandeau-brouillon">
+            Version de test : le formulaire n'apparaîtra pas sur balisa.app tant que la société éditrice et
+            l'email de contact ne sont pas renseignés.
+          </div>
+        )}
+        <form method="post" id="formulaire-attente">
+          <label for="attente-email">Adresse email</label>
+          <input id="attente-email" name="email" type="email" autocomplete="email" maxlength="254" required />
+          <label for="attente-pack">Offre envisagée (facultatif)</label>
+          <select id="attente-pack" name="pack">
+            <option value="">Je ne sais pas encore</option>
+            {PACKS.map((p) => (
+              <option value={p.id}>
+                {p.nom} : {p.examens.toLowerCase()}
+              </option>
+            ))}
+          </select>
+          {/* Champ piège, invisible : seuls les robots le remplissent */}
+          <input class="piege" name="site" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" />
+          <label class="case">
+            <input name="consentement" type="checkbox" value={consentement} required />
+            <span>{consentement}</span>
+          </label>
+          <button type="submit" class="bouton bouton-principal">
+            M'inscrire à la liste d'attente
+          </button>
+          <p class="attente-erreur" role="alert" hidden />
+          <p class="note">
+            Vos réponses sont enregistrées par {EDITEUR.nom || '[société à renseigner]'}, pour vous informer
+            de l'ouverture et préparer nos offres. Vous pouvez retirer votre accord à tout moment en écrivant à{' '}
+            {EDITEUR.contact || '[email à renseigner]'}. <a href="/confidentialite/">Politique de confidentialité</a>
+          </p>
+          <noscript>
+            <p class="attente-erreur">Ce formulaire nécessite l'activation de JavaScript.</p>
+          </noscript>
+        </form>
+        <p class="attente-ok" tabindex="-1" hidden>
+          <strong>Votre inscription est enregistrée.</strong> Vous recevrez un email à l'ouverture de Balisa.
+        </p>
+      </>
+    ) : (
+      <p>Les inscriptions à la liste d'attente ouvriront prochainement.</p>
+    )
+  }
+</section>
+
+<script>
+  import { SUPABASE_CLE_PUBLIQUE, SUPABASE_URL } from '../../src/compte/config'
+
+  const formulaire = document.querySelector<HTMLFormElement>('#formulaire-attente')
+  if (formulaire) {
+    const bouton = formulaire.querySelector('button')!
+    const erreur = formulaire.querySelector<HTMLElement>('[role="alert"]')!
+    const succes = document.querySelector<HTMLElement>('.attente-ok')!
+    const liste = formulaire.querySelector('select')!
+
+    // Le bouton d'un pack présélectionne l'offre, depuis l'accueil (?pack=…) ou sur cette page
+    const choisir = (pack: string | null | undefined) => {
+      if (pack && [...liste.options].some((o) => o.value === pack)) liste.value = pack
+    }
+    choisir(new URLSearchParams(location.search).get('pack'))
+    document.querySelectorAll<HTMLAnchorElement>('a[data-pack]').forEach((lien) =>
+      lien.addEventListener('click', (e) => {
+        e.preventDefault()
+        choisir(lien.dataset.pack)
+        document.getElementById('liste-attente')!.scrollIntoView()
+        document.getElementById('attente-email')!.focus({ preventScroll: true })
+      }),
+    )
+
+    const afficherSucces = () => {
+      formulaire.hidden = true
+      succes.hidden = false
+      succes.focus()
+    }
+
+    formulaire.addEventListener('submit', async (e) => {
+      e.preventDefault()
+      const champs = new FormData(formulaire)
+      if (champs.get('site')) return afficherSucces()
+      erreur.hidden = true
+      bouton.disabled = true
+      try {
+        const reponse = await fetch(`${SUPABASE_URL}/rest/v1/rpc/rejoindre_liste_attente`, {
+          method: 'POST',
+          headers: { apikey: SUPABASE_CLE_PUBLIQUE, 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            p_email: champs.get('email'),
+            p_pack: champs.get('pack'),
+            p_consentement: champs.get('consentement'),
+          }),
+        })
+        if (reponse.ok) return afficherSucces()
+        // 23514 : la base a refusé le format de l'adresse
+        const detail = await reponse.json().catch(() => null)
+        erreur.textContent =
+          detail?.code === '23514'
+            ? "Cette adresse email n'est pas valide. Vérifiez sa saisie."
+            : "L'inscription n'a pas pu être enregistrée. Veuillez réessayer dans quelques minutes."
+      } catch {
+        erreur.textContent = 'Connexion impossible. Vérifiez votre réseau, puis réessayez.'
+      }
+      erreur.hidden = false
+      bouton.disabled = false
+    })
+  }
+</script>

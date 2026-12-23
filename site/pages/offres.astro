@@ -1,0 +1,40 @@
+---
+// Les offres et la liste d'attente : balisa.app/offres/
+import CartesPacks from '../composants/CartesPacks.astro'
+import ListeAttente from '../composants/ListeAttente.astro'
+import Page from '../mise-en-page/Page.astro'
+---
+
+<Page
+  titre="Les offres Balisa : permis fluvial, permis côtier et CRR"
+  description="Trois packs pour préparer l'examen théorique du permis bateau et le CRR : Essentiel, Duo et Intégral. Paiement unique, sans abonnement. Ouverture prochaine."
+>
+  <div class="conteneur page-offres">
+    <nav class="fil-ariane" aria-label="Fil d'Ariane"><a href="/">Accueil</a><span>/</span><span>Offres</span></nav>
+    <h1 class="titre-page">Une offre pour chaque projet de navigation</h1>
+    <p class="chapo" style="margin: 16px 0 32px">
+      Préparez un, deux ou trois examens parmi le permis fluvial, le permis côtier et le CRR.
+      Balisa ouvrira lorsque les trois préparations seront complètes.
+    </p>
+    <CartesPacks />
+
+    <h2>Inclus dans chaque pack</h2>
+    <ul class="pack-points inclus">
+      {
+        [
+          'Fiches de cours de tous les thèmes',
+          'Entraînement par thème, avec correction immédiate',
+          "Examens blancs au format de l'épreuve",
+          'Suivi de vos résultats et de vos points faibles',
+        ].map((point) => (
+          <li>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#14295E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg>
+            <span>{point}</span>
+          </li>
+        ))
+      }
+    </ul>
+
+    <ListeAttente />
+  </div>
+</Page>

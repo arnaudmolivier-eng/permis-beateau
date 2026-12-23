@@ -1,6 +1,6 @@
 // llms.txt : résumé du site pour les IA (ChatGPT, Claude, Perplexity…), au format https://llmstxt.org
 import { CATEGORIES } from '../content.config'
-import { FAQ, PERMIS, SITE } from '../donnees'
+import { FAQ, PACKS, PERMIS, SITE } from '../donnees'
 import { articlesPublies } from '../ressources'
 
 export async function GET() {
@@ -15,15 +15,19 @@ export async function GET() {
     '## Permis et CRR',
     '',
     ...PERMIS.map(
-      (p) => `- [${p.nom}](${SITE.adresse}${p.page}): ${p.sousTitre}${p.disponible ? '' : ' (bientôt disponible)'}`,
+      (p) => `- [${p.nom}](${SITE.adresse}${p.page}): ${p.sousTitre}${p.disponible ? '' : ' (en préparation)'}`,
     ),
+    '',
+    "## Offres (ouverture prochaine, tarifs communiqués à l'ouverture)",
+    '',
+    ...PACKS.map((p) => `- ${p.nom} (${p.examens}): ${p.points.join(' ; ')}`),
     '',
     '## Pages clés',
     '',
     `- [Accueil](${SITE.adresse}/): présentation de Balisa`,
     `- [Questions fréquentes](${SITE.adresse}/faq/): ${FAQ.length} questions-réponses sur l'examen et Balisa`,
     `- [À propos](${SITE.adresse}/a-propos/): méthode et sources`,
-    `- [Application](${SITE.adresse}/app/): fiches, entraînement et examens blancs (gratuit pour commencer)`,
+    `- [Offres](${SITE.adresse}/offres/): les trois packs et la liste d'attente`,
   ]
   if (articles.length > 0) {
     lignes.push('', '## Ressources', '')
